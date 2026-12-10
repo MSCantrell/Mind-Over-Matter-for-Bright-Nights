@@ -9,7 +9,8 @@
 --   electrokinetic  charge every battery you carry, and your bionic power
 --   telekinetic     repair all damaged gear you carry
 --   pyrokinetic     warm you through: clear cold/frostbite, 12 h of body heat
---   photokinetic    fresh vegetables from the basement garden
+--   photokinetic    24 h of Full Night Vision (was basement produce until 2026-11-22;
+--                   the vegetables now go to Ray's stall, npcs/psi_alliance_market.json)
 --   clairsentient   reveal the map around the nearest unseen place of a type
 --   teleporter      send you (one way) to one of your map notes, landing within 3 OMT
 --   telepath        calm your mind: remove bad morale, +30 morale for 24 h
@@ -49,8 +50,8 @@ return function(mod)
       .. "the way it was.  Just ask.",
     pyrokinetic = "When the cold gets into you, come and sit by me.  I'll warm you right "
       .. "through, and it'll last.",
-    photokinetic = "The basement garden's doing well.  Come by and I'll send you off with "
-      .. "something fresh.",
+    photokinetic = "Before you go out at night, come and find me.  I can open your eyes so "
+      .. "wide the dark stops mattering, for a day or so.",
     clairsentient = "If you need to know what's out there, tell me what you're looking for.  "
       .. "I'll look for you.",
     teleporter = "If you need to be somewhere, mark it on your map and show me.  I can't "
@@ -60,7 +61,7 @@ return function(mod)
 
   local SERVICE_LABEL = {
     biokinetic = "healing and bionic surgery", electrokinetic = "charging",
-    telekinetic = "gear repair", pyrokinetic = "warmth", photokinetic = "fresh produce",
+    telekinetic = "gear repair", pyrokinetic = "warmth", photokinetic = "night vision",
     clairsentient = "scouting", teleporter = "teleport", telepath = "calming your mind",
   }
 
@@ -70,7 +71,7 @@ return function(mod)
     charge  = { cd = 24 * HOUR, tired = "hasn't built the charge back up yet" },
     repair  = { cd = 24 * HOUR, tired = "is still rubbing their temples from the last repair job" },
     warm    = { cd = 24 * HOUR, tired = "is still running cold from the last time" },
-    produce = { cd = 72 * HOUR, tired = "says nothing new has ripened yet" },
+    nightsight = { cd = 24 * HOUR, tired = "says your eyes need to rest a while before they can take it again" },
     scout   = { cd = 24 * HOUR, tired = "is still seeing double from the last search" },
     send    = { cd = 24 * HOUR, tired = "can't manage another jump yet" },
     calm    = { cd = 72 * HOUR, tired = "says your mind needs time to settle on its own first" },
@@ -203,6 +204,12 @@ return function(mod)
 
   local function is_battery_powered(it)
     local ok, yes = pcall(function()
+      -- Holsters/containers (survivor leg rig, tool belts) report the ammo of a battery
+      -- STORED in them -- ammo_data() falls through magazine_current(), which is just "any
+      -- contained magazine" (item.cpp:9026) -- so the rig itself looked battery-powered and
+      -- ammo_set on it threw "Tried to set invalid ammo battery[5000] for legrig_surv".  The
+      -- cell inside is visited on its own by all_items, so skip the carrier.  2026-12-10.
+      if not (it:is_magazine() or it:is_tool() or it:is_gun()) then return false end
       local cur = it:ammo_current()
       if cur and cur:str() == "battery" then return true end
       -- slot_magazine is a bound FUNCTION (VALUE_PTR_MEMB_N, catalua_bindings_item.cpp:655),
@@ -267,34 +274,14 @@ return function(mod)
       .. "until even your feet are warm.  It feels like it will last a while."
   end
 
-  local PRODUCE = { "tomato", "cucumber", "lettuce", "carrot", "potato", "onion",
-                    "cabbage", "zucchini", "broccoli" }
-  local PRODUCE_NAME = {   -- { one, many }
-    tomato = { "tomato", "tomatoes" }, cucumber = { "cucumber", "cucumbers" },
-    lettuce = { "head of lettuce", "heads of lettuce" }, carrot = { "carrot", "carrots" },
-    potato = { "potato", "potatoes" }, onion = { "onion", "onions" },
-    cabbage = { "cabbage", "cabbages" }, zucchini = { "zucchini", "zucchini" },
-    broccoli = { "head of broccoli", "heads of broccoli" },
-  }
-
-  function S.produce(you, npc)
-    local got = {}
-    for _ = 1, gapi.rng(4, 7) do
-      local id = PRODUCE[gapi.rng(1, #PRODUCE)]
-      local ok = pcall(function() U.give_item(you, id, 1) end)
-      if ok then got[id] = (got[id] or 0) + 1 end
-    end
-    local names = {}
-    for id, c in pairs(got) do
-      names[#names + 1] = c .. " " .. PRODUCE_NAME[id][c == 1 and 1 or 2]
-    end
-    table.sort(names)
-    if #names == 0 then
-      return false, "The basement shelves are bare today."
-    end
-    return true, first_name(npc.name) .. " comes back up from the basement, glowing faintly "
-      .. "and squinting, with an armful of vegetables still warm from the light: "
-      .. table.concat(names, ", ") .. "."
+  -- Photokinetic night sight: the visible effect carries the hidden trait (below).
+  function S.nightsight(you, npc)
+    you:add_effect(eff("mom_psi_night_eyes"), TimeDuration.from_hours(24))
+    return true, first_name(npc.name) .. " holds a cupped hand in front of your face and "
+      .. "opens it.  There's a light inside, small and warm, and you can't look away from it.  "
+      .. "It dims, slowly, and your eyes follow it all the way down.  When you blink, the "
+      .. "shadows in the corners of the room have gone thin and gray.\n\n\"That'll last you "
+      .. "a day.  Don't stare at the sun.\""
   end
 
   -- Places a clairsentient can look for and a teleporter can send you to.  Prefixes as in
@@ -490,8 +477,12 @@ return function(mod)
           .. " of your mark.")))
     local corner = coords.project_to_ms(land)
     local abs = TripointAbsMs.new(corner.x + gapi.rng(0, 23), corner.y + gapi.rng(0, 23), corner.z)
-    gapi.place_player_overmap_at(land)
-    gapi.place_player_local_at(gapi.abs_to_bub(abs))
+    -- via U.place_avatar_at_abs: a bare place_player_overmap_at first lands you on an
+    -- arbitrary tile (traps/ledges/fire) -- see mom_u place_at_abs, 2026-11-29
+    if not U.place_avatar_at_abs(you, abs) then
+      gapi.place_player_overmap_at(land)
+      gapi.place_player_local_at(gapi.abs_to_bub(abs))
+    end
     -- Step to the nearest open outdoor tile.
     local map = gapi.get_map()
     local c = you:get_pos_ms()
@@ -543,13 +534,27 @@ return function(mod)
   }
   local CALM = "morale_mom_psi_calm"
 
+  -- Morale the engine OWNS: trait-driven `morale_perm_*` points (Bad Tempered, Optimist,
+  -- Masochist...) and effect-driven ones (drunk/high/...).  BN rebuilds these from traits and
+  -- effects every turn and checks them against the live list (character.cpp:10908); deleting
+  -- one fails that check ("Morale \"Bad Tempered\" is inconsistent: lhs -9 != rhs N/A") and
+  -- the engine then REPLACES the whole morale list with the rebuilt one -- which drops Quiet
+  -- Mind's +30 too.  Leave them alone; they net out against Quiet Mind instead.  2026-12-10.
+  local ENGINE_MORALE = {
+    morale_drunk = true, morale_high = true, morale_nicotine = true,
+    morale_valium = true, morale_xanax = true,
+  }
+  local function engine_owned(id)
+    return ENGINE_MORALE[id] or id:sub(1, 12) == "morale_perm_"
+  end
+
   function S.calm(you, npc)
     local removed = 0
     for _, id in ipairs(MORALE_IDS) do
-      pcall(function()
+      if not engine_owned(id) then pcall(function()
         local t = MoraleTypeDataId.new(id)
         if you:get_morale(t) < 0 then you:rem_morale(t); removed = removed + 1 end
-      end)
+      end) end
     end
     you:add_morale(MoraleTypeDataId.new(CALM), 30, 30, TimeDuration.from_hours(24),
                    TimeDuration.from_hours(20), true)
@@ -603,16 +608,30 @@ return function(mod)
     if who then U.unset_mutation(who, WARM_TRAIT) end
     return true
   end
+  -- Photokinetic night sight, same shape: NIGHTVISION3's night_vision_range on a hidden trait.
+  local NIGHT_EFF, NIGHT_TRAIT = "mom_psi_night_eyes", "MOM_PSI_NIGHT_EYES"
+  mod.effect_added_handlers[NIGHT_EFF] = function(who, _eff)
+    if who then U.set_mutation(who, NIGHT_TRAIT) end
+    return true
+  end
+  mod.effect_removed_handlers[NIGHT_EFF] = function(who, _eff)
+    if who then U.unset_mutation(who, NIGHT_TRAIT) end
+    return true
+  end
   -- A trait that outlived its effect (e.g. a crash between the two) is stripped on load.
+  local CARRIERS = { { WARM_EFF, WARM_TRAIT }, { NIGHT_EFF, NIGHT_TRAIT } }
   local prev_load2 = mod.on_game_load
   function mod.on_game_load(...)
     local r
     if prev_load2 then r = prev_load2(...) end
     pcall(function()
       local you = gapi.get_avatar()
-      if you and you:has_trait(MutationBranchId.new(WARM_TRAIT))
-          and not you:has_effect(EffectTypeId.new(WARM_EFF)) then
-        U.unset_mutation(you, WARM_TRAIT)
+      if not you then return end
+      for _, c in ipairs(CARRIERS) do
+        if you:has_trait(MutationBranchId.new(c[2]))
+            and not you:has_effect(EffectTypeId.new(c[1])) then
+          U.unset_mutation(you, c[2])
+        end
       end
     end)
     return r

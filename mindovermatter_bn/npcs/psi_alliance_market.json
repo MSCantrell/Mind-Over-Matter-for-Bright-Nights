@@ -1,0 +1,40 @@
+[
+  {
+    "//": "HAND-AUTHORED (2026-11-22, user design): Ray Haskins runs a vegetable stall in the mess hall.  BN restocks him from this group every 3 days (npc::shop_restock draws one item at a time until faction wealth x 0.0075 is spent, so ~$150 = about a hundred vegetables; overflow he can't carry drops at his feet and still shows in trade).",
+    "type": "item_group",
+    "id": "mom_psi_ray_veggies",
+    "subtype": "distribution",
+    "items": [
+      [ "tomato", 10 ],
+      [ "cucumber", 8 ],
+      [ "lettuce", 5 ],
+      [ "spinach", 5 ],
+      [ "cabbage", 5 ],
+      [ "broccoli", 6 ],
+      [ "carrot", 10 ],
+      [ "celery", 6 ],
+      [ "corn", 8 ],
+      [ "chili_pepper", 6 ],
+      [ "garlic", 6 ],
+      [ "onion", 10 ],
+      [ "potato", 10 ],
+      [ "pumpkin", 3 ],
+      [ "zucchini", 8 ],
+      [ "rhubarb", 4 ],
+      [ "raw_beans", 8 ],
+      [ "horseradish_root", 3 ],
+      [ "sugar_beet", 4 ],
+      [ "mushroom", 6 ],
+      [ "wild_herbs", 5 ]
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_PSI_ALLIANCE_RAY_SHOP",
+    "dynamic_line": "Priya grows it, I sell it, and I only eat about a third of it.  Fresh lot every few days.",
+    "responses": [
+      { "text": "Let's trade.", "effect": "start_trade", "topic": "TALK_PSI_ALLIANCE_RAY" },
+      { "text": "Maybe later.", "topic": "TALK_PSI_ALLIANCE_RAY" }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "battery",
+    "type": "AMMO",
+    "copy-from": "battery",
+    "name": { "str": "battery", "str_pl": "batteries" },
+    "//": "2026-11-21: explicit loudness.  BN derives loudness for ammo that doesn't set it (item_factory.cpp:297): battery has no `speed`, so it defaults to 1000 m/s (supersonic) and gets 120 + 20*log10(range*2 + damage) = log10(0) = -inf, which lands in an int as garbage and caps at max volume.  The remote noetic interference device (items/rnid.json, loudness -20) fired 'kerblam!  Your ears ring'.  20 is BN's own value for subsonic ammo with no stated loudness.  No core BN gun fires battery ammo.",
+    "loudness": 20
+  }
+]

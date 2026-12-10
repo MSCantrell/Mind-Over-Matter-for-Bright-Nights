@@ -1256,7 +1256,7 @@ M['EOC_BIOKIN_BREATHE_SKIN_INITIATE'] = function(you, npc, ctx)
   U.msg(you, 'As you seal your lips, your chest still rises and falls.', MsgType.good, ctx)
   M['EOC_POWER_MAINTENANCE_PLUS_ONE'](you, npc, ctx)
   U.add_effect(you, 'effect_biokin_breathe_skin', 'PERMANENT', nil, nil)
-  you:remove_effect(U.eid('biokin_sealed_system'))
+  you:remove_effect(U.eid('effect_biokin_sealed'))  -- upstream had the spell id here (no-op)
   util.queue_eoc(function(y) M['EOC_BIOKIN_BREATH_SKIN_DRAIN'](y, npc, ctx) end, you, U.rng((((m.spell_level(you, 'biokin_breathe_skin') * 36) + 180) * J.psionic_power_modifiers(you, npc, ctx)), (((m.spell_level(you, 'biokin_breathe_skin') * 72) + 540) * J.psionic_power_modifiers(you, npc, ctx))))
   return true
 end
@@ -1330,7 +1330,7 @@ M['EOC_BIOKIN_CLIMATE_CONTROL_INITIATE'] = function(you, npc, ctx)
   U.msg(you, 'You feel much more comfortable.', MsgType.good, ctx)
   M['EOC_POWER_MAINTENANCE_PLUS_ONE'](you, npc, ctx)
   U.add_effect(you, 'effect_biokin_climate_control', 'PERMANENT', nil, nil)
-  you:remove_effect(U.eid('biokin_sealed_system'))
+  you:remove_effect(U.eid('effect_biokin_sealed'))  -- upstream had the spell id here (no-op)
   util.queue_eoc(function(y) M['EOC_BIOKIN_CLIMATE_CONTROL_DRAIN'](y, npc, ctx) end, you, U.rng((((m.spell_level(you, 'biokin_climate_control') * 180) + 300) * J.psionic_power_modifiers(you, npc, ctx)), (((m.spell_level(you, 'biokin_climate_control') * 360) + 600) * J.psionic_power_modifiers(you, npc, ctx))))
   return true
 end
@@ -2021,7 +2021,7 @@ M['EOC_BIOKIN_POTION'] = function(you, npc, ctx)
   you:remove_effect(U.eid('effect_biokin_potion_comedown'))
   U.add_effect(you, 'effect_biokin_potion', TimeDuration.from_hours(30), nil, nil)
   U.add_effect(you, 'effect_matrix_potion_nether_boost', TimeDuration.from_hours(30), nil, nil)
-  util.queue_eoc(function(y) M['EOC_BIOKIN_POTION_COMEDOWN'](y, npc, ctx) end, you, U.rng(43200, 108000))
+  U.queue_persistent_eoc(you, 'EOC_BIOKIN_POTION_COMEDOWN', U.rng(43200, 108000))
   return true
 end
 C['EOC_BIOKIN_POTION_COMEDOWN'] = function(you, npc, ctx)
@@ -2091,6 +2091,33 @@ M['EOC_BIOKIN_REMOVE_BREATHE_SKIN'] = function(you, npc, ctx)
   end
   M['EOC_POWER_MAINTENANCE_MINUS_ONE'](you, npc, ctx)
   you:remove_effect(U.eid('effect_biokin_breathe_skin'))
+  return true
+end
+-- 2026-11-22 (user): Sealed System is a timed breath-hold, not a maintained
+-- power, so upstream never listed it under Stop Concentrating.  Let both Stop
+-- Concentrating spells end it.  No MAINTENANCE_MINUS_ONE: it never counted.
+C['EOC_BIOKIN_REMOVE_SEALED_SYSTEM'] = function(you, npc, ctx)
+  ctx = ctx or {}
+  return you:has_effect(U.eid('effect_biokin_sealed'))
+end
+M['EOC_BIOKIN_REMOVE_SEALED_SYSTEM'] = function(you, npc, ctx)
+  ctx = ctx or {}
+  if not C['EOC_BIOKIN_REMOVE_SEALED_SYSTEM'](you, npc, ctx) then
+    return false
+  end
+  you:remove_effect(U.eid('effect_biokin_sealed'))
+  return true
+end
+-- The [Psi]Stop Concentrating spell (gen_cast_map).  EOC_END_PSI_POWERS_MAINTAINED
+-- is shared with stuns, channeling failures etc., which upstream lets you hold
+-- your breath through, so Sealed System is added here only.
+C['EOC_MOM_STOP_CONCENTRATING'] = function(you, npc, ctx)
+  return true
+end
+M['EOC_MOM_STOP_CONCENTRATING'] = function(you, npc, ctx)
+  ctx = ctx or {}
+  M['EOC_END_PSI_POWERS_MAINTAINED'](you, npc, ctx)
+  M['EOC_BIOKIN_REMOVE_SEALED_SYSTEM'](you, npc, ctx)
   return true
 end
 C['EOC_BIOKIN_REMOVE_CLIMATE_CONTROL'] = function(you, npc, ctx)
@@ -5041,7 +5068,7 @@ M['EOC_CLAIR_POTION'] = function(you, npc, ctx)
   you:remove_effect(U.eid('effect_clair_potion_comedown'))
   U.add_effect(you, 'effect_clair_potion', TimeDuration.from_hours(30), nil, nil)
   U.add_effect(you, 'effect_matrix_potion_nether_boost', TimeDuration.from_hours(30), nil, nil)
-  util.queue_eoc(function(y) M['EOC_CLAIR_POTION_COMEDOWN'](y, npc, ctx) end, you, U.rng(43200, 108000))
+  U.queue_persistent_eoc(you, 'EOC_CLAIR_POTION_COMEDOWN', U.rng(43200, 108000))
   return true
 end
 C['EOC_CLAIR_POTION_COMEDOWN'] = function(you, npc, ctx)
@@ -6023,7 +6050,7 @@ M['EOC_DRAIN_RESIST_POTION_START_EFFECTS'] = function(you, npc, ctx)
   ctx = ctx or {}
   you:remove_effect(U.eid('effect_noetic_resilience_comedown'))
   U.add_effect(you, 'effect_noetic_resilience', TimeDuration.from_hours(30), nil, nil)
-  util.queue_eoc(function(y) M['EOC_DRAIN_RESIST_POTION_COMEDOWN'](y, npc, ctx) end, you, U.rng(64800, 108000))
+  U.queue_persistent_eoc(you, 'EOC_DRAIN_RESIST_POTION_COMEDOWN', U.rng(64800, 108000))
   return true
 end
 C['EOC_DRINKING_NETHER_WATER_NIGHTMARES_GAIN'] = function(you, npc, ctx)
@@ -6686,7 +6713,7 @@ M['EOC_ELECTROKIN_POTION'] = function(you, npc, ctx)
   U.add_effect(you, 'effect_electrokin_potion', TimeDuration.from_hours(30), nil, nil)
   U.add_effect(you, 'effect_matrix_potion_nether_boost', TimeDuration.from_hours(30), nil, nil)
   M['EOC_ELECTROKIN_POTION_JITTERS_CHECKER'](you, npc, ctx)
-  util.queue_eoc(function(y) M['EOC_ELECTROKIN_POTION_COMEDOWN'](y, npc, ctx) end, you, U.rng(43200, 108000))
+  U.queue_persistent_eoc(you, 'EOC_ELECTROKIN_POTION_COMEDOWN', U.rng(43200, 108000))
   return true
 end
 C['EOC_ELECTROKIN_POTION_COMEDOWN'] = function(you, npc, ctx)
@@ -7385,7 +7412,7 @@ C['EOC_END_PSI_POWERS_SPECIFIC'] = function(you, npc, ctx)
 end
 M['EOC_END_PSI_POWERS_SPECIFIC'] = function(you, npc, ctx)
   ctx = ctx or {}
-  local _pick = U.select_eoc_menu('Stop concentrating on which power?', {'EOC_BIOKIN_REMOVE_OVERCOME_PAIN', 'EOC_BIOKIN_REMOVE_PHYSICAL_ENHANCE', 'EOC_BIOKIN_REMOVE_BREATHE_SKIN', 'EOC_BIOKIN_REMOVE_HARDENED_SKIN', 'EOC_BIOKIN_REMOVE_CLIMATE_CONTROL', 'EOC_BIOKIN_REMOVE_ENHANCE_MOBILITY', 'EOC_BIOKIN_REMOVE_GUIDED_EVOLUTION', 'EOC_BIOKIN_REMOVE_HAMMERHAND', 'EOC_BIOKIN_REMOVE_REFLEX_ENHANCE', 'EOC_BIOKIN_REMOVE_METABOLISM_ENHANCE', 'EOC_BIOKIN_REMOVE_COMBAT_DANCE', 'EOC_BIOKIN_REMOVE_PERFECTED_MOTION', 'EOC_CLAIR_REMOVE_BETTER_SENSES', 'EOC_CLAIR_REMOVE_NIGHT_EYES', 'EOC_CLAIR_REMOVE_SPEED_READ', 'EOC_CLAIR_REMOVE_DANGER_SENSE', 'EOC_CLAIR_REMOVE_SEE_AURAS', 'EOC_CLAIR_REMOVE_RANGED_ENHANCE', 'EOC_CLAIR_REMOVE_DODGE_POWER', 'EOC_CLAIR_REMOVE_CRAFT_BONUS', 'EOC_CLAIR_REMOVE_CLEAR_SIGHT', 'EOC_CLAIR_REMOVE_GROUP_TACTICS', 'EOC_ELECTROKIN_REMOVE_SEE_ELECTRICITY', 'EOC_ELECTROKIN_REMOVE_ZAP_ENEMIES', 'EOC_ELECTROKIN_REMOVE_HACKING_INTERFACE', 'EOC_ELECTROKIN_REMOVE_PERSONAL_BATTERY', 'EOC_ELECTROKIN_REMOVE_REDUCE_PAIN', 'EOC_ELECTROKIN_REMOVE_SPEED_BOOST', 'EOC_ELECTROKIN_REMOVE_LIGHTNING_AURA', 'EOC_ELECTROKIN_REMOVE_CIRCUIT_SENSE', 'EOC_PHOTOKIN_REMOVE_LIGHT_LOCAL', 'EOC_PHOTOKIN_REMOVE_LIGHT_DODGE', 'EOC_PHOTOKIN_REMOVE_RAD_IMMUNITY', 'EOC_PHOTOKIN_REMOVE_CAMOUFLAGE', 'EOC_PHOTOKIN_REMOVE_HIDE_UGLY', 'EOC_PHOTOKIN_REMOVE_RADIO', 'EOC_PHOTOKIN_REMOVE_INVISIBILITY', 'EOC_PHOTOKIN_REMOVE_BLINDING_GLARE', 'EOC_PYRO_REMOVE_FIRE_TOOL', 'EOC_PYRO_REMOVE_WARMTH_CLOAK', 'EOC_PYROKIN_REMOVE_BLAZING_AURA', 'EOC_PYRO_REMOVE_TORCH_WELD', 'EOC_PYROKIN_REMOVE_FLAME_IMMUNITY', 'EOC_TELEKIN_REMOVE_MOMENTUM', 'EOC_TELEKIN_REMOVE_LIFTING_FIELD', 'EOC_TELEKIN_REMOVE_TELEKINETIC_STRENGTH', 'EOC_TELEKIN_REMOVE_SHIELD', 'EOC_TELEKIN_REMOVE_JACKING_TOOL', 'EOC_TELEKIN_REMOVE_LEVITATION', 'EOC_TELEKIN_REMOVE_NOGOZONE', 'EOC_TELEPATH_REMOVE_TELEPATHIC_CONCENTRATION', 'EOC_TELEPATH_REMOVE_TELEPATHIC_SHIELD', 'EOC_TELEPATH_REMOVE_TELEPATHIC_MORALE', 'EOC_TELEPATH_REMOVE_SENSE_MINDS', 'EOC_TELEPORT_REMOVE_STRIDE', 'EOC_TELEPORT_REMOVE_REACTIVE_DISPLACEMENT', 'EOC_TELEPORT_REMOVE_LOCI_ESTABLISHMENT', 'EOC_TELEPORT_REMOVE_WARPED_STRIKES', 'EOC_TELEPORT_REMOVE_WARPER_COMBAT', 'EOC_VITAKIN_REMOVE_SLOW_BLEEDING', 'EOC_VITAKIN_REMOVE_CONCENTRATED_HEALING', 'EOC_VITAKIN_REMOVE_HEALTH_POWER', 'EOC_VITAKIN_REMOVE_CURE_DISEASE', 'EOC_VITAKIN_REMOVE_NO_NEED_FOR_SLEEP', 'EOC_VITAKIN_REMOVE_SUPER_HEAL', 'EOC_VITAKIN_REMOVE_RETURN_FROM_DEATH', 'EOC_MOM_NO_EFFECT'}, {'Overcome Pain', 'Personal Enhancement', 'Oxygen Absorption', 'Hardened Skin', 'Temperature Adaptability', 'Enhance Mobility', 'Guided Evolution', 'Hammerhand', 'Heightened Reflexes', 'Metabolic Hyperefficiency', 'Combat Dance', 'Perfected Motion', 'Heightened Senses', 'Night Eyes', 'Speed Reader', 'Premonition', 'Aura Sight', 'Marksman\'s Eye', 'Combat Sense', 'Intuitive Artisan', 'Clarity', 'Prescient Tactician', 'Spark Sight', 'Electrical Discharge', 'Hacking Interface', 'Electron Overflow', 'Pain Suppression', 'Neuro-acceleration', 'Galvanic Aura', 'Circuit Sense', 'Candle\'s Glow', 'Trick of the Light', 'Lucent Barrier', 'Chameleoflage', 'Mirror-Mask', 'Radio Transception', 'Veil of Light', 'Blinding Radiance', 'Banked Flames', 'Cloak of Warmth', 'Blazing Aura', 'Incandescent Lance', 'Flameshield', 'Momentum Alteration', 'Lifting Field', 'Enhance Strength', 'Inertial Barrier', 'Lift Vehicle', 'Levitation', 'No Go Zone', 'Concentration Trance', 'Telepathic Shield', 'Mood Stabilization', 'Mind Sonar', 'Extended Stride', 'Reactive Displacement', 'Loci Establishment', 'Warped Strikes', 'Flickerflash Stance', 'Coagulation', 'Leukocyte Accumulation', 'Healthy Glow', 'Immunostimulus', 'Selective Autosomnia', 'Anabolic Rejuvenation', 'Accelerated Resuscitation', 'cancel'}, nil, you, npc, ctx, true)
+  local _pick = U.select_eoc_menu('Stop concentrating on which power?', {'EOC_BIOKIN_REMOVE_OVERCOME_PAIN', 'EOC_BIOKIN_REMOVE_PHYSICAL_ENHANCE', 'EOC_BIOKIN_REMOVE_BREATHE_SKIN', 'EOC_BIOKIN_REMOVE_HARDENED_SKIN', 'EOC_BIOKIN_REMOVE_CLIMATE_CONTROL', 'EOC_BIOKIN_REMOVE_ENHANCE_MOBILITY', 'EOC_BIOKIN_REMOVE_GUIDED_EVOLUTION', 'EOC_BIOKIN_REMOVE_HAMMERHAND', 'EOC_BIOKIN_REMOVE_REFLEX_ENHANCE', 'EOC_BIOKIN_REMOVE_METABOLISM_ENHANCE', 'EOC_BIOKIN_REMOVE_COMBAT_DANCE', 'EOC_BIOKIN_REMOVE_PERFECTED_MOTION', 'EOC_BIOKIN_REMOVE_SEALED_SYSTEM', 'EOC_CLAIR_REMOVE_BETTER_SENSES', 'EOC_CLAIR_REMOVE_NIGHT_EYES', 'EOC_CLAIR_REMOVE_SPEED_READ', 'EOC_CLAIR_REMOVE_DANGER_SENSE', 'EOC_CLAIR_REMOVE_SEE_AURAS', 'EOC_CLAIR_REMOVE_RANGED_ENHANCE', 'EOC_CLAIR_REMOVE_DODGE_POWER', 'EOC_CLAIR_REMOVE_CRAFT_BONUS', 'EOC_CLAIR_REMOVE_CLEAR_SIGHT', 'EOC_CLAIR_REMOVE_GROUP_TACTICS', 'EOC_ELECTROKIN_REMOVE_SEE_ELECTRICITY', 'EOC_ELECTROKIN_REMOVE_ZAP_ENEMIES', 'EOC_ELECTROKIN_REMOVE_HACKING_INTERFACE', 'EOC_ELECTROKIN_REMOVE_PERSONAL_BATTERY', 'EOC_ELECTROKIN_REMOVE_REDUCE_PAIN', 'EOC_ELECTROKIN_REMOVE_SPEED_BOOST', 'EOC_ELECTROKIN_REMOVE_LIGHTNING_AURA', 'EOC_ELECTROKIN_REMOVE_CIRCUIT_SENSE', 'EOC_PHOTOKIN_REMOVE_LIGHT_LOCAL', 'EOC_PHOTOKIN_REMOVE_LIGHT_DODGE', 'EOC_PHOTOKIN_REMOVE_RAD_IMMUNITY', 'EOC_PHOTOKIN_REMOVE_CAMOUFLAGE', 'EOC_PHOTOKIN_REMOVE_HIDE_UGLY', 'EOC_PHOTOKIN_REMOVE_RADIO', 'EOC_PHOTOKIN_REMOVE_INVISIBILITY', 'EOC_PHOTOKIN_REMOVE_BLINDING_GLARE', 'EOC_PYRO_REMOVE_FIRE_TOOL', 'EOC_PYRO_REMOVE_WARMTH_CLOAK', 'EOC_PYROKIN_REMOVE_BLAZING_AURA', 'EOC_PYRO_REMOVE_TORCH_WELD', 'EOC_PYROKIN_REMOVE_FLAME_IMMUNITY', 'EOC_TELEKIN_REMOVE_MOMENTUM', 'EOC_TELEKIN_REMOVE_LIFTING_FIELD', 'EOC_TELEKIN_REMOVE_TELEKINETIC_STRENGTH', 'EOC_TELEKIN_REMOVE_SHIELD', 'EOC_TELEKIN_REMOVE_JACKING_TOOL', 'EOC_TELEKIN_REMOVE_LEVITATION', 'EOC_TELEKIN_REMOVE_NOGOZONE', 'EOC_TELEPATH_REMOVE_TELEPATHIC_CONCENTRATION', 'EOC_TELEPATH_REMOVE_TELEPATHIC_SHIELD', 'EOC_TELEPATH_REMOVE_TELEPATHIC_MORALE', 'EOC_TELEPATH_REMOVE_SENSE_MINDS', 'EOC_TELEPORT_REMOVE_STRIDE', 'EOC_TELEPORT_REMOVE_REACTIVE_DISPLACEMENT', 'EOC_TELEPORT_REMOVE_LOCI_ESTABLISHMENT', 'EOC_TELEPORT_REMOVE_WARPED_STRIKES', 'EOC_TELEPORT_REMOVE_WARPER_COMBAT', 'EOC_VITAKIN_REMOVE_SLOW_BLEEDING', 'EOC_VITAKIN_REMOVE_CONCENTRATED_HEALING', 'EOC_VITAKIN_REMOVE_HEALTH_POWER', 'EOC_VITAKIN_REMOVE_CURE_DISEASE', 'EOC_VITAKIN_REMOVE_NO_NEED_FOR_SLEEP', 'EOC_VITAKIN_REMOVE_SUPER_HEAL', 'EOC_VITAKIN_REMOVE_RETURN_FROM_DEATH', 'EOC_MOM_NO_EFFECT'}, {'Overcome Pain', 'Personal Enhancement', 'Oxygen Absorption', 'Hardened Skin', 'Temperature Adaptability', 'Enhance Mobility', 'Guided Evolution', 'Hammerhand', 'Heightened Reflexes', 'Metabolic Hyperefficiency', 'Combat Dance', 'Perfected Motion', 'Sealed System', 'Heightened Senses', 'Night Eyes', 'Speed Reader', 'Premonition', 'Aura Sight', 'Marksman\'s Eye', 'Combat Sense', 'Intuitive Artisan', 'Clarity', 'Prescient Tactician', 'Spark Sight', 'Electrical Discharge', 'Hacking Interface', 'Electron Overflow', 'Pain Suppression', 'Neuro-acceleration', 'Galvanic Aura', 'Circuit Sense', 'Candle\'s Glow', 'Trick of the Light', 'Lucent Barrier', 'Chameleoflage', 'Mirror-Mask', 'Radio Transception', 'Veil of Light', 'Blinding Radiance', 'Banked Flames', 'Cloak of Warmth', 'Blazing Aura', 'Incandescent Lance', 'Flameshield', 'Momentum Alteration', 'Lifting Field', 'Enhance Strength', 'Inertial Barrier', 'Lift Vehicle', 'Levitation', 'No Go Zone', 'Concentration Trance', 'Telepathic Shield', 'Mood Stabilization', 'Mind Sonar', 'Extended Stride', 'Reactive Displacement', 'Loci Establishment', 'Warped Strikes', 'Flickerflash Stance', 'Coagulation', 'Leukocyte Accumulation', 'Healthy Glow', 'Immunostimulus', 'Selective Autosomnia', 'Anabolic Rejuvenation', 'Accelerated Resuscitation', 'cancel'}, nil, you, npc, ctx, true)
   if not _pick then return false end
   M[_pick](you, npc, ctx)
   return true
@@ -10134,7 +10161,7 @@ M['EOC_PHOTOKIN_POTION'] = function(you, npc, ctx)
   U.add_effect(you, 'effect_photokin_potion', TimeDuration.from_hours(30), nil, nil)
   U.add_effect(you, 'effect_matrix_potion_nether_boost', TimeDuration.from_hours(30), nil, nil)
   U.set_mutation(you, 'PHOTOLIXIR_LIGHT')
-  util.queue_eoc(function(y) M['EOC_PHOTOKIN_POTION_COMEDOWN'](y, npc, ctx) end, you, U.rng(43200, 108000))
+  U.queue_persistent_eoc(you, 'EOC_PHOTOKIN_POTION_COMEDOWN', U.rng(43200, 108000))
   return true
 end
 C['EOC_PHOTOKIN_POTION_COMEDOWN'] = function(you, npc, ctx)
@@ -18898,7 +18925,7 @@ M['EOC_PYROKIN_POTION'] = function(you, npc, ctx)
   you:remove_effect(U.eid('effect_pyrokin_potion_comedown'))
   U.add_effect(you, 'effect_pyrokin_potion', TimeDuration.from_hours(30), nil, nil)
   U.add_effect(you, 'effect_matrix_potion_nether_boost', TimeDuration.from_hours(30), nil, nil)
-  util.queue_eoc(function(y) M['EOC_PYROKIN_POTION_COMEDOWN'](y, npc, ctx) end, you, U.rng(43200, 108000))
+  U.queue_persistent_eoc(you, 'EOC_PYROKIN_POTION_COMEDOWN', U.rng(43200, 108000))
   return true
 end
 C['EOC_PYROKIN_POTION_COMEDOWN'] = function(you, npc, ctx)
@@ -20561,7 +20588,7 @@ M['EOC_TELEKIN_POTION'] = function(you, npc, ctx)
   U.add_effect(you, 'effect_telekin_potion', TimeDuration.from_hours(30), nil, nil)
   U.add_effect(you, 'effect_matrix_potion_nether_boost', TimeDuration.from_hours(30), nil, nil)
   U.set_mutation(you, 'TELELIXIRDOWN')
-  util.queue_eoc(function(y) M['EOC_TELEKIN_POTION_COMEDOWN'](y, npc, ctx) end, you, U.rng(43200, 108000))
+  U.queue_persistent_eoc(you, 'EOC_TELEKIN_POTION_COMEDOWN', U.rng(43200, 108000))
   return true
 end
 C['EOC_TELEKIN_POTION_COMEDOWN'] = function(you, npc, ctx)
@@ -22557,7 +22584,7 @@ M['EOC_TELEPATH_POTION'] = function(you, npc, ctx)
   you:remove_effect(U.eid('effect_telepath_potion_comedown'))
   U.add_effect(you, 'effect_telepath_potion', TimeDuration.from_hours(30), nil, nil)
   U.add_effect(you, 'effect_matrix_potion_nether_boost', TimeDuration.from_hours(30), nil, nil)
-  util.queue_eoc(function(y) M['EOC_TELEPATH_POTION_COMEDOWN'](y, npc, ctx) end, you, U.rng(43200, 108000))
+  U.queue_persistent_eoc(you, 'EOC_TELEPATH_POTION_COMEDOWN', U.rng(43200, 108000))
   return true
 end
 C['EOC_TELEPATH_POTION_COMEDOWN'] = function(you, npc, ctx)
@@ -23605,11 +23632,14 @@ M['EOC_TELEPORT_ITEM_APPORT'] = function(you, npc, ctx)
       ctx['teleporter_item_apport_location'] = U.query_tile(you, {range = math.min((((m.spell_level(you, 'teleport_item_apport') * 1.25) + 2) * J.psionic_power_modifiers(you, npc, ctx)), 80), msg = 'Select apport location.'})
       if not ctx['teleporter_item_apport_location'] then return false end
       if U.truthy(U.b2n(ctx['teleporter_item_apport_location'] ~= nil)) then
-        if (U.badcond('EOC_TELEPORT_ITEM_APPORT', 'map_terrain_with_flag') or U.badcond('EOC_TELEPORT_ITEM_APPORT', 'map_terrain_with_flag')) then
+        -- DDA: map_terrain_with_flag WALL or DOOR at the target
+        if (function() local _m, _p = gapi.get_map(), ctx['teleporter_item_apport_location']; local _okf, _r = pcall(function() return _m:has_ter_flag_at('WALL', _p) or _m:has_ter_flag_at('DOOR', _p) end); return _okf and _r end)() then
           U.msg(you, 'You cannot apport an item inside a solid object.', MsgType.bad, ctx)
         else
-          U.teleport_to_pos(npc, ctx['teleporter_item_apport_location'])
-          U.msg(you, 'The item in your hands grows freezing cold for a moment before vanishing.', MsgType.neutral, ctx)
+          -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_ITEM_APPORT (2026-07-16).
+          if false then
+            U.msg(you, 'The item in your hands grows freezing cold for a moment before vanishing.', MsgType.neutral, ctx)
+          end
         end
       else
         U.msg(you, 'Canceled', MsgType.neutral, ctx)
@@ -24105,7 +24135,7 @@ M['EOC_TELEPORT_POTION'] = function(you, npc, ctx)
   you:remove_effect(U.eid('effect_teleport_potion_comedown'))
   U.add_effect(you, 'effect_teleport_potion', TimeDuration.from_hours(30), nil, nil)
   U.add_effect(you, 'effect_matrix_potion_nether_boost', TimeDuration.from_hours(30), nil, nil)
-  util.queue_eoc(function(y) M['EOC_TELEPORT_POTION_COMEDOWN'](y, npc, ctx) end, you, U.rng(43200, 108000))
+  U.queue_persistent_eoc(you, 'EOC_TELEPORT_POTION_COMEDOWN', U.rng(43200, 108000))
   return true
 end
 C['EOC_TELEPORT_POTION_COMEDOWN'] = function(you, npc, ctx)
@@ -24183,9 +24213,12 @@ C['EOC_TELEPORT_RELOCATION_PRE_CHECK'] = function(you, npc, ctx)
 end
 M['EOC_TELEPORT_RELOCATION_PRE_CHECK'] = function(you, npc, ctx)
   ctx = ctx or {}
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return (U.item_volume(_it) > 0) end}, function(_it)
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return (U.item_volume(_it) > 0) end}, function(_it)
     M['EOC_TELEPORT_RELOCATION_SELECTOR'](you, _it, ctx)
   end)
+  if not _ok then
+    U.msg(you, 'Try as you might, you cannot teleport nothing.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_SELECTOR'] = function(you, npc, ctx)
@@ -24208,10 +24241,19 @@ M['EOC_TELEPORT_RELOCATION_SELECT_01'] = function(you, npc, ctx)
   if not C['EOC_TELEPORT_RELOCATION_SELECT_01'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
-    U.teleport_to_saved(npc, you, 'gateway_destination_1')
-    U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+  -- DDA npc_teleport on the ITEM talker: move the wielded item, not the caster
+  -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_RELOCATION_PRE_CHECK (2026-11-28).
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
+    local _r = U.teleport_item_to_saved(you, _it, you, 'gateway_destination_1')
+    if _r == true then
+      U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+    elseif _r == 'blocked' then
+      U.msg(you, 'The Nether will not open a way that far while you are mounted or aboard a vehicle.', MsgType.bad, ctx)
+    end
   end)
+  if not _ok then
+    U.msg(you, 'The items in your hands flicker and appear to shrink before returning to normal.  Nothing else happens.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_SELECT_02'] = function(you, npc, ctx)
@@ -24223,10 +24265,19 @@ M['EOC_TELEPORT_RELOCATION_SELECT_02'] = function(you, npc, ctx)
   if not C['EOC_TELEPORT_RELOCATION_SELECT_02'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
-    U.teleport_to_saved(npc, you, 'gateway_destination_2')
-    U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+  -- DDA npc_teleport on the ITEM talker: move the wielded item, not the caster
+  -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_RELOCATION_PRE_CHECK (2026-11-28).
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
+    local _r = U.teleport_item_to_saved(you, _it, you, 'gateway_destination_2')
+    if _r == true then
+      U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+    elseif _r == 'blocked' then
+      U.msg(you, 'The Nether will not open a way that far while you are mounted or aboard a vehicle.', MsgType.bad, ctx)
+    end
   end)
+  if not _ok then
+    U.msg(you, 'The items in your hands flicker and appear to shrink before returning to normal.  Nothing else happens.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_SELECT_03'] = function(you, npc, ctx)
@@ -24238,10 +24289,19 @@ M['EOC_TELEPORT_RELOCATION_SELECT_03'] = function(you, npc, ctx)
   if not C['EOC_TELEPORT_RELOCATION_SELECT_03'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
-    U.teleport_to_saved(npc, you, 'gateway_destination_3')
-    U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+  -- DDA npc_teleport on the ITEM talker: move the wielded item, not the caster
+  -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_RELOCATION_PRE_CHECK (2026-11-28).
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
+    local _r = U.teleport_item_to_saved(you, _it, you, 'gateway_destination_3')
+    if _r == true then
+      U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+    elseif _r == 'blocked' then
+      U.msg(you, 'The Nether will not open a way that far while you are mounted or aboard a vehicle.', MsgType.bad, ctx)
+    end
   end)
+  if not _ok then
+    U.msg(you, 'The items in your hands flicker and appear to shrink before returning to normal.  Nothing else happens.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_SELECT_04'] = function(you, npc, ctx)
@@ -24253,10 +24313,19 @@ M['EOC_TELEPORT_RELOCATION_SELECT_04'] = function(you, npc, ctx)
   if not C['EOC_TELEPORT_RELOCATION_SELECT_04'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
-    U.teleport_to_saved(npc, you, 'gateway_destination_4')
-    U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+  -- DDA npc_teleport on the ITEM talker: move the wielded item, not the caster
+  -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_RELOCATION_PRE_CHECK (2026-11-28).
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
+    local _r = U.teleport_item_to_saved(you, _it, you, 'gateway_destination_4')
+    if _r == true then
+      U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+    elseif _r == 'blocked' then
+      U.msg(you, 'The Nether will not open a way that far while you are mounted or aboard a vehicle.', MsgType.bad, ctx)
+    end
   end)
+  if not _ok then
+    U.msg(you, 'The items in your hands flicker and appear to shrink before returning to normal.  Nothing else happens.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_SELECT_05'] = function(you, npc, ctx)
@@ -24268,10 +24337,19 @@ M['EOC_TELEPORT_RELOCATION_SELECT_05'] = function(you, npc, ctx)
   if not C['EOC_TELEPORT_RELOCATION_SELECT_05'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
-    U.teleport_to_saved(npc, you, 'gateway_destination_5')
-    U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+  -- DDA npc_teleport on the ITEM talker: move the wielded item, not the caster
+  -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_RELOCATION_PRE_CHECK (2026-11-28).
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
+    local _r = U.teleport_item_to_saved(you, _it, you, 'gateway_destination_5')
+    if _r == true then
+      U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+    elseif _r == 'blocked' then
+      U.msg(you, 'The Nether will not open a way that far while you are mounted or aboard a vehicle.', MsgType.bad, ctx)
+    end
   end)
+  if not _ok then
+    U.msg(you, 'The items in your hands flicker and appear to shrink before returning to normal.  Nothing else happens.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_SELECT_06'] = function(you, npc, ctx)
@@ -24283,10 +24361,19 @@ M['EOC_TELEPORT_RELOCATION_SELECT_06'] = function(you, npc, ctx)
   if not C['EOC_TELEPORT_RELOCATION_SELECT_06'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
-    U.teleport_to_saved(npc, you, 'gateway_destination_6')
-    U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+  -- DDA npc_teleport on the ITEM talker: move the wielded item, not the caster
+  -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_RELOCATION_PRE_CHECK (2026-11-28).
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
+    local _r = U.teleport_item_to_saved(you, _it, you, 'gateway_destination_6')
+    if _r == true then
+      U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+    elseif _r == 'blocked' then
+      U.msg(you, 'The Nether will not open a way that far while you are mounted or aboard a vehicle.', MsgType.bad, ctx)
+    end
   end)
+  if not _ok then
+    U.msg(you, 'The items in your hands flicker and appear to shrink before returning to normal.  Nothing else happens.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_SELECT_07'] = function(you, npc, ctx)
@@ -24298,10 +24385,19 @@ M['EOC_TELEPORT_RELOCATION_SELECT_07'] = function(you, npc, ctx)
   if not C['EOC_TELEPORT_RELOCATION_SELECT_07'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
-    U.teleport_to_saved(npc, you, 'gateway_destination_7')
-    U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+  -- DDA npc_teleport on the ITEM talker: move the wielded item, not the caster
+  -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_RELOCATION_PRE_CHECK (2026-11-28).
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
+    local _r = U.teleport_item_to_saved(you, _it, you, 'gateway_destination_7')
+    if _r == true then
+      U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+    elseif _r == 'blocked' then
+      U.msg(you, 'The Nether will not open a way that far while you are mounted or aboard a vehicle.', MsgType.bad, ctx)
+    end
   end)
+  if not _ok then
+    U.msg(you, 'The items in your hands flicker and appear to shrink before returning to normal.  Nothing else happens.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_SELECT_08'] = function(you, npc, ctx)
@@ -24313,10 +24409,19 @@ M['EOC_TELEPORT_RELOCATION_SELECT_08'] = function(you, npc, ctx)
   if not C['EOC_TELEPORT_RELOCATION_SELECT_08'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
-    U.teleport_to_saved(npc, you, 'gateway_destination_8')
-    U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+  -- DDA npc_teleport on the ITEM talker: move the wielded item, not the caster
+  -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_RELOCATION_PRE_CHECK (2026-11-28).
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
+    local _r = U.teleport_item_to_saved(you, _it, you, 'gateway_destination_8')
+    if _r == true then
+      U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+    elseif _r == 'blocked' then
+      U.msg(you, 'The Nether will not open a way that far while you are mounted or aboard a vehicle.', MsgType.bad, ctx)
+    end
   end)
+  if not _ok then
+    U.msg(you, 'The items in your hands flicker and appear to shrink before returning to normal.  Nothing else happens.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_SELECT_09'] = function(you, npc, ctx)
@@ -24328,10 +24433,19 @@ M['EOC_TELEPORT_RELOCATION_SELECT_09'] = function(you, npc, ctx)
   if not C['EOC_TELEPORT_RELOCATION_SELECT_09'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
-    U.teleport_to_saved(npc, you, 'gateway_destination_9')
-    U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+  -- DDA npc_teleport on the ITEM talker: move the wielded item, not the caster
+  -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_RELOCATION_PRE_CHECK (2026-11-28).
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
+    local _r = U.teleport_item_to_saved(you, _it, you, 'gateway_destination_9')
+    if _r == true then
+      U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+    elseif _r == 'blocked' then
+      U.msg(you, 'The Nether will not open a way that far while you are mounted or aboard a vehicle.', MsgType.bad, ctx)
+    end
   end)
+  if not _ok then
+    U.msg(you, 'The items in your hands flicker and appear to shrink before returning to normal.  Nothing else happens.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_SELECT_10'] = function(you, npc, ctx)
@@ -24343,10 +24457,19 @@ M['EOC_TELEPORT_RELOCATION_SELECT_10'] = function(you, npc, ctx)
   if not C['EOC_TELEPORT_RELOCATION_SELECT_10'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
-    U.teleport_to_saved(npc, you, 'gateway_destination_10')
-    U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+  -- DDA npc_teleport on the ITEM talker: move the wielded item, not the caster
+  -- Unreachable: mom_eoc.lua overrides EOC_TELEPORT_RELOCATION_PRE_CHECK (2026-11-28).
+  local _ok = U.run_inv_eocs(you, ctx, 'all', {wielded_only = true, cond = function(_it) return ((U.item_volume(_it) <= (((m.spell_level(you, 'teleport_relocation') * 10000) + 10000) * J.psionic_power_modifiers(you, npc, ctx))) and (U.item_volume(_it) > 0)) end}, function(_it)
+    local _r = U.teleport_item_to_saved(you, _it, you, 'gateway_destination_10')
+    if _r == true then
+      U.msg(you, 'The items in your hands vanish with a faint pop sound.', MsgType.neutral, ctx)
+    elseif _r == 'blocked' then
+      U.msg(you, 'The Nether will not open a way that far while you are mounted or aboard a vehicle.', MsgType.bad, ctx)
+    end
   end)
+  if not _ok then
+    U.msg(you, 'The items in your hands flicker and appear to shrink before returning to normal.  Nothing else happens.', MsgType.neutral, ctx)
+  end
   return true
 end
 C['EOC_TELEPORT_RELOCATION_TELEPORT_01'] = function(you, npc, ctx)
@@ -26637,7 +26760,7 @@ M['EOC_VITAKIN_POTION'] = function(you, npc, ctx)
   you:remove_effect(U.eid('effect_vitakin_potion_comedown'))
   U.add_effect(you, 'effect_vitakin_potion', TimeDuration.from_hours(30), nil, nil)
   U.add_effect(you, 'effect_matrix_potion_nether_boost', TimeDuration.from_hours(30), nil, nil)
-  util.queue_eoc(function(y) M['EOC_VITAKIN_POTION_COMEDOWN'](y, npc, ctx) end, you, U.rng(43200, 108000))
+  U.queue_persistent_eoc(you, 'EOC_VITAKIN_POTION_COMEDOWN', U.rng(43200, 108000))
   return true
 end
 C['EOC_VITAKIN_POTION_COMEDOWN'] = function(you, npc, ctx)

@@ -100,6 +100,36 @@ game.iuse_functions["MOM_HACK"] = function(params)
   return 0
 end
 
+-- Remote noetic interference device (lua/mom_rnid.lua).  The unattuned device
+-- attunes beside a fresh human corpse; hits from the attuned rifle (params:
+-- char, target, success; creature.cpp ranged hit + melee.cpp) wipe the target.
+game.iuse_functions["MOM_RNID_ATTUNE"] = function(params)
+  if mod.rnid and mod.rnid.iuse_attune then return mod.rnid.iuse_attune(params) or 0 end
+  return 0
+end
+game.add_hook("on_creature_attacked_by_character", function(params)
+  if mod.rnid and mod.rnid.on_attacked then return mod.rnid.on_attacked(params) end
+end)
+
+-- Reporting failed missions (lua/mom_mission_fail.lua): BN's "I failed" line
+-- is gated on an unimplemented condition, so flag the giver before responses
+-- are built and mark the mission reported when you take the failure route.
+-- on_dialogue_start MUST return "" (2026-11-22-E crash fix).  BN npctalk.cpp
+-- reads every hook entry with get<std::string>("result") -- not get_or -- so a
+-- hook returning nil (or erroring) is an unprotected sol type error = sol2
+-- panic = hard crash the moment any NPC conversation opens.  "" is skipped by
+-- the engine (empty = no topic change).  on_dialogue_option uses get_or, so
+-- nil is safe there.
+game.add_hook("on_dialogue_start", function(params)
+  pcall(function()
+    if mod.mission_fail then mod.mission_fail.on_dialogue_start(params) end
+  end)
+  return ""
+end)
+game.add_hook("on_dialogue_option", function(params)
+  if mod.mission_fail then mod.mission_fail.on_dialogue_option(params) end
+end)
+
 -- Contemplation recipes: crafting a "contemplation: <power>" recipe fires this
 -- on completion; mod.on_craft_result runs the mapped study/learning EOC.
 game.add_hook("on_craft_result", function(params)

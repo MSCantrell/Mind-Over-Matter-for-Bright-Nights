@@ -1,0 +1,30 @@
+[
+  {
+    "type": "item_group",
+    "subtype": "distribution",
+    "id": "dist_rnid",
+    "//": "Remote noetic interference device spawns (2026-11-21): mostly unattuned units, as the GLASS ANVIL memo says they ship.",
+    "items": [
+      {
+        "item": "rnid_rifle",
+        "prob": 1
+      },
+      {
+        "item": "rnid_rifle_unattuned",
+        "prob": 2
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "subtype": "distribution",
+    "id": "schematics",
+    "//": "APPENDS to BN's science-lab schematics group (same id + same distribution subtype -> Item_factory::make_group_or_throw reuses the existing group).",
+    "items": [
+      [
+        "schematics_rnid",
+        15
+      ]
+    ]
+  }
+]

@@ -58,6 +58,10 @@
       [
         "schematics_telepathic_focusing_tool",
         1
+      ],
+      [
+        "schematics_rnid",
+        3
       ]
     ]
   },

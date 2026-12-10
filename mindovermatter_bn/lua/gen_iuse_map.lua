@@ -16,6 +16,18 @@ return {
   ['matrix_crystal_telekinesis'] = { eocs = { 'EOC_TELEKIN_MATRIX_AWAKENING' }, consume = true, need_wielding = true },
   ['matrix_crystal_telepathy'] = { eocs = { 'EOC_TEEP_MATRIX_AWAKENING' }, consume = true, need_wielding = true },
   ['matrix_crystal_teleportation'] = { eocs = { 'EOC_TELEPORT_MATRIX_AWAKENING' }, consume = true, need_wielding = true },
+  -- Crystalline elixirs (2026-11-21): DDA fired these via consumption_effect_on_conditions,
+  -- which BN lacks.  BN's eat path invokes a comestible's use_action and aborts the drink
+  -- unless it returns > 0, so `drink = true` makes iuse_eoc_item return 1; the drink
+  -- itself uses up the item (consume = false).
+  ['matrix_crystal_biokin_dust_potion'] = { eocs = { 'EOC_BIOKIN_POTION' }, consume = false, need_wielding = false, drink = true },
+  ['matrix_crystal_clair_dust_potion'] = { eocs = { 'EOC_CLAIR_POTION' }, consume = false, need_wielding = false, drink = true },
+  ['matrix_crystal_electrokin_dust_potion'] = { eocs = { 'EOC_ELECTROKIN_POTION' }, consume = false, need_wielding = false, drink = true },
+  ['matrix_crystal_photokin_dust_potion'] = { eocs = { 'EOC_PHOTOKIN_POTION' }, consume = false, need_wielding = false, drink = true },
+  ['matrix_crystal_pyrokin_dust_potion'] = { eocs = { 'EOC_PYROKIN_POTION' }, consume = false, need_wielding = false, drink = true },
+  ['matrix_crystal_telekin_dust_potion'] = { eocs = { 'EOC_TELEKIN_POTION' }, consume = false, need_wielding = false, drink = true },
+  ['matrix_crystal_telepath_dust_potion'] = { eocs = { 'EOC_TELEPATH_POTION' }, consume = false, need_wielding = false, drink = true },
+  ['matrix_crystal_teleport_dust_potion'] = { eocs = { 'EOC_TELEPORT_POTION' }, consume = false, need_wielding = false, drink = true },
   ['psi_usb_rad_recipes'] = { eocs = { 'EOC_PSI_USB_RAD_RECIPE' }, consume = false, need_wielding = false },
   ['psionic_transporter_remote_on'] = { eocs = { 'EOC_PSI_TRANSPORTER_REMOTE_TELEPORT' }, consume = false, need_wielding = false },
   ['translation_stone'] = { eocs = { 'EOC_NETHER_EFFECT_APPLY_TELEPORT_MISJUMP' }, consume = true, need_wielding = false },

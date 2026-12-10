@@ -131,6 +131,31 @@ return function(mod)
     return gapi.rng(a, b)
   end
 
+  -- Restart-safe delayed EOC (2026-11-21, elixir comedowns).  util.queue is
+  -- in-memory, so a quit + relaunch drops anything queued -- fine for 1-turn
+  -- follow-ups, not for a comedown 12-30 hours out.  The fire turn is also
+  -- stored in a character var (mom_pq_<EOC_ID>); mom_hooks.cold_boot_rearm
+  -- re-queues any still-pending one on the first load after a process boot.
+  -- The var clears only when ITS entry fires, so a second dose (which, like
+  -- DDA, queues a second comedown) keeps the later deadline armed.
+  function U.fire_persistent_eoc(who, eoc_id, fire)
+    if V.uget(who, 'pq_' .. eoc_id) == fire then V.uset(who, 'pq_' .. eoc_id, 0) end
+    local fn = mod.eoc and mod.eoc[eoc_id]
+    if not fn then
+      once(eoc_id .. "|pq", "persistent EOC " .. eoc_id .. " not in mod.eoc")
+      return
+    end
+    local ok, err = pcall(fn, who, who, {})
+    if not ok then gdebug.log_error("MoM-BN: " .. eoc_id .. ": " .. tostring(err)) end
+  end
+
+  function U.queue_persistent_eoc(who, eoc_id, delay)
+    delay = math.max(1, math.floor(delay))
+    local fire = gapi.current_turn():to_turn() + delay
+    V.uset(who, 'pq_' .. eoc_id, fire)
+    mod.util.queue_eoc(function(y) U.fire_persistent_eoc(y, eoc_id, fire) end, who, delay)
+  end
+
   function U.rng_dur(a, b)
     return TimeDuration.make_random(a, b)
   end
@@ -1338,11 +1363,46 @@ return function(mod)
   -- (bubble-local — fine for the adjacent NPCs the gateway powers move).
   local function place_at_abs(target, abs)
     if U.is_avatar(target) then
+      -- game::place_player_overmap first runs a FULL place_player (traps,
+      -- fields, critter displacement) at (the avatar's CURRENT bub xy, the
+      -- destination z) on the freshly loaded map -- an arbitrary tile near the
+      -- destination.  Open air there = ledge trap: Relocation cast from a 3rd
+      -- floor to a ground-level destination dropped the caster 3 stories for
+      -- 340 damage on the hop home (user report 2026-11-29); Gateway to or from
+      -- a raised spot can do the same.  Pre-set the avatar's raw position (no
+      -- place_player, no traps) to the xy the destination WILL have after the
+      -- reload, so that intermediate tile IS the destination.  The new map's
+      -- origin is project_to_sm(dest omt) - g_half_mapsize submaps
+      -- (game.cpp place_player_overmap); 12 ms per submap, 2 sm per OMT.
+      -- Skipped aboard a vehicle: place_player_overmap unboards at u.bub_pos(),
+      -- which must still be the seat.
+      guarded("place_at_abs_preset", function()
+        local map = gapi.get_map()
+        local cur = target:get_pos_ms()
+        local aboard = select(2, pcall(function()
+          return map:has_vehicle_part_with_feature_at(cur, "BOARDABLE", false)
+        end)) == true
+        if aboard then return false end
+        local half = math.floor((map:get_map_size() / 12 - 1) / 2)
+        local ox = (math.floor(abs.x / 24) * 2 - half) * 12
+        local oy = (math.floor(abs.y / 24) * 2 - half) * 12
+        local nx, ny = abs.x - ox, abs.y - oy
+        local size = map:get_map_size()
+        if nx < 0 or ny < 0 or nx >= size or ny >= size then return false end
+        target:set_pos_ms(TripointBubMs.new(nx, ny, cur.z))
+        return true
+      end, false)
       gapi.place_player_overmap_at(coords.project_to_omt(abs))
       gapi.place_player_local_at(gapi.abs_to_bub(abs))
     else
       target:set_pos_ms(gapi.abs_to_bub(abs))
     end
+  end
+
+  -- Public: every avatar long-distance teleport should come through here
+  -- (the intermediate-tile preset above).  2026-11-29.
+  function U.place_avatar_at_abs(who, abs)
+    return guarded("place_avatar_at_abs", function() place_at_abs(who, abs); return true end, false)
   end
 
   -- Recall `target` to a saved location variable (store_who holds the var; nil
@@ -1366,6 +1426,85 @@ return function(mod)
         gapi.place_player_local_at(pos)
       else
         target:set_pos_ms(pos)
+      end
+      return true
+    end, false)
+  end
+
+  -- ---- item teleports (Relocation)
+  -- DDA's `npc_teleport` with an ITEM talker moves the item.  The transpiled
+  -- Relocation EOCs handed the item to teleport_to_saved, which moves
+  -- CREATURES -- and U.is_avatar(item) errors into its `true` fallback, so the
+  -- caster was teleported instead (user report 2026-11-28).
+  --
+  -- Carried items only, same as the Apportation override (mom_eoc.lua): the
+  -- one proven Lua detach is Character:remove_item (inventory, incl. worn
+  -- containers' contents) -> map:add_item.  The WIELDED item can't be taken:
+  -- unwield() pops the dispose menu, and an element of
+  -- remove_items_if({wielded=true})'s returned vector is NOT a Detached<item>
+  -- -- map:add_item rejects it ("no matching function call") and the item is
+  -- destroyed with the vector.  That ate a playtest item on 2026-11-28.
+  -- Refuses wielded/worn items outright: remove_item on those is the
+  -- null_item_reference crash (see remove_item_with).
+  local function detach_carried(who, it)
+    local okw, w = pcall(function() return who:is_wielding(it) end)
+    local okn, n = pcall(function() return who:is_worn(it) end)
+    if not (okw and okn) or w or n then return nil end
+    local ok, d = pcall(function() return who:remove_item(it) end)
+    if not (ok and d) then return nil end
+    -- a miss hands back the null-item stub (volume 0 / unreadable)
+    local vok, v = pcall(function() return U.item_volume(d) end)
+    if vok and type(v) == "number" and v > 0 then return d end
+    return nil
+  end
+
+  local function bub_in_bounds(map, p)
+    local size = map:get_map_size()
+    return p.x >= 0 and p.y >= 0 and p.x < size and p.y < size and p.z >= -10 and p.z <= 10
+  end
+
+  -- Send carried item `it` to a saved location (Gateway attunement).  Lua can
+  -- only write items into the loaded bubble, so a far destination is reached
+  -- the one way BN allows: hop the avatar there (Gateway's own place_at_abs),
+  -- set the item down, hop straight back, all inside one call (no turn
+  -- passes).  game::place_player_overmap dismounts and unboards, which Lua
+  -- can't undo, so the far case refuses while mounted or aboard a vehicle.
+  -- Returns true, false (nothing happened), "blocked" (mounted/vehicle),
+  -- "stuck" (won't come loose) or "home" (far drop failed; item at your feet).
+  function U.teleport_item_to_saved(who, it, store_who, name)
+    if not (who and it) then return false end
+    local abs = read_saved_abs(store_who, name)
+    if not abs then return false end
+    return guarded("teleport_item_to_saved:" .. name, function()
+      local map = gapi.get_map()
+      local here = who:get_pos_ms()
+      local dest_bub = gapi.abs_to_bub(abs)
+      local near = bub_in_bounds(map, dest_bub)
+      if not near then
+        local mounted = select(2, pcall(function() return who:is_mounted() end)) == true
+        local aboard = select(2, pcall(function()
+          return map:has_vehicle_part_with_feature_at(here, "BOARDABLE", false)
+        end)) == true
+        if mounted or aboard then return "blocked" end
+      end
+      local d = detach_carried(who, it)
+      if not d then return "stuck" end
+      if near then
+        local left = map:add_item(dest_bub, d)
+        if left then map:add_item(here, left); return "home" end
+        return true
+      end
+      local home = gapi.bub_to_abs(here)
+      local okp, err = pcall(function()
+        place_at_abs(who, abs)
+        d = gapi.get_map():add_item(gapi.abs_to_bub(abs), d)   -- nil once placed
+      end)
+      place_at_abs(who, home)
+      if d then
+        -- the far drop failed: don't lose the item, set it at the caster's feet
+        gapi.get_map():add_item(gapi.abs_to_bub(home), d)
+        if not okp then once("item_tp_far", "far item drop failed: " .. tostring(err)) end
+        return "home"
       end
       return true
     end, false)
@@ -1897,6 +2036,9 @@ return function(mod)
   end
 
   local function set_item_power(it, value)
+    -- Only things that can hold battery charge themselves: a holster/container reports the
+    -- ammo of a cell stored inside it, and ammo_set on the carrier is a debugmsg.  2026-12-10.
+    if not (it:is_magazine() or it:is_tool() or it:is_gun()) then return end
     BATTERY_ITYPE = BATTERY_ITYPE or ItypeId.new("battery")
     local cap = it:ammo_capacity(false)
     it:ammo_set(BATTERY_ITYPE, U.clamp(U.round(value), 0, cap))

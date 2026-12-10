@@ -10,7 +10,8 @@
     "size": 9,
     "power": 30,
     "food_supply": 115200,
-    "wealth": 50000,
+    "//wealth": "2026-11-22: 2,000,000 so Ray's vegetable restock (npc::shop_restock = wealth x 0.0075) is worth $150, about a hundred vegetables.  Was 50000 ($3.75).  Wealth is saved per game: existing saves keep the old value unless master.gsav is edited.",
+    "wealth": 2000000,
     "relations": {
       "psi_alliance": {
         "kill on sight": false,
@@ -149,6 +150,8 @@
     "id": "NC_PSI_ALLIANCE_BRUISER",
     "name": { "str": "Biokinetic" },
     "job_description": "I eat.  Then I lift things.  Then I eat.",
+    "//": "2026-11-22: Ray runs the mess-hall vegetable stall.  shopkeeper_item_group makes BN treat him as a shopkeeper (npc::is_shopkeeper); npc::shop_restock refills him from this group every 3 days, worth faction wealth x 0.0075 (see psi_alliance wealth).  Shopkeepers also list camp-owned items within PICKUP_RANGE (6) of them.",
+    "shopkeeper_item_group": "mom_psi_ray_veggies",
     "common": false,
     "traits": [ { "group": "Appearance_demographics" }, { "group": "trait_group_BIOKINETIC" } ],
     "bonus_str": { "rng": [ 2, 4 ] },
@@ -550,6 +553,7 @@
     "responses": [
       { "text": "Where do I find Constance?", "topic": "TALK_PSI_ALLIANCE_WHERE_LEADER", "condition": { "not": { "u_has_var": "psi_alliance_met_leader", "type": "dialogue", "context": "psi_alliance", "value": "yes" } } },
       { "text": "What's with the tally board?", "topic": "TALK_PSI_ALLIANCE_RAY_ABOUT" },
+      { "text": "Got any vegetables to trade?", "topic": "TALK_PSI_ALLIANCE_RAY_SHOP", "condition": { "u_has_var": "psi_alliance_met_leader", "type": "dialogue", "context": "psi_alliance", "value": "yes" } },
       {"text": "Could you use your gift to help me with something?", "topic": "TALK_PSI_SERVICE", "condition": {"or": [{"and": [{"npc_has_trait": "BIOKINETIC"}, {"u_has_var": "svc_biokinetic", "type": "dialogue", "context": "psi_alliance", "value": "yes"}]}, {"and": [{"npc_has_trait": "CLAIRSENTIENT"}, {"u_has_var": "svc_clairsentient", "type": "dialogue", "context": "psi_alliance", "value": "yes"}]}, {"and": [{"npc_has_trait": "ELECTROKINETIC"}, {"u_has_var": "svc_electrokinetic", "type": "dialogue", "context": "psi_alliance", "value": "yes"}]}, {"and": [{"npc_has_trait": "PHOTOKINETIC"}, {"u_has_var": "svc_photokinetic", "type": "dialogue", "context": "psi_alliance", "value": "yes"}]}, {"and": [{"npc_has_trait": "PYROKINETIC"}, {"u_has_var": "svc_pyrokinetic", "type": "dialogue", "context": "psi_alliance", "value": "yes"}]}, {"and": [{"npc_has_trait": "TELEKINETIC"}, {"u_has_var": "svc_telekinetic", "type": "dialogue", "context": "psi_alliance", "value": "yes"}]}, {"and": [{"npc_has_trait": "TELEPATH"}, {"u_has_var": "svc_telepath", "type": "dialogue", "context": "psi_alliance", "value": "yes"}]}, {"and": [{"npc_has_trait": "TELEPORTER"}, {"u_has_var": "svc_teleporter", "type": "dialogue", "context": "psi_alliance", "value": "yes"}]}]}},
       {"text": "Could you use your gift to help me with something?", "topic": "TALK_PSI_SERVICE_LOCKED", "condition": {"or": [{"and": [{"npc_has_trait": "BIOKINETIC"}, {"not": {"u_has_var": "svc_biokinetic", "type": "dialogue", "context": "psi_alliance", "value": "yes"}}]}, {"and": [{"npc_has_trait": "CLAIRSENTIENT"}, {"not": {"u_has_var": "svc_clairsentient", "type": "dialogue", "context": "psi_alliance", "value": "yes"}}]}, {"and": [{"npc_has_trait": "ELECTROKINETIC"}, {"not": {"u_has_var": "svc_electrokinetic", "type": "dialogue", "context": "psi_alliance", "value": "yes"}}]}, {"and": [{"npc_has_trait": "PHOTOKINETIC"}, {"not": {"u_has_var": "svc_photokinetic", "type": "dialogue", "context": "psi_alliance", "value": "yes"}}]}, {"and": [{"npc_has_trait": "PYROKINETIC"}, {"not": {"u_has_var": "svc_pyrokinetic", "type": "dialogue", "context": "psi_alliance", "value": "yes"}}]}, {"and": [{"npc_has_trait": "TELEKINETIC"}, {"not": {"u_has_var": "svc_telekinetic", "type": "dialogue", "context": "psi_alliance", "value": "yes"}}]}, {"and": [{"npc_has_trait": "TELEPATH"}, {"not": {"u_has_var": "svc_telepath", "type": "dialogue", "context": "psi_alliance", "value": "yes"}}]}, {"and": [{"npc_has_trait": "TELEPORTER"}, {"not": {"u_has_var": "svc_teleporter", "type": "dialogue", "context": "psi_alliance", "value": "yes"}}]}]}},
       { "text": "See you around.", "topic": "TALK_DONE" }
@@ -1679,7 +1683,7 @@
           "yes": "You look cold.  Everyone always looks cold.",
           "no": {
             "npc_has_trait": "PHOTOKINETIC",
-            "yes": "The basement's doing well.  Hungry?",
+            "yes": "Heading out after dark?",
             "no": {
               "npc_has_trait": "CLAIRSENTIENT",
               "yes": "Tell me what you're looking for.",
@@ -1760,12 +1764,12 @@
       "topic": "TALK_DONE"
     },
     {
-      "text": "Anything growing in the basement?",
+      "text": "Can you help me see in the dark?",
       "condition": {
         "npc_has_trait": "PHOTOKINETIC"
       },
       "effect": {
-        "npc_add_effect": "mom_psi_svc_produce",
+        "npc_add_effect": "mom_psi_svc_nightsight",
         "duration": 2
       },
       "topic": "TALK_DONE"
@@ -1869,7 +1873,7 @@
 
 {
   "type": "effect_type",
-  "id": "mom_psi_svc_produce",
+  "id": "mom_psi_svc_nightsight",
   "name": [
     ""
   ],
@@ -1963,6 +1967,38 @@
 },
 
 {
+  "//": "Photokinetic 'see in the dark' service (2026-11-22, replaced the basement produce; user design).  24 h of Full Night Vision: while the effect is up, mom_psi_services grants the hidden trait MOM_PSI_NIGHT_EYES, which carries the same night_vision_range (10) as the base-game NIGHTVISION3 trait.  In BN that one number is all of Full Night Vision: Character::night_vision_sight_range for seeing, and character_funcs::fine_detail_vision_mod for reading and crafting in the dark.  A trait, not the effect flag EFFECT_NIGHT_VISION: the flag gives the same range but also the night-vision-goggle tint.",
+  "type": "effect_type",
+  "id": "mom_psi_night_eyes",
+  "name": [
+    "Night Eyes"
+  ],
+  "desc": [
+    "A photokinetic has opened your eyes to the faintest light.  You see in pitch blackness, and can read in the dark."
+  ],
+  "max_duration": "24 hours",
+  "rating": "good",
+  "apply_message": "The shadows thin out and turn gray.  You can see.",
+  "remove_message": "The dark closes back in as the borrowed sight fades.",
+  "flags": [
+    "EFFECT_LUA_ON_ADDED",
+    "EFFECT_LUA_ON_REMOVED"
+  ]
+},
+
+{
+  "type": "mutation",
+  "id": "MOM_PSI_NIGHT_EYES",
+  "name": "Night Eyes",
+  "points": 0,
+  "description": "Hidden carrier for the mom_psi_night_eyes effect.",
+  "valid": false,
+  "purifiable": false,
+  "player_display": false,
+  "night_vision_range": 10
+},
+
+{
   "//": "Telepath 'calm your mind' service: +30 for 24 h.",
   "type": "morale_type",
   "id": "morale_mom_psi_calm",
@@ -1984,7 +2020,7 @@
         "yes": "Every spark I've got goes into the battery bank.  Bring me someone else who can make a current, and I'll have charge to spare for your gear.",
         "no": {
           "npc_has_trait": "PHOTOKINETIC",
-          "yes": "The basement takes everything I have just to keep the tomatoes alive.  Bring home another photokinetic, and there'll be enough to send some with you.",
+          "yes": "The basement takes every bit of light I have just to keep the tomatoes alive.  Bring home another photokinetic, and I'll have enough left over to do something about your eyes.",
           "no": {
             "npc_has_trait": "PYROKINETIC",
             "yes": "The forge eats all the heat I can make.  Find me another fire-starter, and I'll have warmth to spare for you.",

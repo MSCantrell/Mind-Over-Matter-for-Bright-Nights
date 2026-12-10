@@ -20,6 +20,7 @@
     "phase": "liquid",
     "container": "bottle_plastic",
     "quench": 50,
+    "use_action": "MOM_EOC_ITEM",
     "flags": [
       "EATEN_COLD",
       "NUTRIENT_OVERRIDE",
@@ -50,6 +51,7 @@
     "phase": "liquid",
     "container": "bottle_plastic",
     "quench": 50,
+    "use_action": "MOM_EOC_ITEM",
     "flags": [
       "EATEN_COLD",
       "NUTRIENT_OVERRIDE",
@@ -80,6 +82,7 @@
     "phase": "liquid",
     "container": "bottle_plastic",
     "quench": 50,
+    "use_action": "MOM_EOC_ITEM",
     "flags": [
       "EATEN_COLD",
       "NUTRIENT_OVERRIDE",
@@ -110,6 +113,7 @@
     "phase": "liquid",
     "container": "bottle_plastic",
     "quench": 50,
+    "use_action": "MOM_EOC_ITEM",
     "flags": [
       "EATEN_COLD",
       "NUTRIENT_OVERRIDE",
@@ -140,6 +144,7 @@
     "phase": "liquid",
     "container": "bottle_plastic",
     "quench": 50,
+    "use_action": "MOM_EOC_ITEM",
     "flags": [
       "EATEN_COLD",
       "NUTRIENT_OVERRIDE",
@@ -170,6 +175,7 @@
     "phase": "liquid",
     "container": "bottle_plastic",
     "quench": 50,
+    "use_action": "MOM_EOC_ITEM",
     "flags": [
       "EATEN_COLD",
       "NUTRIENT_OVERRIDE",
@@ -200,6 +206,7 @@
     "phase": "liquid",
     "container": "bottle_plastic",
     "quench": 50,
+    "use_action": "MOM_EOC_ITEM",
     "flags": [
       "EATEN_COLD",
       "NUTRIENT_OVERRIDE",
@@ -230,6 +237,7 @@
     "phase": "liquid",
     "container": "bottle_plastic",
     "quench": 50,
+    "use_action": "MOM_EOC_ITEM",
     "flags": [
       "EATEN_COLD",
       "NUTRIENT_OVERRIDE",

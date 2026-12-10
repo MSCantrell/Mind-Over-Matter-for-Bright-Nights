@@ -571,6 +571,9 @@ return function(mod)
                            "EOC_MOM_SCEN_HEART_OF_FIRE_PAIN_DISABLES_PSI" }
   local PAIN_EID = EffectTypeId.new("effect_psi_too_much_pain_cant_channel")
 
+  local STOP_SPELLS = { classless_toggleable_concentration_end = true,
+                        classless_specific_concentration_end = true }
+
   local function pain_blocks(who)
     -- Already on (a second try in the same turn): the gate EOCs skip, so say it.
     if who:has_effect(PAIN_EID) then
@@ -878,6 +881,11 @@ return function(mod)
     if not (who and sp) then return end
     local ok, key = pcall(function() return sp.id:str() end)
     if not ok or not mod.psi_powers[key] then return end
+    -- 2026-11-22 (user): letting go is not using a power.  Stop Concentrating
+    -- skips the pain and nullification gates ("You're in too much pain to stop
+    -- concentrating?  No.").  It has no school, so none of the cast setup
+    -- below applies to it either.
+    if STOP_SPELLS[key] then return end
     if nullify_active(who) then
       mod.u.msg(who, "You reach for the power, but something smothers it.  "
         .. "Your psionics are nullified.", MsgType.bad, nil)
@@ -1965,6 +1973,15 @@ return function(mod)
   end
 
   function mod.iuse_eoc_item(params)
+    -- Elixirs (entry.drink) must return > 0: BN's Character::eat invokes the
+    -- use_action first and cancels the drink on <= 0 (consumption.cpp:905).
+    -- Decided up front so an EOC error still lets the drink go through.
+    local used = 0
+    do
+      local it0 = params and params.item
+      local okd, e0 = pcall(function() return mod.iuse_eoc[it0:get_type():str()] end)
+      if okd and e0 and e0.drink then used = 1 end
+    end
     local ok, err = pcall(function()
       local you = params and params.user
       local it = params and params.item
@@ -1995,7 +2012,7 @@ return function(mod)
     if not ok then
       gdebug.log_error("MoM-BN: iuse_eoc_item: " .. tostring(err))
     end
-    return 0
+    return used
   end
 
   -- Electrokinetic "hacking interface" (fork Lua bridge, 2026-07-13).  BN's
@@ -2253,6 +2270,9 @@ return function(mod)
     end)
     return ok and res == true
   end
+  -- Shared "is this a mind telepathy can touch" test (2026-11-21): the noetic
+  -- interference rifle (mom_rnid.lua) uses the same list as Mind Sonar.
+  mod.is_psi_mind = sonar_is_mind
 
   local function sonar_census(you)
     you = you or gapi.get_avatar()
@@ -2419,6 +2439,18 @@ return function(mod)
     for _, d in ipairs(mod.rearm_drains or {}) do
       local ok, active = pcall(d.active, you)
       if ok and active then pcall(d.arm, you) end
+    end
+    -- Persistent delayed EOCs (U.queue_persistent_eoc: elixir comedowns).  Re-queue
+    -- any whose stored fire turn is still pending; an overdue one fires shortly.
+    local now = gapi.current_turn():to_turn()
+    for name, _ in pairs(mod.eoc) do
+      if name:sub(-9) == "_COMEDOWN" then
+        local fire = mod.vars.uget(you, "pq_" .. name)
+        if fire > 0 then
+          local delay = math.max(fire - now, gapi.rng(30, 120))
+          util.queue_eoc(function(y) mod.u.fire_persistent_eoc(y, name, fire) end, you, delay)
+        end
+      end
     end
   end
 

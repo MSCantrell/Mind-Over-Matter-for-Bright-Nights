@@ -1,0 +1,25 @@
+[
+  {
+    "result": "rnid_rifle_unattuned",
+    "type": "recipe",
+    "category": "CC_PSIONIC",
+    "subcategory": "CSC_PSIONIC_WEAPONS",
+    "skill_used": "fabrication",
+    "skills_required": [ "electronics", 3 ],
+    "difficulty": 5,
+    "time": "3 h",
+    "reversible": false,
+    "description": "Builds the device UNATTUNED.  To finish it, activate it right beside the corpse of a person who died less than two hours ago.  Older bodies won't do.",
+    "autolearn": [ [ "fabrication", 5 ], [ "metaphysics", 15 ] ],
+    "book_learn": [ [ "schematics_rnid", 5 ] ],
+    "qualities": [ { "id": "SCREW", "level": 1 } ],
+    "using": [ [ "soldering_standard", 20 ] ],
+    "components": [
+      [ [ "matrix_crystal_telepathy", 1 ] ],
+      [ [ "gold_small", 50 ] ],
+      [ [ "jar_glass", 2 ] ],
+      [ [ "sheet_metal_small", 4 ] ],
+      [ [ "lens", 4 ] ]
+    ]
+  }
+]

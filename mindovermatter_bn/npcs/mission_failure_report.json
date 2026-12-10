@@ -1,0 +1,15 @@
+[
+  {
+    "//": "2026-11-22: BN's own 'I'm sorry...  I failed.' is gated on the condition 'mission_failed', which BN never implemented (always false), so failed missions could never be reported.  Same-id talk_topics APPEND responses (npctalk.cpp load_talk_topic), so this adds a working one.  npctalk_var_mom_mission_failed is set by lua/mom_mission_fail.lua on dialogue start.  has_assigned_mission = exactly one assigned mission, so clear_mission can only ever hit the failed one.",
+    "type": "talk_topic",
+    "id": "TALK_MISSION_INQUIRE",
+    "responses": [
+      {
+        "text": "I'm sorry…  I failed.",
+        "condition": { "and": [ { "npc_has_var": "mom_mission_failed", "value": "yes" }, "has_assigned_mission" ] },
+        "topic": "TALK_MISSION_FAILURE",
+        "opinion": { "trust": -1, "value": -1, "anger": 1 }
+      }
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.11.13
+                    Written against mod version 2026.12.10
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -201,7 +201,9 @@ ONGOING COSTS
 STOPPING
   Use the "Stop Concentrating" power to drop everything, or
   "Stop Concentrating (Individual)" to drop one. Its menu lists only the
-  powers you're actually holding, including No Go Zone and Circuit Sense.
+  powers you're actually holding, including No Go Zone and Circuit Sense,
+  and Sealed System while it's on. Stopping always works: pain and
+  nullification never block it.
   Summoned tools tied to a concentration power (Hammerhand, the hacking
   interface, Banked Flames' fire, the radio) vanish when you stop holding
   it. That's intended.
@@ -886,7 +888,8 @@ moose, bears, and sewer gators; they'll hit you too.
   Reactive Displacement (C)          Fling attackers away after they hit you.
   Warped Strikes (C)                 Melee with reach.
   Spacial Vortex                     Pull everything toward a point.
-  Relocation                         Send held items to an attuned location.
+  Relocation                         Send a carried item (not wielded or
+                                     worn) to an attuned location.
   Loci Establishment (C)             Mark your current spot...
   Loci Technique                     ...and jump back to it (while you still
                                      hold Loci Establishment).
@@ -981,10 +984,16 @@ They welcome awakened psions; the rest are told to behave.
       Electrokinetic   recharge every battery you carry, and your bionics
       Telekinetic      repair your damaged gear
       Pyrokinetic      warm you through: clears cold and frostbite
-      Photokinetic     fresh vegetables from the basement garden
+      Photokinetic     24 hours of full night vision
       Clairsentient    reveal the map around a kind of place you name
       Teleporter       a one-way trip to near one of your map notes
-      Telepath         clear bad moods, plus a morale boost
+      Telepath         clear bad moods, plus a morale boost (moods that
+                       come from your traits, like Bad Tempered, stay and
+                       net out against the boost)
+  * Ray, who runs the mess hall, trades in vegetables, lots of them and all
+    kinds. His stock refills every few days.
+  * If a Green Pin mission goes wrong (the recruit dies on the way), tell
+    Wren you failed. The next pin still comes.
   * Services are on cooldown PER PSION. More psions of a school means more
     help. The camp's original residents don't serve until you've brought home
     someone of their school.

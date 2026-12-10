@@ -1,0 +1,96 @@
+[
+  {
+    "type": "item_action",
+    "id": "MOM_RNID_ATTUNE",
+    "name": { "str": "Attune beside a fresh body" }
+  },
+  {
+    "id": "rnid_rifle",
+    "copy-from": "rifle_base",
+    "type": "GUN",
+    "//": "2026-11-21 user design.  Effect is Lua (lua/mom_rnid.lua): a hit on a telepathy-vulnerable mind applies permanent `stunned`.  Silent: battery ammo is subsonic (loudness 20, items/battery_override.json) and the gun's -20 cancels it.  NO_DAMAGE is REQUIRED: a 0-damage projectile without it loses momentum on the first empty tile (ballistics.cpp:659), so only adjacent targets were ever hit.",
+    "name": { "str": "remote noetic interference device" },
+    "description": "A white matrix crystal clamped in a skeletal rifle frame behind a stack of focusing lenses, wired to a medium battery well.  A GLASS ANVIL field unit: the crystal carries the residue of a dead mind, and the lenses throw that emptiness into a living one.  It permanently wipes the mind of the creature it hits, leaving it to stagger aimlessly; it deals no physical damage at all.  Machines and psionically warded creatures are unaffected.  Fires silently, using 40 battery charges per shot.",
+    "looks_like": "ruger_1022",
+    "symbol": "(",
+    "color": "white",
+    "weight": "2270 g",
+    "volume": "2500 ml",
+    "price": "9 kUSD",
+    "price_postapoc": "80 USD",
+    "material": [ "steel", "glass" ],
+    "weapon_category": [ "RIFLES" ],
+    "bashing": 8,
+    "skill": "rifle",
+    "ammo": [ "battery" ],
+    "magazines": [
+      [ "battery", [ "medium_battery_cell", "medium_plus_battery_cell", "medium_disposable_cell", "medium_atomic_battery_cell" ] ]
+    ],
+    "magazine_well": "250 ml",
+    "ammo_to_fire": 40,
+    "ranged_damage": { "damage_type": "bash", "amount": 0 },
+    "range": 18,
+    "dispersion": 180,
+    "loudness": -20,
+    "durability": 6,
+    "reload": 100,
+    "ammo_effects": [ "NO_DAMAGE", "NO_PENETRATE_OBSTACLES", "NO_ITEM_DAMAGE", "NO_EMBED", "NEVER_MISFIRES" ],
+    "valid_mod_locations": [ [ "sights", 1 ], [ "grip", 1 ], [ "rail", 1 ] ],
+    "extend": { "flags": [ "NEVER_JAMS", "NON_FOULING" ] }
+  },
+  {
+    "id": "rnid_rifle_unattuned",
+    "type": "GENERIC",
+    "//": "Crafted form.  use_action MOM_RNID_ATTUNE converts it to rnid_rifle beside a human corpse dead < 2 h (corpses are stamped at death by lua/mom_rnid.lua).",
+    "name": {
+      "str": "remote noetic interference device (unattuned)",
+      "str_pl": "remote noetic interference devices (unattuned)"
+    },
+    "description": "A white matrix crystal clamped in a skeletal rifle frame behind a stack of focusing lenses.  The crystal is dull and silent.  It must be attuned before it will do anything: activate it right beside the body of a person who died within the last two hours.",
+    "looks_like": "ruger_1022",
+    "category": "weapons",
+    "symbol": "(",
+    "color": "light_gray",
+    "weight": "2270 g",
+    "volume": "2500 ml",
+    "price": "6 kUSD",
+    "price_postapoc": "40 USD",
+    "material": [ "steel", "glass" ],
+    "bashing": 8,
+    "to_hit": -1,
+    "use_action": "MOM_RNID_ATTUNE"
+  },
+  {
+    "id": "schematics_rnid",
+    "type": "BOOK",
+    "name": { "str_sp": "remote noetic interference device schematics" },
+    "description": "A binder of engineering drawings stamped with the XEDRA seal and the code name GLASS ANVIL.  It details a rifle-like frame that focuses the output of a white matrix crystal through a lens stack, and a short, clinical appendix on how the crystal must first be \"seeded\" beside a freshly deceased human subject.",
+    "copy-from": "schematics_generic",
+    "looks_like": "schematics_nursebot",
+    "required_level": 5,
+    "max_level": 5,
+    "intelligence": 10,
+    "time": "45 m",
+    "color": "white",
+    "skill": "fabrication"
+  },
+  {
+    "type": "GENERIC",
+    "id": "lab_file_glass_anvil_item",
+    "name": {
+      "str": "report (GLASS ANVIL)",
+      "str_pl": "copies of report (GLASS ANVIL)"
+    },
+    "category": "books",
+    "description": "A folder of internal reports stamped GLASS ANVIL.  Most of it is procedural boilerplate, but certain passages catch your eye…",
+    "snippet_category": "lab_file_glass_anvil",
+    "weight": "15 g",
+    "to_hit": -3,
+    "color": "white",
+    "symbol": ",",
+    "material": [ "paper" ],
+    "volume": "50 ml",
+    "flags": [ "TRADER_AVOID" ],
+    "copy-from": "file"
+  }
+]

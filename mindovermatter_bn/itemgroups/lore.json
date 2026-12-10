@@ -67,6 +67,10 @@
       {
         "item": "lab_file_matrix_research_item",
         "prob": 6
+      },
+      {
+        "item": "lab_file_glass_anvil_item",
+        "prob": 2
       }
     ]
   },
@@ -113,6 +117,10 @@
       },
       {
         "item": "lab_file_matrix_research_item",
+        "prob": 1
+      },
+      {
+        "item": "lab_file_glass_anvil_item",
         "prob": 1
       }
     ]

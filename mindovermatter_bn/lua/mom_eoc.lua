@@ -408,6 +408,89 @@ return function(mod)
   end
 
   -- ==========================================================================
+  -- [Ψ]Relocation (teleport_relocation).  Upstream sends the WIELDED item to a
+  -- Gateway-attuned destination.  The transpiled chain (PRE_CHECK -> SELECTOR
+  -- -> SELECT_01..10) teleported the caster instead (2026-11-28).  The wielded
+  -- item can't be taken silently either (see U.teleport_item_to_saved), so,
+  -- like Apportation above, Relocation sends a CARRIED item you pick.
+  -- Upstream order: destination first, then the size gate
+  -- (lvl*10000 + 10000 mL) * power modifiers.  you = caster, npc unused.
+  -- ==========================================================================
+  M.EOC_TELEPORT_RELOCATION_PRE_CHECK = function(you, npc, ctx)
+    ctx = ctx or {}
+    you = you or gapi.get_avatar()
+    if not you then return false end
+    local Vr = mod.vars
+
+    local keys, dnames = {}, {}
+    for i = 1, 10 do
+      local key = "gateway_destination_" .. i
+      if Vr.uhas(you, key) then
+        local nm = Vr.ustr(you, "gateway_destination_name_" .. i)
+        if not nm or nm == "" then nm = "Destination " .. i end
+        keys[#keys + 1] = key
+        dnames[#dnames + 1] = "Item Portal: " .. nm
+      end
+    end
+    if #keys == 0 then
+      U.msg(you, "You have no attuned destination to send anything to.  "
+            .. "(Attune one with Gateway first.)", MsgType.neutral, ctx)
+      return true
+    end
+
+    local candidates, names = {}, {}
+    for _, it in ipairs(you:all_items(false)) do
+      if not you:is_wielding(it) and not you:is_worn(it)
+         and U.item_volume(it) > 0 then
+        candidates[#candidates + 1] = it
+        names[#names + 1] = U.item_name(it)
+      end
+    end
+    if #candidates == 0 then
+      U.msg(you, "Try as you might, you cannot teleport nothing.  (An item held "
+            .. "in your hand can't be relocated -- stow it in a pocket or pack first.)",
+            MsgType.neutral, ctx)
+      return true
+    end
+
+    local d = U.select_menu("Relocate to where?", dnames, nil, you, ctx)
+    if not d then return false end
+    local pick = 1
+    if #candidates > 1 then
+      pick = U.select_menu("Relocate which item?", names, nil, you, ctx)
+      if not pick then return false end
+    end
+    local chosen = candidates[pick]
+    local nm = U.item_name(chosen)
+
+    local lvl = math.max(m.spell_level(you, "teleport_relocation"), 0)
+    local cap = ((lvl * 10000) + 10000) * ppm(you)
+    if U.item_volume(chosen) > cap then
+      U.msg(you, nm .. " flickers and appears to shrink before returning to "
+            .. "normal.  Nothing else happens.", MsgType.neutral, ctx)
+      return true
+    end
+
+    local r = U.teleport_item_to_saved(you, chosen, you, keys[d])
+    if r == true then
+      U.msg(you, nm .. " vanishes with a faint pop sound.", MsgType.neutral, ctx)
+    elseif r == "blocked" then
+      U.msg(you, "The Nether will not open a way that far while you are "
+            .. "mounted or aboard a vehicle.", MsgType.bad, ctx)
+    elseif r == "stuck" then
+      U.msg(you, nm .. " won't come loose -- it's installed inside another item "
+            .. "(like a battery in a tool or ammo in a gun).  Take it out first.",
+            MsgType.bad, ctx)
+    elseif r == "home" then
+      U.msg(you, nm .. " resists the pull and reappears at your feet.",
+            MsgType.bad, ctx)
+    else
+      U.msg(you, "The way through the Nether won't open.", MsgType.bad, ctx)
+    end
+    return true
+  end
+
+  -- ==========================================================================
   -- Nether Attunement decay (QA round 3 meter redesign): the meter is a
   -- vitamin-scale char var (mom_math); upstream's vitamin decayed 1 per
   -- 5 minutes ("rate": "5 m").  The old int_decay path no longer applies —

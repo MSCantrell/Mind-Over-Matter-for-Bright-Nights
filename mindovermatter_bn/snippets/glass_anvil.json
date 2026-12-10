@@ -1,0 +1,24 @@
+[
+  {
+    "type": "snippet",
+    "category": "lab_file_glass_anvil",
+    "//": "2026-11-21: lore for the remote noetic interference device (items/rnid.json).  GLASS ANVIL = Phavian designation for telepathy in internal security (snippets_new.json, lab_file_telepathy).",
+    "text": [
+      {
+        "name": "incident report G7-0113 (GRAY DAWN / referred to GLASS ANVIL)",
+        "id": "lab_file_glass_anvil_01",
+        "text": "At 0412 the subject of trial G7-0109 (telepathic transmission, white-series matrix crystal held in contact) suffered a fatal cardiac event during the overnight observation period.  Resuscitation was not attempted per the subject's directive.  The crystal was left in place pending collection of the remains.\n\nAt 0447 the crystal's emission log, which should have flatlined at the time of death, instead showed sustained low-level activation.  The signature does not match the subject's recorded transmission profile from G7-0101 through G7-0108.  It is broader, flatter, and without any of the content structure we associate with intentional sending.  The technician on shift described it, in her words, as \"the crystal humming to itself.\"\n\nActivation decayed steadily and was no longer measurable at 0620, approximately two hours after death.  Remains have been released.  Recommend this be referred upstairs before anyone writes it off as instrument fault."
+      },
+      {
+        "name": "GLASS ANVIL working notes: residual activation",
+        "id": "lab_file_glass_anvil_02",
+        "text": "Summary of follow-up trials (cadaveric, consented donors via the hospital annex):\n\n1. A white crystal placed against a recently deceased brain reliably picks up a generalized activation.  It is not a thought, a memory, or a person.  Our best description is that some part of the mind keeps firing after everything that gives the firing meaning is gone.\n\n2. The window is short.  Usable activation is only obtained within roughly two hours of death.  Past that the crystal stays dull no matter how long contact is maintained.  Refrigeration does not extend the window.  Neither does anything else we have tried.\n\n3. Once a crystal has been seeded this way it retains the pattern indefinitely.  It does not need the body afterwards.\n\n4. Most importantly: when the seeded pattern is focused through a lens stack and driven with current, it does not transmit anything.  It interferes.  A receiving mind exposed to it loses its own organization and does not regain it.\n\nDr. Ilves has asked that we stop referring to the donors as \"seed stock.\"  I am noting the request here."
+      },
+      {
+        "name": "memo: GLASS ANVIL field unit authorization",
+        "id": "lab_file_glass_anvil_03",
+        "text": "To: Facility Security Leads\nRe: remote noetic interference device (RNID)\n\nEffective immediately, a limited number of RNID units are authorized for the security lockers at annex and tower sites, for use against containment breaches involving telepathically active subjects or uncontrolled fauna.\n\nOperators are reminded that:\n\n- The RNID causes no physical injury.  Its effect on the target is nonetheless PERMANENT.  An affected target will remain ambulatory but non-responsive and uncoordinated for the remainder of its life.  There is no reversal procedure.  There will not be one.\n- The unit is ineffective against machines and against personnel wearing approved noetic shielding.\n- Units are shipped UNATTUNED.  Attunement must be performed at the site, beside a subject deceased less than two hours.  Coordinate with the annex morgue.  Do not improvise.\n- Each discharge draws heavily on a standard medium cell.  Carry spares.\n\nAny discharge, including accidental, must be logged within the hour."
+      }
+    ]
+  }
+]

@@ -271,6 +271,10 @@
       {
         "group": "dist_matrix_translocation_items",
         "prob": 2
+      },
+      {
+        "group": "dist_rnid",
+        "prob": 3
       }
     ]
   },
@@ -732,6 +736,10 @@
       {
         "group": "dist_matrix_translocation_items",
         "prob": 2
+      },
+      {
+        "group": "dist_rnid",
+        "prob": 3
       }
     ]
   },
@@ -895,6 +903,10 @@
           0,
           500
         ]
+      },
+      {
+        "group": "dist_rnid",
+        "prob": 6
       }
     ]
   }

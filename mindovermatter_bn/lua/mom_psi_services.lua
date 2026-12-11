@@ -8,7 +8,7 @@
 --   biokinetic      heal wounds, clear radiation (+ BN's native bionic install/remove, in JSON)
 --   electrokinetic  charge every battery you carry, and your bionic power
 --   telekinetic     repair all damaged gear you carry
---   pyrokinetic     warm you through: clear cold/frostbite, 12 h of body heat
+--   pyrokinetic     warm you through: 12 h climate-control heating; frostbite drains off
 --   photokinetic    24 h of Full Night Vision (was basement produce until 2026-11-22;
 --                   the vegetables now go to Ray's stall, npcs/psi_alliance_market.json)
 --   clairsentient   reveal the map around the nearest unseen place of a type
@@ -264,14 +264,21 @@ return function(mod)
       .. (n == 1 and " item settles" or " items settle") .. " back into your hands like new."
   end
 
+  -- 2026-12-11 fix: removing "frostbite" did nothing.  BN re-adds it EVERY turn from a hidden
+  -- per-part frostbite_timer (character.cpp:6637-6645) that Lua can't touch, and the old
+  -- trait was too weak to stop the timer climbing.  Now: the trait is real climate-control
+  -- heating (npcs/psi_alliance.json), and we snap every part to normal temperature here so
+  -- "Chilly" lifts at once.  Warm parts drain the timer 3/turn: frostnip fades in minutes.
+  local BODYTEMP_NORM_BTU = 5000  -- legacy units, BN's BODYTEMP_NORM
   function S.warm(you, npc)
-    for _, id in ipairs({ "frostbite", "cold" }) do
-      pcall(function() you:remove_effect(eff(id)) end)
-    end
+    local frostbitten = you:has_effect(eff("frostbite"))
+    pcall(function() you:set_temp_btu(BODYTEMP_NORM_BTU) end)
+    pcall(function() you:remove_effect(eff("cold")) end)
     you:add_effect(eff("mom_psi_warmed"), TimeDuration.from_hours(12))
     return true, first_name(npc.name) .. " cups your hands between theirs and breathes on "
       .. "them.  The heat goes in and keeps going, down your arms and into your chest, "
       .. "until even your feet are warm.  It feels like it will last a while."
+      .. (frostbitten and "  The numb patches are starting to prickle; give them a few minutes." or "")
   end
 
   -- Photokinetic night sight: the visible effect carries the hidden trait (below).

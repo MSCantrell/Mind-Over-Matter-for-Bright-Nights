@@ -145,6 +145,12 @@ game.activity_functions["MOM_SEE_MECHANISMS_LOCKPICK_FINISH"] = function(params)
   if mod.see_mechanisms_lockpick_finish then return mod.see_mechanisms_lockpick_finish(params) end
 end
 
+-- DDA activity completion_eoc stand-in (mom_u U.assign_activity): channeled
+-- activities that finish with an EOC (PATIENT MOSAIC, Radiation Sterilization).
+game.activity_functions["MOM_ACTIVITY_COMPLETE"] = function(params)
+  if mod.activity_complete then return mod.activity_complete(params) end
+end
+
 -- Spell-cast hooks (BN #10372, nightly 2026-09).  on_spell_try_cast runs when
 -- the player starts a cast from the spell menu; returning false refuses it
 -- (Nullification).  on_spell_cast runs after a SUCCESSFUL cast resolves

@@ -174,10 +174,14 @@ return function(mod)
   end
 
   -- Monster death-effect bridge.  gen_mon_death: mon id -> { spell?, level?,
-  -- eoc?, message? } (from DDA death_function objects BN's loader can't hold).
+  -- eoc?, message?, one_in? } (from DDA death_function objects BN's loader can't hold).
   -- Fired by preload's on_mon_death hook; guarded so a dying-monster edge case
   -- never surfaces a debugmsg.
-  local U = mod.U
+  -- `mod.u`, lowercase (main.lua).  This read `mod.U` -- nil -- from the first
+  -- release until 2026-12-10, so every U.cast_spell below threw inside its
+  -- pcall and NO death spell ever fired; only the messages printed.  The pcall
+  -- also hid the error from debug.log.
+  local U = mod.u
   local mon_death = require("lua/gen_mon_death")
   function mod.on_mon_death(params)
     local mon = params.mon
@@ -190,6 +194,9 @@ return function(mod)
     if not ok then return end
     local d = mon_death[id]
     if not d then return end
+    -- Chance-gated payload: roll first, so the message only announces an
+    -- effect that actually happens.
+    if d.one_in and U.rng(1, d.one_in) ~= 1 then return end
     if d.message then
       local name = "creature"
       pcall(function() name = mon:get_name() end)

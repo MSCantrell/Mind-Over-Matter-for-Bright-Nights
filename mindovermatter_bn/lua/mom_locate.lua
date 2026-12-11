@@ -18,8 +18,11 @@
 --
 -- Matching: case-insensitive substring of the item's name, like the V-menu
 -- filter.  Live scans use tname; the memory stores itype ids and matches the
--- type name (get_name(1)).  Only top-level items on map tiles count: item
--- contents aren't enumerable from Lua, and vehicle cargo isn't map i_at.
+-- type name (get_name(1)).  Items on map tiles count, and so does whatever
+-- is inside them (liquids in jars, pills in bottles, bags in boxes) via
+-- gapi.get_items_if, which walks contents (BN d55e7cf, 2026-11-06; added here
+-- 2026-12-10).  Builds without it fall back to top-level items only.  Vehicle
+-- cargo still isn't map i_at, so it stays unseen.
 --
 -- Storage (game.mod_storage[MOD_ID].locate, persisted with the save):
 --   ids  = itype ids interned in first-seen order, joined with "\n"
@@ -186,6 +189,18 @@ return function(mod)
   -- Read one OMT from the live map into memory.  Skips OMTs not wholly inside
   -- the bubble, so a partial read never overwrites a full one.  Returns true
   -- if the OMT was read.
+  -- Every item on a square, container contents included.  gapi.get_items_if
+  -- with no filters and radius 0 returns the square's items and, depth-first,
+  -- everything inside them.
+  local HAS_DEEP = type(gapi.get_items_if) == "function"
+  local function items_at(map, p)
+    if HAS_DEEP then
+      local ok, list = pcall(gapi.get_items_if, { pos = p, radius = 0 })
+      if ok and type(list) == "table" then return list end
+    end
+    return map:get_items_at(p):items()
+  end
+
   local function scan_omt(map, size, omt, t)
     local o = map:abs_to_bub(coords.project_to_ms(omt))
     if not (in_bubble(map, size, o.x, o.y, o.z)
@@ -198,7 +213,7 @@ return function(mod)
       for dy = 0, OMT - 1 do
         local p = TripointBubMs.new(o.x + dx, o.y + dy, o.z)
         if map:has_items_at(p) then
-          for _, it in ipairs(map:get_items_at(p):items()) do
+          for _, it in ipairs(items_at(map, p)) do
             local ok, id = pcall(function() return it:get_type():str() end)
             if ok and id and id ~= "" then
               local i = intern(s, c, id)

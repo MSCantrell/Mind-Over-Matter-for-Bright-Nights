@@ -1682,14 +1682,37 @@ return function(mod)
 
   -- ---- activities (u_assign_activity): Lua-backed activity, no on_finish —
   -- MoM uses these as busy-time; follow-up EOCs are queued separately.
-  function U.assign_activity(who, act_id, seconds)
+  -- DDA activity_type "completion_eoc": BN activity JSON has no such key, so
+  -- the EOC rides on the Lua activity's on_finish callback instead
+  -- (preload.lua MOM_ACTIVITY_COMPLETE -> mod.activity_complete).  BN calls
+  -- on_finish only when the activity runs to completion, never on cancel
+  -- (player_activity.cpp do_turn).  Until 2026-12-10 neither of these ran:
+  -- PATIENT MOSAIC never changed a trait and Radiation Sterilization never
+  -- irradiated anything.
+  local COMPLETION_EOC = {
+    ACT_PSI_TELEPATH_ADJUSTING_MENTALITY = "ACT_PSI_TELEPATH_MENTAL_ENGINEERING_FINISH",
+    ACT_PSI_PHOTOKIN_RADIATION_STERILIZATION = "EOC_PHOTOKIN_RADIATION_STERILIZATION_FINALIZE",
+  }
+
+  -- data (optional): a flat table of strings/numbers handed back to the
+  -- completion EOC as ctx.activity_data.
+  function U.assign_activity(who, act_id, seconds, data)
     guarded("assign_activity:" .. act_id, function()
-      who:assign_lua_activity({
+      local opts = {
         type = ActivityTypeId.new(act_id),
         duration = TimeDuration.from_turns(U.round(seconds)),
         name = "channeling",
         interruptable = true,
-      })
+      }
+      local done = COMPLETION_EOC[act_id]
+      if done then
+        local d = {}
+        for k, v in pairs(data or {}) do d[k] = v end
+        d.eoc = done
+        opts.on_finish = "MOM_ACTIVITY_COMPLETE"
+        opts.data = d
+      end
+      who:assign_lua_activity(opts)
       -- Tie the starter's own queued "finished" EOC to THIS activity run
       -- (mom_util.bind_next_queue): a re-cast makes the old callback stale.
       if mod.util and mod.util.bind_next_queue and U.is_avatar(who) then
@@ -1697,6 +1720,20 @@ return function(mod)
       end
       return true
     end, nil)
+  end
+
+  -- on_finish target (preload.lua): run the activity's completion EOC.
+  mod.activity_complete = function(params)
+    local d = params and params.data
+    local id = type(d) == "table" and d.eoc or nil
+    local fn = id and mod.eoc[id]
+    if not fn then
+      gdebug.log_error("MoM-BN: activity completion EOC missing: " .. tostring(id))
+      return
+    end
+    local ok, err = pcall(fn, params.user, params.user,
+      { activity_completed = true, activity_data = d })
+    if not ok then gdebug.log_error("MoM-BN: " .. id .. ": " .. tostring(err)) end
   end
 
   -- ---- overmap: is an overmap terrain within `range` OMT tiles?

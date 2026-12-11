@@ -1932,7 +1932,7 @@
 },
 
 {
-  "//": "Pyrokinetic 'warm you through' service.  The effect is the visible indicator; while it's up, mom_psi_services grants the hidden trait MOM_PSI_WARMED (bodytemp_modifiers, same shape as base-game DOWN/fur), stripped on removal.",
+  "//": "Pyrokinetic 'warm you through' service.  The effect is the visible indicator; while it's up, mom_psi_services grants the hidden trait MOM_PSI_WARMED (CLIMATE_CONTROL_HEATING enchantment, warms every body part to normal, never above), stripped on removal.",
   "type": "effect_type",
   "id": "mom_psi_warmed",
   "name": [
@@ -1960,9 +1960,17 @@
   "valid": false,
   "purifiable": false,
   "player_display": false,
-  "bodytemp_modifiers": [
-    250,
-    500
+  "//": "2026-12-11: was bodytemp_modifiers [250, 500] like DOWN/fur.  BN only applies the LOW value in the cold (mutation_heat_low, character.cpp:6926), and +250 legacy units barely moves a bare hand, so chilly hands/mouth stayed chilly and kept the per-part frostbite_timer climbing -- the service 'cured' frostbite for one turn and BN put it straight back.  Now BN-native climate control: CLIMATE_CONTROL_HEATING (parent of every _<BODYPART> value, enchantment_values.json) is added to each part's convergence temp and then capped at BODYTEMP_NORM (temp_corrected_by_climate_control, character.cpp:11363-11370), so it warms every part to normal and can never overheat you in summer.  6000 covers deep winter wind chill.  Once a part is >= BODYTEMP_COLD the frostbite timer drains 3/turn, so frostnip clears in ~10 min on its own.",
+  "mut_enchantments": [
+    {
+      "condition": "ALWAYS",
+      "values": [
+        {
+          "value": "CLIMATE_CONTROL_HEATING",
+          "add": 6000
+        }
+      ]
+    }
   ]
 },
 

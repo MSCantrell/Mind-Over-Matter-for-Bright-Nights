@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.10
+                    Written against mod version 2026.12.11
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -328,7 +328,7 @@ MEDITATION (trains Metaphysics)
   concentration (beginner)    Metaphysics 2  -- raises your concentration limit
   concentration (expert)      Metaphysics 5  -- raises it further
   thought-form exercises      Metaphysics 4  -- psionic ritual manual
-  	neling          Metaphysics 0  -- advanced manual or matrix
+  psionic channeling          Metaphysics 0  -- advanced manual or matrix
                                                 schematics
   psionic cultivation         Metaphysics 6  -- advanced psionics manual
 
@@ -492,8 +492,9 @@ amount of food. Get ready to turn it on and off to eat.
                                      (notes) or d: (disassembly). Categories
                                      (c:) are learned as you sense items, so
                                      an old character's memory fills them
-                                     in over time. Can't feel inside bags
-                                     and boxes, or in vehicles.
+                                     in over time. Feels inside bags, boxes
+                                     and jars (mutagen in a bottle counts),
+                                     but not into vehicles.
   Satellite View                     Reveal a large area of the map: 4
                                      map tiles in every direction at first,
                                      11 mastered. Takes about a minute.
@@ -860,6 +861,18 @@ are weak. A Dire Wolf plus 7 squirrels still gets a huge bonus (even though
 the squirrels stay wimpy). Watch out for pets that trample each other like
 moose, bears, and sewer gators; they'll hit you too.
 
+  PATIENT MOSAIC* (lab report, "enact the PATIENT MOSAIC process" in the
+  psionic rituals tab; needs a telepathic focusing tool and your Telepathy
+  power levels adding up to more than 100). Rewrite your own personality:
+  queue as many trait changes as you like (shed Bad Temper or Hoarder,
+  become a Fast Learner, cure Kaluptic Psychosis...), then sink into ONE
+  trance that makes them all: about 4 hours at the threshold, down to
+  about 40 minutes at full mastery. Changes that touch the same trait
+  can't share a trance. One roll for a random bad side effect at the end:
+  about 50% at the threshold, 10% at mastery. Interrupting the trance
+  changes nothing. (The original does one change per trance, each with
+  its own side-effect roll.)
+
 
 -------------------------------------------------------------------------------
  TELEPORTATION -- moving without crossing the distance
@@ -983,7 +996,8 @@ They welcome awakened psions; the rest are told to behave.
       Biokinetic       healing, radiation removal, bionic install/removal
       Electrokinetic   recharge every battery you carry, and your bionics
       Telekinetic      repair your damaged gear
-      Pyrokinetic      warm you through: clears cold and frostbite
+      Pyrokinetic      12 hours of steady warmth; chill lifts at once,
+                       frostbite fades over the next few minutes
       Photokinetic     24 hours of full night vision
       Clairsentient    reveal the map around a kind of place you name
       Teleporter       a one-way trip to near one of your map notes

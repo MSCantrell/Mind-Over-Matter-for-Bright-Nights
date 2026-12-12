@@ -2,68 +2,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: mindovermatter_bn\n"
-"POT-Creation-Date: 2026-11-09 09:27+0300\n"
+"POT-Creation-Date: 2026-11-22 17:37+0300\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ./bionics.json
-msgid "Tapayaxitilmàtli"
-msgstr ""
-
-#. ~ Description for {'str': 'Tapayaxitilmàtli'}
-#: ./bionics.json
-msgid ""
-"Implants under your skin throughout your body that bend light around you "
-"when activated, making it much harder to spot you from a distance.  While "
-"not invisibility, it can keep you unseen when it counts.  Activate to toggle"
-" on."
-msgstr ""
-
-#: ./bionics.json
-msgid "Ohuicatlachiyaliztimeh"
-msgstr ""
-
-#. ~ Description for {'str': 'Ohuicatlachiyaliztimeh'}
-#: ./bionics.json
-msgid ""
-"Minute quantities of matrix crystal interface with your optic nerves, "
-"allowing you to detect the presence of living beings that seek to do you "
-"harm.  Activate to toggle on."
-msgstr ""
-
-#: ./bionics.json
-msgid "Tlacuallichicahualiztli Transformer"
-msgstr ""
-
-#. ~ Description for {'str': 'Tlacuallichicahualiztli Transformer'}
-#: ./bionics.json
-msgid ""
-"Your digestive system and power supply are interconnected; bionic energy is "
-"replenished by burning calories.  Can be toggled on and off at will."
-msgstr ""
-
-#: ./bionics.json
-msgid "Teōchicāhualiztli Booster"
-msgstr ""
-
-#. ~ Description for {'str': 'Teōchicāhualiztli Booster'}
-#: ./bionics.json
-msgid ""
-"A series of implants along your skeleton and in major muscle groups can be "
-"activated to greatly increase your strength and agility.  Activate to toggle"
-" on."
-msgstr ""
-
-#: ./bionics.json
-msgid "Ikpitikayotecontli System"
-msgstr ""
-
-#. ~ Description for {'str': 'Ikpitikayotecontli System'}
-#: ./bionics.json
-msgid "A Compact Bionics Module that increases your power capacity by 600 kJ."
-msgstr ""
 
 #: ./debug_psionic.json
 msgctxt "profession_male"
@@ -173,6 +116,10 @@ msgstr ""
 
 #: ./fields.json
 msgid "chill air"
+msgstr ""
+
+#: ./fields.json
+msgid "settling force"
 msgstr ""
 
 #. ~ info for JSON flag 'SINGLE_USE'
@@ -321,6 +268,20 @@ msgid ""
 msgstr ""
 
 #: ./fork_powers.json
+msgid "[Ψ]Locate Items"
+msgstr ""
+
+#. ~ Description for [Ψ]Locate Items
+#: ./fork_powers.json
+msgid ""
+"A Clairsentient's mind never really stops listening.  Everything that comes within reach of your senses leaves an impression of what was lying there, and with practice you can search that memory: name an object, and recall every place you have sensed one.\n"
+"\n"
+"Name what you are looking for when you cast.  It matches the item's name the way your own search does, so \"rope\" finds any rope and \"9mm\" any 9mm ammunition, and it understands the same shortcuts: c: for category (\"c:books\"), m: for material (\"m:kevlar\"), q: for tool quality (\"q:hammering\"), k: for the skill a book teaches, b: for both of two terms (\"b:m:steel;c:tools\"), commas for any of several, and a leading - to exclude.  It can't search item notes (n:) or disassembly parts (d:).  Casting first sweeps everything around you, from the deepest basement to the rooftops, then searches your memory of places up to <color_yellow>20 map tiles away, +10 per level</color>.  Results are listed nearest first, with how long ago you sensed each one -- someone may have taken it since.  Choose a result to mark it on your map.\n"
+"\n"
+"Your mind has been gathering these impressions since you awakened as a Clairsentient, from about three map tiles around wherever you go, on every floor above and below you.  It can only remember places you have actually been near.  It does not feel what is packed inside bags and boxes, nor anything stowed in a vehicle."
+msgstr ""
+
+#: ./fork_powers.json
 msgid "[Ψ]Mass Hydrothermosis"
 msgstr ""
 
@@ -353,14 +314,16 @@ msgstr ""
 #. ~ Description for [Ψ]Kinetic Trap
 #: ./fork_powers.json
 msgid ""
-"Pour kinetic energy into a pile of scrap metal and wind it tighter and tighter, until the metal is holding far more force than it should and is only barely stable.  Leave it on the ground beside you.  The next enemy to disturb it gets the whole store at once: a hammer-blow of force and a spray of shredded metal.\n"
+"Pour kinetic energy into a pile of scrap metal and wind it tighter and tighter, until the metal is holding far more force than it should and is only barely stable.  Telekinesis reaches past your arms: set it on any tile within range (3 tiles, +1 per level to 12), even through a wall.  The next enemy to disturb it gets the whole store at once: a hammer-blow of force and a spray of shredded metal.\n"
 "\n"
-"Consumes <color_yellow>4 scrap metal</color> each cast.  The trap is visible to you, and <color_yellow>you and your allies can walk over it safely</color>.  Below level 5 it leaves a Kinetic Trap (20 bash + 20 shrapnel); from level 5 a Strong Kinetic Trap (35 + 35); from level 10 a Powerful Kinetic Trap (50 + 50)."
+"Consumes <color_yellow>4 scrap metal</color> each cast.  The trap is visible to you, and <color_yellow>you and your allies can walk over it safely</color>.  Below level 5 it leaves a Kinetic Trap (20 bash + 20 shrapnel); from level 5 a Strong Kinetic Trap (35 + 35, shrapnel hits enemies within 1 tile); from level 10 a Powerful Kinetic Trap (50 + 50, shrapnel within 2 tiles)."
 msgstr ""
 
 #. ~ Message for SPELL '[Ψ]Kinetic Trap'
 #: ./fork_powers.json
-msgid "You wind force into the scrap until it trembles."
+msgid ""
+"You wind up tension and strain in the terrain until it's barely stable, and "
+"you add some scrap metal for good measure."
 msgstr ""
 
 #: ./fork_powers.json
@@ -387,6 +350,32 @@ msgid ""
 "Cast by a primed psionic trap on whatever set it off.  Applies "
 "mom_primed_trap_hit; mom_hooks' handler spares the caster and allies and "
 "detonates for everyone else."
+msgstr ""
+
+#. ~ Description for {'str': 'Kinetic trap shrapnel 2', '//~': 'NO_I18N'}
+#: ./fork_powers.json
+msgid ""
+"Shrapnel burst of a tier-2 Kinetic Trap; cast from Lua (mom_hooks primed-"
+"trap hit) with the AVATAR as caster so kills are credited and only hostiles "
+"are hit.  Blast area respects walls."
+msgstr ""
+
+#. ~ Description for {'str': 'Kinetic trap shrapnel 3', '//~': 'NO_I18N'}
+#: ./fork_powers.json
+msgid ""
+"Shrapnel burst of a tier-3 Kinetic Trap; cast from Lua (mom_hooks primed-"
+"trap hit) with the AVATAR as caster so kills are credited and only hostiles "
+"are hit.  Blast area respects walls."
+msgstr ""
+
+#. ~ Description for {'str': 'Molten Land marker', '//~': 'NO_I18N'}
+#: ./fork_powers.json
+msgid ""
+"Hidden companion of Molten Land (pyrokinetic_eruption + _knack, wired via "
+"extra_effects in strip_spell_math._rewrite_molten_land).  Drops an invisible"
+" fd_mom_trap_marker on the target tile so mom_hooks can find it "
+"(on_spell_cast target_pos is unreadable in BN) and report whether the tile "
+"actually melted.  It's a bug if you can cast it directly."
 msgstr ""
 
 #. ~ Description for {'str': 'mom_kinetic_trap_noise', '//~': 'NO_I18N'}
@@ -517,30 +506,6 @@ msgstr ""
 msgid "destroyed"
 msgstr ""
 
-#: ./materials.json
-msgid "ichcayolli"
-msgstr ""
-
-#: ./materials.json
-msgid "ripped"
-msgstr ""
-
-#: ./materials.json
-msgid "cut"
-msgstr ""
-
-#: ./materials.json
-msgid "torn"
-msgstr ""
-
-#: ./materials.json
-msgid "shredded"
-msgstr ""
-
-#: ./materials.json
-msgid "tattered"
-msgstr ""
-
 #: ./modinfo.json
 msgid "Mind Over Matter (BN)"
 msgstr ""
@@ -548,7 +513,7 @@ msgstr ""
 #. ~ Description for Mind Over Matter (BN)
 #: ./modinfo.json
 msgid ""
-"Psionics: eight psychic power paths, 139 powers that unlock through use.  A "
+"Psionics: eight psychic power paths, 138 powers that unlock through use.  A "
 "Lua-based port of the Mind Over Matter mod from Cataclysm: DDA.  Pinned "
 "upstream: CDDA master 69df2e4 (2026-07-04)."
 msgstr ""
@@ -847,74 +812,6 @@ msgid ""
 "guards to let you out even in the face of the lockdown.  You had thought to "
 "go somewhere else, to get away from New England, but the end came much "
 "faster than even you thought it would."
-msgstr ""
-
-#: ./professions.json
-msgctxt "profession_male"
-msgid "Itzcuāuhtli Corps Liaison, Yohualli Ehēcatl Division"
-msgstr ""
-
-#: ./professions.json
-msgctxt "profession_female"
-msgid "Itzcuāuhtli Corps Liaison, Yohualli Ehēcatl Division"
-msgstr ""
-
-#. ~ Profession (male Itzcuāuhtli Corps Liaison, Yohualli Ehēcatl Division)
-#. description
-#: ./professions.json
-msgctxt "prof_desc_male"
-msgid ""
-"The last thing you remember was inputting the jump coordinates into the "
-"tliltilhuicaātl drive and reaching out to initiate the transfer when there "
-"was a power surge and it felt like the entire ship was turning inside out.  "
-"Now, you have no idea where you are."
-msgstr ""
-
-#. ~ Profession (female Itzcuāuhtli Corps Liaison, Yohualli Ehēcatl Division)
-#. description
-#: ./professions.json
-msgctxt "prof_desc_female"
-msgid ""
-"The last thing you remember was inputting the jump coordinates into the "
-"tliltilhuicaātl drive and reaching out to initiate the transfer when there "
-"was a power surge and it felt like the entire ship was turning inside out.  "
-"Now, you have no idea where you are."
-msgstr ""
-
-#: ./professions.json
-msgctxt "profession_male"
-msgid "Cuāuhpilli Special Forces"
-msgstr ""
-
-#: ./professions.json
-msgctxt "profession_female"
-msgid "Cuāuhpilli Special Forces"
-msgstr ""
-
-#. ~ Profession (male Cuāuhpilli Special Forces) description
-#: ./professions.json
-msgctxt "prof_desc_male"
-msgid ""
-"You were on guard duty when the ship was preparing to enter Tliltilhuicaātl "
-"and had just braced for the jump when something went wrong.  The ship seemed"
-" like it was turning inside out, then you seemed like you were turning "
-"inside out, and suddenly you were planetside in the ruins of a dying world."
-"  You've served the Excān Tlahtōlōyān on a dozen worlds, taken five "
-"captives, and even have clearance for contact with huecachane civilizations,"
-" but none of that has prepared you for the Cataclysm"
-msgstr ""
-
-#. ~ Profession (female Cuāuhpilli Special Forces) description
-#: ./professions.json
-msgctxt "prof_desc_female"
-msgid ""
-"You were on guard duty when the ship was preparing to enter Tliltilhuicaātl "
-"and had just braced for the jump when something went wrong.  The ship seemed"
-" like it was turning inside out, then you seemed like you were turning "
-"inside out, and suddenly you were planetside in the ruins of a dying world."
-"  You've served the Excān Tlahtōlōyān on a dozen worlds, taken five "
-"captives, and even have clearance for contact with huecachane civilizations,"
-" but none of that has prepared you for the Cataclysm"
 msgstr ""
 
 #: ./professions.json
@@ -1364,7 +1261,7 @@ msgstr ""
 msgctxt "prof_desc_male"
 msgid ""
 "Something happened during the storms that raged during the Cataclysm, and "
-"now you can do things that would have once seemed impossible.  You an hurl "
+"now you can do things that would have once seemed impossible.  You can hurl "
 "lightning bolts from your hands, like some kind of superhero, and your "
 "smartphone still has a full charge even though you haven't plugged it in "
 "weeks.  Some kind of huge wasp attacked you in the woods and there was a "
@@ -1377,7 +1274,7 @@ msgstr ""
 msgctxt "prof_desc_female"
 msgid ""
 "Something happened during the storms that raged during the Cataclysm, and "
-"now you can do things that would have once seemed impossible.  You an hurl "
+"now you can do things that would have once seemed impossible.  You can hurl "
 "lightning bolts from your hands, like some kind of superhero, and your "
 "smartphone still has a full charge even though you haven't plugged it in "
 "weeks.  Some kind of huge wasp attacked you in the woods and there was a "
@@ -1875,7 +1772,7 @@ msgctxt "prof_desc_male"
 msgid ""
 "Something happened during the storms that raged during the Cataclysm, and "
 "now you can do things that would have once seemed impossible.  You can step "
-"through walls, and once you were surrounded by a horde and looked up and a "
+"through walls, and once you were surrounded by a horde and looked up at a "
 "nearby rooftop and… there you were, safe and out of the zombies' line of "
 "sight.  The rule of the zombie apocalypse is \"keep moving\", and you're the"
 " best you've ever been at that."
@@ -1887,7 +1784,7 @@ msgctxt "prof_desc_female"
 msgid ""
 "Something happened during the storms that raged during the Cataclysm, and "
 "now you can do things that would have once seemed impossible.  You can step "
-"through walls, and once you were surrounded by a horde and looked up and a "
+"through walls, and once you were surrounded by a horde and looked up at a "
 "nearby rooftop and… there you were, safe and out of the zombies' line of "
 "sight.  The rule of the zombie apocalypse is \"keep moving\", and you're the"
 " best you've ever been at that."
@@ -2143,46 +2040,6 @@ msgid ""
 "have kept them hidden until now.  You have six random psychic knacks."
 msgstr ""
 
-#. ~ Scenario name for 'dimension_lost_fifth_sun'
-#: ./scenarios.json
-msgctxt "scenario_male"
-msgid "Dimension-Lost"
-msgstr ""
-
-#. ~ Scenario name for 'dimension_lost_fifth_sun'
-#: ./scenarios.json
-msgctxt "scenario_female"
-msgid "Dimension-Lost"
-msgstr ""
-
-#. ~ Scenario description for 'dimension_lost_fifth_sun'
-#: ./scenarios.json
-msgctxt "scen_desc_male"
-msgid ""
-"You don't understand what happened.  You were readying for a routine jump at"
-" the Far Hebrides transfer point when there was a power cascade in the drive"
-" and now you're here, on some other version of Tlalticpactli that may as "
-"well be one of the worse levels of Mictlān.  You need to find your way back "
-"home, but first you need to find a way to survive."
-msgstr ""
-
-#. ~ Scenario description for 'dimension_lost_fifth_sun'
-#: ./scenarios.json
-msgctxt "scen_desc_female"
-msgid ""
-"You don't understand what happened.  You were readying for a routine jump at"
-" the Far Hebrides transfer point when there was a power cascade in the drive"
-" and now you're here, on some other version of Tlalticpactli that may as "
-"well be one of the worse levels of Mictlān.  You need to find your way back "
-"home, but first you need to find a way to survive."
-msgstr ""
-
-#. ~ Scenario start_name for 'dimension_lost_fifth_sun'
-#: ./scenarios.json
-msgctxt "start_name"
-msgid "???"
-msgstr ""
-
 #. ~ Scenario name for 'hunted_forever_start'
 #: ./scenarios.json
 msgctxt "scenario_male"
@@ -2241,7 +2098,7 @@ msgid ""
 "watching the flames.  That fire awakened in you during the Cataclysm, "
 "powerful and almost uncontrollable.  You can call up flames from thin air, "
 "burn zombies to ash with a thought, surround yourself in a blazing inferno, "
-"but the fire demands release.  It's like a internal pressure, growing as "
+"but the fire demands release.  It's like an internal pressure, growing as "
 "long as you don't use your powers, until it flows out as the flames rise.  "
 "Can you survive in the new world without burning yourself to ash?"
 msgstr ""
@@ -2254,7 +2111,7 @@ msgid ""
 "watching the flames.  That fire awakened in you during the Cataclysm, "
 "powerful and almost uncontrollable.  You can call up flames from thin air, "
 "burn zombies to ash with a thought, surround yourself in a blazing inferno, "
-"but the fire demands release.  It's like a internal pressure, growing as "
+"but the fire demands release.  It's like an internal pressure, growing as "
 "long as you don't use your powers, until it flows out as the flames rise.  "
 "Can you survive in the new world without burning yourself to ash?"
 msgstr ""
@@ -2273,10 +2130,6 @@ msgstr ""
 #: ./skills.json
 msgid ""
 "Your ability to manipulate forces of energy often considered supernatural."
-msgstr ""
-
-#: ./traps.json
-msgid "Dead Fifth Sun Achievement Trap"
 msgstr ""
 
 #: ./traps.json
@@ -2974,7 +2827,7 @@ msgid "Omniscience"
 msgstr ""
 
 #. ~ desc of effect 'effect_clair_omniscence'
-#. ~ Message for SPELL '[Ψ]Omniscence'
+#. ~ Message for SPELL '[Ψ]Omniscience'
 #: ./effects/gen_effects.json ./spells/clairsentience.json
 msgid "You can see forever."
 msgstr ""
@@ -4413,7 +4266,7 @@ msgstr ""
 msgid "You snap out of your trance."
 msgstr ""
 
-#: ./effects/gen_effects.json
+#: ./effects/gen_effects.json ./effects/mom_engine_effects.json
 msgid "Telepathic Network"
 msgstr ""
 
@@ -5242,6 +5095,13 @@ msgid ""
 " weakest."
 msgstr ""
 
+#. ~ desc of effect 'mom_network_pack'
+#: ./effects/mom_engine_effects.json
+msgid ""
+"This creature shares a telepathic link with its pack, reacting to danger "
+"before it arrives."
+msgstr ""
+
 #: ./furniture_and_terrain/appliances_as_furniture.json
 msgid "standing matrix lamp (off)"
 msgstr ""
@@ -5480,6 +5340,147 @@ msgstr ""
 msgid "Words left behind by some earlier survivor.  Examine it to read them."
 msgstr ""
 
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "plastered wooden wall (scrawled message)"
+msgstr ""
+
+#. ~ Description for plastered wooden wall (scrawled message)
+#. ~ Description for white wall (scrawled message)
+#. ~ Description for blue wall (scrawled message)
+#. ~ Description for green wall (scrawled message)
+#. ~ Description for purple wall (scrawled message)
+#. ~ Description for pink wall (scrawled message)
+#. ~ Description for red wall (scrawled message)
+#. ~ Description for yellow wall (scrawled message)
+#. ~ Description for dark plastered wooden wall (scrawled message)
+#. ~ Description for brick wall (scrawled message)
+#. ~ Description for concrete wall (scrawled message)
+#. ~ Description for reinforced concrete wall (scrawled message)
+#. ~ Description for simple concrete wall (scrawled message)
+#. ~ Description for metal wall (scrawled message)
+#. ~ Description for wooden wall (scrawled message)
+#. ~ Description for log wall (scrawled message)
+#. ~ Description for adobe wall (scrawled message)
+#. ~ Description for stone wall (scrawled message)
+#. ~ Description for field stone wall (scrawled message)
+#. ~ Description for simple metal wall (scrawled message)
+#. ~ Description for junk metal wall (scrawled message)
+#. ~ Description for rammed earth wall (scrawled message)
+#. ~ Description for screen mesh wall (scrawled message)
+#. ~ Description for pavement (scrawled message)
+#. ~ Description for yellow pavement (scrawled message)
+#. ~ Description for sidewalk (scrawled message)
+#. ~ Description for concrete (scrawled message)
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid ""
+"Words left behind by some earlier survivor are written here.  Examine it to "
+"read them."
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "white wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "blue wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "green wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "purple wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "pink wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "red wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "yellow wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "dark plastered wooden wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "brick wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "concrete wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "reinforced concrete wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "simple concrete wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "metal wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "wooden wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "log wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "adobe wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "stone wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "field stone wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "simple metal wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "junk metal wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "rammed earth wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "screen mesh wall (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "pavement (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "yellow pavement (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "sidewalk (scrawled message)"
+msgstr ""
+
+#: ./furniture_and_terrain/mom_graffiti_terrain.json
+msgid "concrete (scrawled message)"
+msgstr ""
+
 #: ./furniture_and_terrain/psi_enclave.json
 msgid "chalk circle"
 msgstr ""
@@ -5714,8 +5715,8 @@ msgid ""
 "A massive deciduous tree belonging to the 'Quercus' genus, commonly found "
 "throughout the New England region.  If you look closely, you can see some "
 "acorns the squirrels haven't gotten yet.  If you look near the top, you can "
-"see a gigantic birds nest.  There are large bones sticking out of the edges "
-"of the nest."
+"see a gigantic bird's nest.  There are large bones sticking out of the edges"
+" of the nest."
 msgstr ""
 
 #: ./furniture_and_terrain/terrain_tanks.json
@@ -5832,84 +5833,6 @@ msgid_plural "refined electronoetic tool batteries"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ./items/bionics.json
-msgid "Strange Eye CBM"
-msgid_plural "Strange Eye CBMs"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Strange Eye CBM'}
-#: ./items/bionics.json
-msgid ""
-"You can tell this CBM is meant to be installed around your eyes, but what "
-"exactly it will do, you have no idea."
-msgstr ""
-
-#: ./items/bionics.json
-msgid "Ohuicatlachiyaliztimeh CBM"
-msgid_plural "Ohuicatlachiyaliztimeh CBMs"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Ohuicatlachiyaliztimeh CBM'}
-#: ./items/bionics.json
-msgid ""
-"A set of Ohuicatlachiyaliztimeh, this CBM uses matrix technology to detect "
-"hostility from nearby targets, acting as an infallible IFF."
-msgstr ""
-
-#: ./items/bionics.json
-msgid "Ikpitikayotecontli System CBM"
-msgid_plural "Ikpitikayotecontli System CBMs"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Ikpitikayotecontli System CBM'}
-#: ./items/bionics.json
-msgid ""
-"An extremely-efficent form of bionic power storage, using integral matrix "
-"dust to increase the efficiency of possible storage multiple times."
-msgstr ""
-
-#: ./items/bionics.json
-msgid "Tlacuallichicahualiztli Transformer CBM"
-msgid_plural "Tlacuallichicahualiztli Transformer CBMs"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Tlacuallichicahualiztli Transformer CBM'}
-#: ./items/bionics.json
-msgid ""
-"A connection between the user's metabolism and their power storage allows "
-"this CBM to convert burned calories into bionic energy."
-msgstr ""
-
-#: ./items/bionics.json
-msgid "Teōchicāhualiztli Booster CBM"
-msgid_plural "Teōchicāhualiztli Booster CBMs"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Teōchicāhualiztli Booster CBM'}
-#: ./items/bionics.json
-msgid ""
-"A series of implants along the skeleton and in major muscle groups allow a "
-"dramatic increase in the user's strength and agility."
-msgstr ""
-
-#: ./items/bionics.json
-msgid "Tapayaxitilmàtli CBM"
-msgid_plural "Tapayaxitilmàtli CBMs"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Tapayaxitilmàtli CBM'}
-#: ./items/bionics.json
-msgid ""
-"Implants under the skin throughout the body that bend light when activated, "
-"making it much harder to spot the user from a distance."
-msgstr ""
-
 #: ./items/bn_lab_postit_portal_shim.json
 msgid "orange post-it note"
 msgid_plural "orange post-it notes"
@@ -5978,7 +5901,7 @@ msgstr[1] ""
 #: ./items/books.json
 msgid ""
 "This notebook is mostly a series of fanciful speculations about something "
-"the author alternately calls \"Matrix Mechanics,\", \"Dimensional "
+"the author alternately calls \"Matrix Mechanics,\" \"Dimensional "
 "Metaphysics,\" or \"Netherium Mathematics,\" sometimes using more than one "
 "in the same sentence.  Most of it is incoherent, but there is some "
 "experimental data about \"Conscious redirection of nether energy\" that "
@@ -6107,7 +6030,7 @@ msgid ""
 "underneath.  According to the summary, the report details how a powerful "
 "GRAY DAWN participant may use a specifically attuned focusing tool to allow "
 "themselves to induce permanent changes in their personality and other "
-"segments of their brain.  The report details little success in GRAY DAWN "
+"segments of their brain.  The report details little success in a GRAY DAWN "
 "participant applying this process to others."
 msgstr ""
 
@@ -6433,20 +6356,6 @@ msgid ""
 "A folder full of what appear to be transcripts of experimental results or "
 "reports, with the heading \"SMOKE USHER\".  Most of it is rather trivial, "
 "but certain passages catch your eye…"
-msgstr ""
-
-#: ./items/files_and_post_it.json
-msgid "note with strange writing"
-msgid_plural "notes with strange writing"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'note with strange writing', 'str_pl': 'notes
-#. with strange writing'}
-#: ./items/files_and_post_it.json
-msgid ""
-"A piece of half-crumpled paper with writing on it.  You'd need to take a "
-"closer look to figure out what it says."
 msgstr ""
 
 #: ./items/files_and_post_it.json
@@ -8032,553 +7941,6 @@ msgid ""
 "results?  Hopefully it won't make you go blind."
 msgstr ""
 
-#: ./items/teleporter_start_items.json
-msgid "Ch47 Fusion Pistol"
-msgid_plural "Ch47 Fusion Pistols"
-msgstr[0] ""
-msgstr[1] ""
-
-#: ./items/teleporter_start_items.json
-msgid ""
-"The standard-issue officer's sidearm for the Imperial Navy, guaranteed "
-"manufactured on Tlalticpactli itself by scions of the Huey Calpulli, the "
-"Ch47 replaced the earlier Ch41 and is widely renowned for its accuracy and "
-"ease of maintenance.  This particular Ch47 even bears an eagle and snake on "
-"the grip, indicating it was produced in a factory in Anáhuac.  Hopefully "
-"it'll make a good melee weapon as well."
-msgstr ""
-
-#: ./items/teleporter_start_items.json ./items/weapons.json
-msgctxt "gun_type_type"
-msgid "pistol"
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Ch47 power pack"
-msgid_plural "Ch47 power packs"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Ch47 power pack'}
-#: ./items/teleporter_start_items.json
-msgid "A power pack for the Ch47."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Ch47 power cartridge"
-msgid_plural "Ch47 power cartridges"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Ch47 power cartridge'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"Power cartridges for the Ch47.  You had better make every shot count, "
-"because there's no way you're finding any more of these."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Ch47 fusion shot"
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "bootleg Ch47 power cartridge"
-msgid_plural "bootleg Ch47 power cartridges"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'bootleg Ch47 power cartridge'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A hand-built substitute for the real thing: a battery cell and a pinch of "
-"thermite crammed into a shop-milled casing.  It'll cycle through the Ch47 "
-"just fine, but without the genuine fusion-cell chemistry behind it, the "
-"discharge is weaker and noticeably less precise."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "M12 \"Cochmamauhtia\" Pistol"
-msgid_plural "M12 \"Cochmamauhtia\" Pistols"
-msgstr[0] ""
-msgstr[1] ""
-
-#: ./items/teleporter_start_items.json
-msgid ""
-"The M12 was designed as a less-than-lethal alternative to more dangerous "
-"forms of crowd pacification, able to disable a target for up to a minute "
-"with a single shot and few to no permanent effects.  While it cannot be said"
-" to be nonlethal because it is not safe to use on targets with heart "
-"conditions or epilepsy, it is a great improvement over the previous X04 "
-"\"Tecuacuilli\" which, on unfortunately not-rare-enough occasions, could "
-"cause permanent paralysis.  On this world, though, you don't think the M12's"
-" lethality or lack thereof is going to be much of a concern."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "M12 power pack"
-msgid_plural "M12 power packs"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'M12 power pack'}
-#: ./items/teleporter_start_items.json
-msgid "A power pack for the M12."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "M12 power cartridge"
-msgid_plural "M12 power cartridges"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'M12 power cartridge'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"Power cartridges for the M12.  You had better make every shot count, because"
-" there's no way you're finding any more of these."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "M12 neural shot"
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "bootleg M12 power cartridge"
-msgid_plural "bootleg M12 power cartridges"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'bootleg M12 power cartridge'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A crude reload for the M12: a battery cell and a loop of scavenged wire "
-"packed into a resized casing.  Enough of a jolt to cycle the pistol, but a "
-"rougher, less focused shock than the real cartridge delivers."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "G-Tz77 \"Tlapetlaniliztli\" battle rifle"
-msgid_plural "G-Tz77 \"Tlapetlaniliztli\" battle rifles"
-msgstr[0] ""
-msgstr[1] ""
-
-#: ./items/teleporter_start_items.json
-msgid ""
-"A shipboard battle rifle, whose non-kinetic ammunition was designed to avoid"
-" puncturing ship hulls during engagements.  The G-Tz77 has been a mainstay "
-"of the Imperial Navy for decades at this point and seen service on the "
-"surface of and in orbit around dozens of worlds.  This is just one more in "
-"its long history of protecting the Ēxcān Tlahtōlōyān."
-msgstr ""
-
-#: ./items/teleporter_start_items.json ./items/weapons.json
-msgid "semi-auto"
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "auto"
-msgstr ""
-
-#: ./items/teleporter_start_items.json ./items/weapons.json
-msgctxt "gun_type_type"
-msgid "rifle"
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "G-Tz77 power pack"
-msgid_plural "G-Tz77 power packs"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'G-Tz77 power pack'}
-#: ./items/teleporter_start_items.json
-msgid "A power pack for the G-Tz77."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "G-Tz77 power cartridge"
-msgid_plural "G-Tz77 power cartridges"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'G-Tz77 power cartridge'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"Power cartridges for the G-Tz77.  You had better make every shot count, "
-"because there's no way you're finding any more of these."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "bootleg G-Tz77 power cartridge"
-msgid_plural "bootleg G-Tz77 power cartridges"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'bootleg G-Tz77 power cartridge'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A hand-wound substitute cartridge for the G-Tz77: a battery cell and a coil "
-"of copper wire, with none of the genuine cartridge's exotic resonator "
-"inside.  It still throws a real jolt, but noticeably weaker and less precise"
-" than the genuine article."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "tlapetlaniliztli ammo"
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Imperial Navy battle helmet"
-msgid_plural "Imperial Navy battle helmets"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Use action transform.menu_text for {'str': 'Imperial Navy battle
-#. helmet'}.
-#. ~ Use action transform.menu_text for {'str': 'Imperial Navy battle helmet
-#. (active)', 'str_pl': 'Imperial Navy battle helmets (active)'}.
-#. ~ Use action transform.menu_text for {'str': 'pāncahcallō torso armor',
-#. 'str_pl': 'sets of pāncahcallō torso armor'}.
-#. ~ Use action transform.menu_text for {'str': 'pāncahcallō torso armor
-#. (active)', 'str_pl': 'sets of pāncahcallō torso armor (active)'}.
-#. ~ Use action transform.menu_text for {'str': 'strange body armor',
-#. 'str_pl': 'sets of strange body armor'}.
-#. ~ Use action transform.menu_text for {'str': 'strange body armor (active)',
-#. 'str_pl': 'sets of strange body armor (active)'}.
-#. ~ Use action transform.menu_text for {'str': 'shield belt'}.
-#. ~ Use action transform.menu_text for {'str': 'shield belt (active)',
-#. 'str_pl': 'shield belts (active)'}.
-#. ~ Use action transform.menu_text for {'str': 'suppression belt'}.
-#. ~ Use action transform.menu_text for {'str': 'suppression belt (active)',
-#. 'str_pl': 'suppression belts (active)'}.
-#: ./items/teleporter_start_items.json ./items/armor/belt.json
-msgid "Flip the switch"
-msgstr ""
-
-#. ~ Use action transform.msg for {'str': 'Imperial Navy battle helmet'}.
-#: ./items/teleporter_start_items.json
-msgid "You flip the switch and activate the helmet's functions."
-msgstr ""
-
-#. ~ Use action transform.need_charges_msg for {'str': 'Imperial Navy battle
-#. helmet'}.
-#. ~ Use action transform.need_charges_msg for {'str': 'pāncahcallō torso
-#. armor', 'str_pl': 'sets of pāncahcallō torso armor'}.
-#. ~ Use action transform.need_charges_msg for {'str': 'strange body armor',
-#. 'str_pl': 'sets of strange body armor'}.
-#. ~ Use action transform.need_charges_msg for {'str': 'shield belt'}.
-#. ~ Use action transform.need_charges_msg for {'str': 'suppression belt'}.
-#: ./items/teleporter_start_items.json ./items/armor/belt.json
-msgid "The switch clicks but nothing happens."
-msgstr ""
-
-#. ~ Description for {'str': 'Imperial Navy battle helmet'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"An all-encompassing helmet, standard issue for Imperial warrior orders.  "
-"Containing integral hearing protection and air filtration while still "
-"leaving your mouth free, highlights distant targets to provide easier "
-"targeting in battlefield conditions, has integral nightvision and thermal "
-"sensing, provides some protection against telepathic assault, and looks "
-"great while doing it.  This one has the eagle and stars of the Itzcuāuhtli "
-"Corps on it."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Imperial Navy battle helmet (active)"
-msgid_plural "Imperial Navy battle helmets (active)"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Use action transform.msg for {'str': 'Imperial Navy battle helmet
-#. (active)', 'str_pl': 'Imperial Navy battle helmets (active)'}.
-#: ./items/teleporter_start_items.json
-msgid "You flip the switch and deactivate the helmet's functions."
-msgstr ""
-
-#. ~ Description for {'str': 'Imperial Navy battle helmet (active)', 'str_pl':
-#. 'Imperial Navy battle helmets (active)'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"An all-encompassing helmet, standard issue for Imperial warrior orders.  "
-"Containing integral hearing protection and air filtration while still "
-"leaving your mouth free, highlights distant targets to provide easier "
-"targeting in battlefield conditions, has integral nightvision and thermal "
-"sensing, provides some protection against telepathic assault, and looks "
-"great while doing it.  This one has the eagle and stars of the Itzcuāuhtli "
-"Corps on it.  It is currently active."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "pāncahcallō torso armor"
-msgid_plural "sets of pāncahcallō torso armor"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Use action transform.msg for {'str': 'pāncahcallō torso armor', 'str_pl':
-#. 'sets of pāncahcallō torso armor'}.
-#: ./items/teleporter_start_items.json
-msgid "You flip the switch and activate the ehēcatepantli barrier."
-msgstr ""
-
-#. ~ Description for {'str': 'pāncahcallō torso armor', 'str_pl': 'sets of
-#. pāncahcallō torso armor'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A set of torso and upper-arm armor made with mixed leather overlaid with "
-"sheets of ichcayolli, pāncahcallō armor derives its effectiveness from the "
-"integral generator capable of projecting an ehēcatepantli barrier that "
-"provides most of the armor's protection."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "pāncahcallō torso armor (active)"
-msgid_plural "sets of pāncahcallō torso armor (active)"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Use action transform.msg for {'str': 'pāncahcallō torso armor (active)',
-#. 'str_pl': 'sets of pāncahcallō torso armor (active)'}.
-#: ./items/teleporter_start_items.json
-msgid "You flip the switch and deactivate the ehēcatepantli barrier."
-msgstr ""
-
-#. ~ Description for {'str': 'pāncahcallō torso armor (active)', 'str_pl':
-#. 'sets of pāncahcallō torso armor (active)'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A set of torso and upper-arm armor made with mixed leather overlaid with "
-"sheets of ichcayolli, pāncahcallō armor derives its effectiveness from the "
-"integral generator capable of projecting an ehēcatepantli barrier that "
-"provides most of the armor's protection.  The ehēcatepantli is currently "
-"active."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "strange body armor"
-msgid_plural "sets of strange body armor"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Use action transform.msg for {'str': 'strange body armor', 'str_pl':
-#. 'sets of strange body armor'}.
-#. ~ Use action transform.msg for {'str': 'strange body armor (active)',
-#. 'str_pl': 'sets of strange body armor (active)'}.
-#: ./items/teleporter_start_items.json
-msgid "You flip the switch."
-msgstr ""
-
-#. ~ Description for {'str': 'strange body armor', 'str_pl': 'sets of strange
-#. body armor'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A set of leather armor covered in some kind of very stiff white cloth.  A "
-"small textured box is attached to the left side, easily accessible with "
-"either hand.  The box has a switch of some kind and several odd pictographs "
-"around the switch."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "strange body armor (active)"
-msgid_plural "sets of strange body armor (active)"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'strange body armor (active)', 'str_pl': 'sets of
-#. strange body armor (active)'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A set of leather armor covered in some kind of very stiff white cloth.  A "
-"small textured box is attached to the left side, easily accessible with "
-"either hand.  The box has a switch of some kind and several odd pictographs "
-"around the switch.  The switch is currently flipped."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Itzcuāuhtli Corps tilmàtli"
-msgid_plural "Itzcuāuhtli Corps tilmàtli"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str_sp': 'Itzcuāuhtli Corps tilmàtli'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A formal dress cape for the Itzcuāuhtli Corps in crimson and gold, with the "
-"eagle's head over a field of stars insignia on the left shoulder, worn by "
-"generations of those who sought out new worlds in service to the Huey "
-"Tlatoani and the Ēxcān Tlahtōlōyān.  You're pretty sure this is the furthest"
-" anyone wearing one has ever been from Anáhuac."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Imperial navy cap"
-msgid_plural "Imperial navy caps"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Imperial navy cap'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A flat crimson hat worn by members of the Imperial navy at formal events.  "
-"This one has the black circle of the Yohualli Ehēcatl on it."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Ch47 holster"
-msgid_plural "Ch47 holsters"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Ch47 holster'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A holster for the Ch47.  You could put one of the primitive local ranged "
-"weapons in here too, if you had to."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "M12 holster"
-msgid_plural "M12 holsters"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'M12 holster'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A holster for the M12.  You could put one of the primitive local ranged "
-"weapons in here too, if you had to."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Yohualli Ehēcatl division tunic"
-msgid_plural "Yohualli Ehēcatl division tunics"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Yohualli Ehēcatl division tunic'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A dress tunic, in gold and crimson, slashed with black bars.  This would "
-"immediately mark your exact rank and position to anyone else in the Imperial"
-" Navy, if you ever see another one again."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Ocēlōpilli dress tunic"
-msgid_plural "Ocēlōpilli dress tunics"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Ocēlōpilli dress tunic'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A dress tunic, in gold and crimson, slashed with yellow bars.  This marks "
-"the wearer as one of the Jaguar Warrior special forces."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Itzcuāuhtli Corps pants"
-msgid_plural "Itzcuāuhtli Corps pants"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str_sp': 'Itzcuāuhtli Corps pants'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A set of gold and crimson uniform pants.  The days of wearing only a "
-"maxtlatl are gone following the expansion of the empire out from Anáhuac, "
-"and considering the local climate, you're grateful for it."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "naval boots"
-msgid_plural "naval boots"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str_sp': 'naval boots'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"Simple black leather boots.  It's a good thing you weren't transporting a "
-"planetary tlatoani when the accident happened or you might have ended up on "
-"this gods-forsaken hellhole barefoot."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "māchīuhpōhualhuaztli"
-msgid_plural "māchīuhpōhualhuaztimeh"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'māchīuhpōhualhuaztli', 'str_pl':
-#. 'māchīuhpōhualhuaztimeh'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"Your trustworthy connection to the local mātlatzālantli, the "
-"māchīuhpōhualhuaztli allows you to store and read texts through tonaltēzcatl"
-" projection, look up info, keep track of your biometrics, play games, record"
-" visuals or sound, connect with far-distant friends and family, act as a "
-"calendar and event planner, and even identify you to agents of the "
-"government or, gods forbid, the Tlamachchiuhqueh, should that become "
-"necessary.  There's nothing to connect to on this blighted world, but the "
-"other functions should still work."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Itzcuāuhtli Corps combat uniform pants"
-msgid_plural "Itzcuāuhtli Corps combat uniform pants"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str_sp': 'Itzcuāuhtli Corps combat uniform pants'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"The standard combat uniform of the Itzcuāuhtli Corps, in shades of dark "
-"green and grey.  These are pants, with several pockets."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Itzcuāuhtli Corps combat uniform shirt"
-msgid_plural "Itzcuāuhtli Corps combat uniform shirt"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str_sp': 'Itzcuāuhtli Corps combat uniform shirt'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"The standard combat uniform of the Itzcuāuhtli Corps, in shades of dark "
-"green and grey.  This is a shirt."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Itzcuāuhtli Corps combat uniform jacket"
-msgid_plural "Itzcuāuhtli Corps combat uniform jacket"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str_sp': 'Itzcuāuhtli Corps combat uniform jacket'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"The standard combat uniform of the Itzcuāuhtli Corps, in shades of dark "
-"green and grey.  This is a jacket.  It has the eagle over a field of stars "
-"symbol of the Itzcuāuhtli Corps on both shoulders."
-msgstr ""
-
-#: ./items/teleporter_start_items.json
-msgid "Imperial Church holy symbol"
-msgid_plural "Imperial Church holy symbols"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for {'str': 'Imperial Church holy symbol'}
-#: ./items/teleporter_start_items.json
-msgid ""
-"A necklace made of fine gold chain, bearing an image of Jesucristo as the "
-"Ultimate Sacrifice as a pendant, his heart clearly visible through his "
-"chest.  Under his left hand is a raindrop, representing the Aeon Tláloc, and"
-" under his right hand is a sun disc, representing the Aeon Huītzilōpōchtli."
-msgstr ""
-
 #: ./items/weapons.json
 msgid "inferno grenade"
 msgid_plural "inferno grenades"
@@ -8675,7 +8037,7 @@ msgstr[1] ""
 #. ~ Description for {'str': 'active null grenade'}
 #: ./items/weapons.json
 msgid ""
-"This null grenade is activate and ready to unleash its pulse.  You'd better "
+"This null grenade is active and ready to unleash its pulse.  You'd better "
 "throw it!"
 msgstr ""
 
@@ -8795,6 +8157,15 @@ msgid ""
 msgstr ""
 
 #: ./items/weapons.json
+msgid "semi-auto"
+msgstr ""
+
+#: ./items/weapons.json
+msgctxt "gun_type_type"
+msgid "rifle"
+msgstr ""
+
+#: ./items/weapons.json
 msgid "LV429-P Pulse Rifle"
 msgid_plural "LV429-P Pulse Rifles"
 msgstr[0] ""
@@ -8830,17 +8201,38 @@ msgid ""
 " zombies."
 msgstr ""
 
+#: ./items/weapons.json
+msgctxt "gun_type_type"
+msgid "pistol"
+msgstr ""
+
 #: ./items/armor/belt.json
 msgid "shield belt"
 msgid_plural "shield belts"
 msgstr[0] ""
 msgstr[1] ""
 
+#. ~ Use action transform.menu_text for {'str': 'shield belt'}.
+#. ~ Use action transform.menu_text for {'str': 'shield belt (active)',
+#. 'str_pl': 'shield belts (active)'}.
+#. ~ Use action transform.menu_text for {'str': 'suppression belt'}.
+#. ~ Use action transform.menu_text for {'str': 'suppression belt (active)',
+#. 'str_pl': 'suppression belts (active)'}.
+#: ./items/armor/belt.json
+msgid "Flip the switch"
+msgstr ""
+
 #. ~ Use action transform.msg for {'str': 'shield belt'}.
 #: ./items/armor/belt.json
 msgid ""
 "You flip the switch on the belt and it emits a resonant thump.  The space "
 "just outside the surface of your body feels as thick as molasses."
+msgstr ""
+
+#. ~ Use action transform.need_charges_msg for {'str': 'shield belt'}.
+#. ~ Use action transform.need_charges_msg for {'str': 'suppression belt'}.
+#: ./items/armor/belt.json
+msgid "The switch clicks but nothing happens."
 msgstr ""
 
 #. ~ Description for {'str': 'shield belt'}
@@ -9038,7 +8430,7 @@ msgstr[1] ""
 msgid ""
 "A precise arrangement of cut crystal pieces from the crystal outgrowths left"
 " by the portal storms.  The air in the center shimmers like a summer heat "
-"gaze when you look through the focal point of the apparatus."
+"haze when you look through the focal point of the apparatus."
 msgstr ""
 
 #: ./items/tools/crafting_tools.json
@@ -9252,7 +8644,7 @@ msgstr ""
 #: ./items/tools/travel.json
 msgid ""
 "A blocky item, like an old feature cellphone crossed with a radio.  A matrix"
-" channeling array is stick out of the side like an antenna.  There is a "
+" channeling array is sticking out of the side like an antenna.  There is a "
 "small screen on the front, currently off."
 msgstr ""
 
@@ -9453,7 +8845,7 @@ msgstr[1] ""
 msgid ""
 "A four-legged creature with bulbous body and a small head with a fanged maw,"
 " with three multi-jointed limbs waving above it in the air.  The limbs emit "
-"a soft glow, occasionally brightening into a eye-searing flare."
+"a soft glow, occasionally brightening into an eye-searing flare."
 msgstr ""
 
 #. ~ Attack message of monster "{'str': 'radiant amalgamation'}"'s spell
@@ -10766,8 +10158,8 @@ msgstr[1] ""
 #. ~ Description for atom splitter
 #: ./monsters/feral_psychics.json
 msgid ""
-"This feral glows brighter than streetlamp, casting their surroundings into "
-"sharp relief amid the glow.  They are clearly still lucid but their "
+"This feral glows brighter than a streetlamp, casting their surroundings into"
+" sharp relief amid the glow.  They are clearly still lucid but their "
 "expression is blank and their eyes are unfocused."
 msgstr ""
 
@@ -10903,7 +10295,7 @@ msgstr[1] ""
 #: ./monsters/feral_psychics.json
 msgid ""
 "Though they still have a maniacal expression, this feral human is "
-"distinguished by the rocks floating in the around around them."
+"distinguished by the rocks floating in the air around them."
 msgstr ""
 
 #: ./monsters/feral_psychics.json
@@ -11495,47 +10887,6 @@ msgid "a reflection of another dimension"
 msgstr ""
 
 #: ./monsters/species_overrides.json
-msgid "leech plant"
-msgid_plural "leech plants"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for leech plant
-#: ./monsters/species_overrides.json
-msgid "a leech plant"
-msgstr ""
-
-#: ./monsters/species_overrides.json
-msgid "worm"
-msgid_plural "worms"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for worm
-#: ./monsters/species_overrides.json
-msgid "a worm"
-msgstr ""
-
-#: ./monsters/species_overrides.json
-msgid "rustle."
-msgstr ""
-
-#: ./monsters/species_overrides.json
-msgid "zombie"
-msgid_plural "zombies"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for zombie
-#: ./monsters/species_overrides.json
-msgid "a zombie"
-msgstr ""
-
-#: ./monsters/species_overrides.json
-msgid "shuffling."
-msgstr ""
-
-#: ./monsters/species_overrides.json
 msgid "robot"
 msgid_plural "robots"
 msgstr[0] ""
@@ -11563,17 +10914,6 @@ msgstr ""
 
 #: ./monsters/species_overrides.json
 msgid "WHIRR"
-msgstr ""
-
-#: ./monsters/species_overrides.json
-msgid "fungus"
-msgid_plural "funguss"
-msgstr[0] ""
-msgstr[1] ""
-
-#. ~ Description for fungus
-#: ./monsters/species_overrides.json
-msgid "a fungus"
 msgstr ""
 
 #: ./monsters/species_overrides.json
@@ -12081,33 +11421,6 @@ msgid ""
 msgstr ""
 
 #: ./mutations/gen_granted_traits.json
-msgid "Tonallichicahualizmeya"
-msgstr ""
-
-#. ~ Description for {'str': 'Tonallichicahualizmeya'}
-#: ./mutations/gen_granted_traits.json
-msgid ""
-"You have a matrix in your central nervous system that acts as a universal "
-"control and installation bus for compact bionic modules."
-msgstr ""
-
-#: ./mutations/gen_granted_traits.json
-msgid "Fifth Sun People"
-msgstr ""
-
-#. ~ Description for {'str': 'Fifth Sun People'}
-#: ./mutations/gen_granted_traits.json
-msgid ""
-"You were born in the Ēxcān Tlahtōlōyān, maybe on Tlalticpactli, perhaps even"
-" in Anáhuac, or maybe on one of the colony worlds like Demeter or Yathrib or"
-" Tài Suì.  You enlisted in the Imperial Navy for your own reasons.  Perhaps "
-"you are a scion of the Huey Calpulli following in your ancestors' footsteps,"
-" or perhaps you are one of the mācēhualtin seeking the social benefits of a "
-"completed tour of military service.  Regardless, now you are here, in the "
-"ashes of a dying world, and have to find a way to survive."
-msgstr ""
-
-#: ./mutations/gen_granted_traits.json
 msgid "Forgetful"
 msgstr ""
 
@@ -12252,7 +11565,9 @@ msgstr ""
 msgid ""
 "You can take more time and care in channeling your powers.  It will take 5x "
 "as long to evoke them, but it will be much easier to activate them and you "
-"will be less likely to gain Nether Attunement while doing so."
+"will be less likely to gain Nether Attunement while doing so.  (The spell "
+"list still shows each power's normal casting time; the extra time passes "
+"before the power takes effect.)"
 msgstr ""
 
 #: ./mutations/gen_granted_traits.json
@@ -12263,7 +11578,7 @@ msgstr ""
 #: ./mutations/gen_granted_traits.json
 msgid ""
 "You can draw deeply on the Nether, increasing the strength of your powers "
-"but making making them harder to initiate and control."
+"but making them harder to initiate and control."
 msgstr ""
 
 #: ./mutations/gen_granted_traits.json
@@ -13182,8 +12497,9 @@ msgstr ""
 #. ~ Description for mission 'Green Pin'
 #: ./npcs/psi_alliance.json
 msgid ""
-"Wren felt someone awaken.  Find the new psion where she marked your map and "
-"bring them back to the quarry, before they have to figure it out alone."
+"Wren felt someone awaken out in the open, with nowhere to hide.  Find the "
+"new psion where she marked your map and bring them back to the quarry, "
+"before they have to figure it out alone."
 msgstr ""
 
 #: ./npcs/psi_alliance.json
@@ -13231,6 +12547,110 @@ msgstr ""
 msgid ""
 "I felt it when they went out.  Like a candle.  ...We'll get to the next one "
 "sooner."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in a house, hiding.  Find the new psion where she "
+"marked your map and bring them back to the quarry, before they have to "
+"figure it out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken down by the river.  Find the new psion where she "
+"marked your map and bring them back to the quarry, before they have to "
+"figure it out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in a library, among a great many books.  Find the "
+"new psion where she marked your map and bring them back to the quarry, "
+"before they have to figure it out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in somebody's house, keeping very still.  Find the "
+"new psion where she marked your map and bring them back to the quarry, "
+"before they have to figure it out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken deep in the trees.  Find the new psion where she "
+"marked your map and bring them back to the quarry, before they have to "
+"figure it out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in a bank, behind a lot of locked doors.  Find the "
+"new psion where she marked your map and bring them back to the quarry, "
+"before they have to figure it out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in the middle of a field, in plain sight.  Find the"
+" new psion where she marked your map and bring them back to the quarry, "
+"before they have to figure it out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in a cabin, far from anyone.  Find the new psion "
+"where she marked your map and bring them back to the quarry, before they "
+"have to figure it out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in a house, in the dark.  Find the new psion where "
+"she marked your map and bring them back to the quarry, before they have to "
+"figure it out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in a cave, or near enough to one.  Find the new "
+"psion where she marked your map and bring them back to the quarry, before "
+"they have to figure it out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in a church.  Find the new psion where she marked "
+"your map and bring them back to the quarry, before they have to figure it "
+"out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in a pharmacy.  Find the new psion where she marked"
+" your map and bring them back to the quarry, before they have to figure it "
+"out alone."
+msgstr ""
+
+#. ~ Description for mission 'Green Pin'
+#: ./npcs/psi_alliance.json
+msgid ""
+"Wren felt someone awaken in a motel room, with the door barricaded.  Find "
+"the new psion where she marked your map and bring them back to the quarry, "
+"before they have to figure it out alone."
 msgstr ""
 
 #: ./npcs/psi_alliance.json
@@ -13338,6 +12758,55 @@ msgstr ""
 
 #: ./npcs/psi_alliance.json
 msgid ""
+"*Roll up your sleeve and let them watch an old scar on your forearm smooth "
+"itself away.*  Mine heals right too.  You get used to it."
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"*Close your eyes and let your sight drift loose, until you are looking at "
+"the two of you from across the road.*  I saw you too, before I got here."
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"*Hold out a bare hand and let the charge build until it crackles between "
+"your fingers.*  Go on.  It won't hurt us."
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"*Let your own light come up, soft and slow, until the two of you are glowing"
+" together.*  There.  Now nobody can tell which of us is which."
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"*Step close enough to feel their heat, and let your own rise to meet it.  "
+"The grass between you does not burn.*  Breathe.  It listens when you "
+"breathe."
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"*Reach out without moving and gently unbend the road sign until it stands "
+"straight again.*  It's the same as yours.  Just a hand nobody else can see."
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"*Don't say anything out loud.  Just think it, quiet and clear: I hear it "
+"too.  I can show you how to turn it down.*"
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"*Blink out, and step back into the world right beside them, close enough to "
+"touch.*  It stops being scary when you choose where you land."
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
 "*Let a little of your own power show.*  You're not the only one.  There's a "
 "place for people like us."
 msgstr ""
@@ -13358,12 +12827,77 @@ msgstr ""
 
 #: ./npcs/psi_alliance.json
 msgid ""
-"...Okay.  Okay.  If there's somewhere I can stop being scared of my own "
-"hands, I'll go.  Lead the way."
+"&They stare at your arm, then at their own, and slowly stop holding it like "
+"it belongs to someone else.  \"It's the same.  It's the same thing.  I "
+"thought I was the only one in the world whose body wouldn't stay broken.\"  "
+"They let out a shaky breath.  \"Okay.  Where are we going?\""
 msgstr ""
 
 #: ./npcs/psi_alliance.json
 msgid "Stay close."
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"&Their eyes unfocus, and for a moment you can feel them out there with you, "
+"looking from the same empty place across the road.  \"You're here.  You're "
+"HERE too.  I thought I was the only one who'd come loose from my own head.\""
+"  Their eyes come back.  \"Don't tell me where we're going.  I want to see "
+"it first.\""
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"&They hesitate, then lay their palm against yours.  The sparks jump between "
+"you and go still, two currents finding the same ground.  \"It didn't hurt.\""
+"  They don't let go.  \"Nobody's been able to touch me since it started.  "
+"Nobody.\""
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"&Their glow flickers, uncertain, then steadies to match yours, and for a "
+"moment you are just two lamps left on in the same room.  \"You too.  You're "
+"lit up too.\"  They laugh, and it comes out half a sob.  \"I thought I was "
+"the only thing out here shining.\""
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"&Their shoulders drop.  The heat rolling off them draws in, slowly, the way "
+"yours does.  \"You're warm.  You're warm like me, and nothing's on fire.\"  "
+"They look down at the unburnt grass.  \"Teach me that.  Wherever you're "
+"going, I'm coming.\""
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"&They watch the sign straighten, and then you feel them reach out too, "
+"clumsy and careful, until their unseen grip rests on the sign beside yours."
+"  \"I can feel you holding it.\"  They let go first.  \"I thought it was "
+"just me breaking things.  Okay.  Okay, I'll come.\""
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"&Their head snaps up.  Then, under all the noise, you feel them reach back, "
+"and hold on.  \"You're quiet.  You're the only quiet thing out here.\"  "
+"Their voice is shaking.  \"Stay where I can hear you.  Please.  I'll go "
+"wherever you go.\""
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"&They flinch, then laugh, high and cracked.  \"You did it too.  You did it "
+"on PURPOSE.\"  They grab your sleeve as if you might vanish again, or they "
+"might.  \"Show me how.  Please.  I'll follow you anywhere, as long as it's "
+"on purpose.\""
+msgstr ""
+
+#: ./npcs/psi_alliance.json
+msgid ""
+"...Okay.  Okay.  If there's somewhere I can stop being scared of my own "
+"hands, I'll go.  Lead the way."
 msgstr ""
 
 #: ./npcs/psi_alliance.json
@@ -14516,18 +14050,6 @@ msgid "crystal outcroppings"
 msgstr ""
 
 #: ./overmap/overmap_terrain.json
-msgid "shack"
-msgstr ""
-
-#: ./overmap/overmap_terrain.json
-msgid "shack roof"
-msgstr ""
-
-#: ./overmap/overmap_terrain.json
-msgid "forest"
-msgstr ""
-
-#: ./overmap/overmap_terrain.json
 msgid "office"
 msgstr ""
 
@@ -14731,7 +14253,7 @@ msgstr ""
 
 #: ./recipes/psionics_practice.json
 msgid ""
-"Focus on your inner metal strength, making it easy to call forth your "
+"Focus on your inner mental strength, making it easy to call forth your "
 "psionic gifts."
 msgstr ""
 
@@ -15412,7 +14934,7 @@ msgstr ""
 
 #: ./recipes/practice/photokinesis_practice.json
 msgid ""
-"Contemplate your powers and improve your ability use focused radiation to make food last longer.\n"
+"Contemplate your powers and improve your ability to use focused radiation to make food last longer.\n"
 "\n"
 "Power Difficulty: 5\n"
 "\n"
@@ -15584,7 +15106,7 @@ msgstr ""
 
 #: ./recipes/practice/psychic_knacks.json
 msgid ""
-"Contemplate your powers and improve your ability increase the strength of existing flames.\n"
+"Contemplate your powers and improve your ability to increase the strength of existing flames.\n"
 "\n"
 "Power Difficulty: 1\n"
 "\n"
@@ -15735,7 +15257,7 @@ msgstr ""
 
 #: ./recipes/practice/psychic_knacks.json
 msgid ""
-"Contemplate your powers and improve your ability to overpower the minds of animals.\n"
+"Contemplate your powers and improve your ability to overpower the minds of other creatures.\n"
 "\n"
 "Power Difficulty: 2\n"
 "\n"
@@ -15799,7 +15321,7 @@ msgstr ""
 
 #: ./recipes/practice/pyrokinesis_practice.json
 msgid ""
-"Contemplate your powers and improve your ability increase the strength of existing flames.\n"
+"Contemplate your powers and improve your ability to increase the strength of existing flames.\n"
 "\n"
 "Power Difficulty: 1\n"
 "\n"
@@ -16143,7 +15665,7 @@ msgstr ""
 
 #: ./recipes/practice/telepathy_practice.json
 msgid ""
-"Contemplate your powers and improve your ability to overpower the minds of animals.\n"
+"Contemplate your powers and improve your ability to overpower the minds of other creatures.\n"
 "\n"
 "Power Difficulty: 4\n"
 "\n"
@@ -16152,7 +15674,7 @@ msgstr ""
 
 #: ./recipes/practice/telepathy_practice.json
 msgid ""
-"Contemplate your powers and improve your ability to confound your enemies's senses.\n"
+"Contemplate your powers and improve your ability to confound your enemies' senses.\n"
 "\n"
 "Power Difficulty: 5\n"
 "\n"
@@ -16188,20 +15710,11 @@ msgstr ""
 
 #: ./recipes/practice/telepathy_practice.json
 msgid ""
-"Contemplate your powers and improve your ability to control animals over the long term.\n"
+"Contemplate your powers and improve your ability to bind creatures to you for good.\n"
 "\n"
 "Power Difficulty: 7\n"
 "\n"
 "Current Power Level: <u_spell_level:telepathic_beast_taming>"
-msgstr ""
-
-#: ./recipes/practice/telepathy_practice.json
-msgid ""
-"Contemplate your powers and improve your domination of others' minds.\n"
-"\n"
-"Power Difficulty: 8\n"
-"\n"
-"Current Power Level: <u_spell_level:telepathic_mind_control>"
 msgstr ""
 
 #: ./recipes/practice/telepathy_practice.json
@@ -16243,7 +15756,7 @@ msgstr ""
 
 #: ./recipes/practice/teleportation_practice.json
 msgid ""
-"Contemplate your powers and improve your ability to travel short distances in a controlled matter without crossing the intervening space.\n"
+"Contemplate your powers and improve your ability to travel short distances in a controlled manner without crossing the intervening space.\n"
 "\n"
 "Power Difficulty: 2\n"
 "\n"
@@ -17870,6 +17383,7 @@ msgid ""
 "This power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.\n"
 "\n"
 "Level 5 leads to Aura Sight.\n"
+"Level 4 leads to Locate Items.\n"
 "Level 8 leads to Night Eyes.\n"
 "Level 6 leads to Premonition.\n"
 "Level 3 leads to See Mechanisms."
@@ -17941,7 +17455,7 @@ msgstr ""
 
 #. ~ Description for [Ψ]Radiation Sense
 #: ./spells/clairsentience.json
-msgid "You can open your tenses to the tell-tale glow of radiation."
+msgid "You can open your senses to the tell-tale glow of radiation."
 msgstr ""
 
 #: ./spells/clairsentience.json
@@ -17981,7 +17495,7 @@ msgid ""
 "The classic example of a clairsentient's powers, you can see through walls and reveal everything nearby.\n"
 "\n"
 "Level 6 leads to Combat Sense with Premonition 10.\n"
-"Level 14 leads to Omniscence with Clarity 5 + Satellite View 8 OR Clairvoyance 14 + Clarity 5.\n"
+"Level 14 leads to Omniscience with Clarity 5 + Satellite View 8 OR Clairvoyance 14 + Clarity 5.\n"
 "Level 8 leads to Satellite View."
 msgstr ""
 
@@ -18036,7 +17550,7 @@ msgstr ""
 msgid ""
 "You can extend your senses over the landscape, becoming aware of every hill, building, and valley within a large area.\n"
 "\n"
-"Level 8 leads to Omniscence with Clarity 5 + Satellite View 8 OR Clairvoyance 14 + Clarity 5."
+"Level 8 leads to Omniscience with Clarity 5 + Satellite View 8 OR Clairvoyance 14 + Clarity 5."
 msgstr ""
 
 #. ~ Message for SPELL '[Ψ]Satellite View'
@@ -18057,7 +17571,7 @@ msgid ""
 "\n"
 "This power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.\n"
 "\n"
-"Level 5 leads to Omniscence with Clarity 5 + Satellite View 8 OR Clairvoyance 14 + Clarity 5.\n"
+"Level 5 leads to Omniscience with Clarity 5 + Satellite View 8 OR Clairvoyance 14 + Clarity 5.\n"
 "Level 5 leads to Prescient Tactician with Combat Sense 8 + Marksman's Eye 7."
 msgstr ""
 
@@ -18074,10 +17588,10 @@ msgid ""
 msgstr ""
 
 #: ./spells/clairsentience.json
-msgid "[Ψ]Omniscence"
+msgid "[Ψ]Omniscience"
 msgstr ""
 
-#. ~ Description for [Ψ]Omniscence
+#. ~ Description for [Ψ]Omniscience
 #: ./spells/clairsentience.json
 msgid ""
 "Extend your senses to a supernal degree, perceiving everything within the "
@@ -18398,7 +17912,7 @@ msgstr ""
 #. ~ Description for [Ψ]Illuminate
 #: ./spells/photokinesis.json
 msgid ""
-"Surround a single target with a outline of line that follows them as they move, revealing their position at all times.\n"
+"Surround a single target with an outline of light that follows them as they move, revealing their position at all times.\n"
 "\n"
 "Level 6 leads to Flashbang with Field of Light 9 + Illuminate 6 OR Illuminate 6 + Photon Beam 5.\n"
 "Level 9 leads to Gamma Sterilization with Chameleoflage 4 + Lucent Barrier 7 + Star Flash 3 OR Chameleoflage 4 + Illuminate 9 + Lucent Barrier 7 OR Chameleoflage 4 + Lucent Barrier 7 + Photon Beam 5."
@@ -18436,7 +17950,7 @@ msgstr ""
 msgid ""
 "Manipulate the light around your body, creating shifting illusions, blurring your outline and position, and becoming harder to hit.  An enemy successfully hitting you will pinpoint your location and <color_red>disrupt the power</color>.\n"
 "\n"
-"his power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.\n"
+"This power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.\n"
 "\n"
 "Level 6 leads to Chameleoflage.\n"
 "Level 9 leads to Lucent Barrier with Trick of the Light 9 OR Blackout 6 + Chameleoflage 5.\n"
@@ -18597,8 +18111,8 @@ msgstr ""
 #. ~ Description for [Ψ]Gamma Sterilization
 #: ./spells/photokinesis.json
 msgid ""
-"Use a focused emission of high-power radiation to eliminating microorganisms"
-" in food and allowing it to last much longer before rotting.  This power is "
+"Use a focused emission of high-power radiation to eliminate microorganisms "
+"in food and allow it to last much longer before rotting.  This power is "
 "<color_red>extremely taxing</color>."
 msgstr ""
 
@@ -18810,7 +18324,7 @@ msgstr ""
 
 #. ~ Message for SPELL '[Ψ]Molten Land'
 #: ./spells/psychic_knacks.json ./spells/pyrokinesis.json
-msgid "The ground splits and runs molten!"
+msgid "You pour your will into the ground."
 msgstr ""
 
 #: ./spells/psychic_knacks.json ./spells/pyrokinesis.json
@@ -18895,7 +18409,11 @@ msgstr ""
 
 #. ~ Description for [Ψ]Far Hand
 #: ./spells/psychic_knacks.json
-msgid "Pickup items at a distance or push them away from you."
+msgid ""
+"Pick up items at a distance or push them away from you.  Pulled items travel"
+" to you through the air, so walls, closed doors, glass, solid floors and "
+"sealed containers like locked safes stop them; open windows, fences, bars "
+"and holes in the floor don't."
 msgstr ""
 
 #: ./spells/psychic_knacks.json ./spells/telekinesis.json
@@ -18962,9 +18480,9 @@ msgstr ""
 #. ~ Description for [Ψ]Mind Sonar (C)
 #: ./spells/psychic_knacks.json
 msgid ""
-"You cast your mind outward like a sonar pulse, sweeping the area for the minds of others.  While maintained, you periodically sense every <color_light_green>sapient mind</color> around you — people and other thinking things — and learn their <color_light_green>direction and distance</color>, even through walls and in total darkness.  You cannot see them, but you know they are there.  The <color_light_green>range grows</color> as you master the power, and greater mastery <color_light_green>quickens the pulse</color> and lets you pick out <color_light_green>familiar minds by name</color>.\n"
+"You cast your mind outward like a sonar pulse, sweeping the area for the minds of others.  While maintained, you periodically sense every <color_light_green>living mind</color> around you — people, animals, the walking dead, anything alive — and learn their <color_light_green>direction and distance</color>, even through walls and in total darkness.  You cannot see them, but you know they are there.  The <color_light_green>range grows</color> as you master the power, and greater mastery <color_light_green>quickens the pulse</color> and lets you pick out <color_light_green>familiar minds by name</color>.\n"
 "\n"
-"The walking dead, robots, and other <color_light_gray>mindless</color> things have no mind to sense.\n"
+"The <color_light_gray>Robots</color> have no mind to sense, and <color_light_gray>psi-null</color> creatures and enemy telepaths stay hidden behind their wards.\n"
 "\n"
 "This power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>."
 msgstr ""
@@ -19002,7 +18520,7 @@ msgstr ""
 msgid ""
 "Short-circuit and overwhelm a target's brain, causing extreme damage or death.\n"
 "\n"
-"<color_yellow>This power needs a mind to seize hold of.</color>  The walking dead, robots, and other <color_light_gray>mindless</color> things have none, and are <color_light_gray>wholly unaffected</color>."
+"<color_yellow>This power needs a living mind to seize hold of.</color>  Anything alive will do, even the walking dead, slimes, plants and things from the Nether, but <color_light_gray>robots</color> have none, and <color_light_gray>psi-null</color> creatures and enemy telepaths ward their minds against you."
 msgstr ""
 
 #. ~ Message for SPELL '[Ψ]Synaptic Overload'
@@ -19017,16 +18535,16 @@ msgstr ""
 #. ~ Description for [Ψ]Beastmaster
 #: ./spells/psychic_knacks.json
 msgid ""
-"Take control of an animal's mind, forcing it to obey you.  This also works on feral humans.\n"
+"Seize a creature's mind and bend it to your will.  For a few minutes it fights at your side and follows where you lead.\n"
 "\n"
-"<color_yellow>This power needs a mind to seize hold of.</color>  The walking dead, robots, and other <color_light_gray>mindless</color> things have none, and are <color_light_gray>wholly unaffected</color>.\n"
+"<color_yellow>This power needs a living mind to seize hold of.</color>  Anything alive will do, even the walking dead, slimes, plants and things from the Nether, but <color_light_gray>robots</color> have none, and <color_light_gray>psi-null</color> creatures and enemy telepaths ward their minds against you.\n"
 "\n"
 "<color_light_green>Pack Leader:</color> once you know this power, every pet you have deals <color_light_green>25%</color> more melee damage.  Pets fighting within 12 tiles of you also gain a compounding <color_light_green>15%</color> for each packmate beyond the first, counting up to 8 pets (x3.33 at 8).  Pets near you also hold their nerve and will not flee until badly wounded.  Pets that wander off will find their way back to your side.  Pets that stray too far break off their hunt and return.  Guns, psionic powers and a few hard-wired abilities are not boosted."
 msgstr ""
 
 #. ~ Message for SPELL '[Ψ]Beastmaster'
 #: ./spells/psychic_knacks.json ./spells/telepathy.json
-msgid "You reach out to the animal's mind and twist."
+msgid "You reach out to the creature's mind and twist."
 msgstr ""
 
 #: ./spells/psychic_knacks.json ./spells/telepathy.json
@@ -19055,7 +18573,7 @@ msgstr ""
 msgid ""
 "Emit an uncontrolled psychic scream, attacking the mind of anyone nearby.  This power does not distinguish between friend and foe.\n"
 "\n"
-"<color_yellow>This power needs a mind to seize hold of.</color>  The walking dead, robots, and other <color_light_gray>mindless</color> things have none, and are <color_light_gray>wholly unaffected</color>."
+"<color_yellow>This power needs a living mind to seize hold of.</color>  Anything alive will do, even the walking dead, slimes, plants and things from the Nether, but <color_light_gray>robots</color> have none, and <color_light_gray>psi-null</color> creatures and enemy telepaths ward their minds against you."
 msgstr ""
 
 #. ~ Message for SPELL '[Ψ]Psychic Scream'
@@ -19072,7 +18590,7 @@ msgstr ""
 msgid ""
 "Your powers can keep you in the bloom of health.  This can also stop or prevent an asthma attack.\n"
 "\n"
-"This power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.  Healthy Glow <color_red>cannot be active</color> with Leucocyte Acculumation"
+"This power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.  Healthy Glow <color_red>cannot be active</color> with Leucocyte Accumulation"
 msgstr ""
 
 #: ./spells/psychic_knacks.json ./spells/vitakinesis.json
@@ -19279,7 +18797,7 @@ msgstr ""
 #. ~ Description for [Ψ]Far Hand
 #: ./spells/telekinesis.json
 msgid ""
-"Pickup items at a distance or push them away from you.\n"
+"Pick up items at a distance or push them away from you.  Pulled items travel to you through the air, so walls, closed doors, glass, solid floors and sealed containers like locked safes stop them; open windows, fences, bars and holes in the floor don't.\n"
 "\n"
 "Level 6 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\n"
 "Level 5 leads to Kinetic Trap with Force Shove 5.\n"
@@ -19548,9 +19066,9 @@ msgstr ""
 #. ~ Description for [Ψ]Mind Sonar (C)
 #: ./spells/telepathy.json
 msgid ""
-"You cast your mind outward like a sonar pulse, sweeping the area for the minds of others.  While maintained, you periodically sense every <color_light_green>sapient mind</color> around you — people and other thinking things — and learn their <color_light_green>direction and distance</color>, even through walls and in total darkness.  You cannot see them, but you know they are there.  The <color_light_green>range grows</color> as you master the power, and greater mastery <color_light_green>quickens the pulse</color> and lets you pick out <color_light_green>familiar minds by name</color>.\n"
+"You cast your mind outward like a sonar pulse, sweeping the area for the minds of others.  While maintained, you periodically sense every <color_light_green>living mind</color> around you — people, animals, the walking dead, anything alive — and learn their <color_light_green>direction and distance</color>, even through walls and in total darkness.  You cannot see them, but you know they are there.  The <color_light_green>range grows</color> as you master the power, and greater mastery <color_light_green>quickens the pulse</color> and lets you pick out <color_light_green>familiar minds by name</color>.\n"
 "\n"
-"The walking dead, robots, and other <color_light_gray>mindless</color> things have no mind to sense.\n"
+"The <color_light_gray>Robots</color> have no mind to sense, and <color_light_gray>psi-null</color> creatures and enemy telepaths stay hidden behind their wards.\n"
 "\n"
 "This power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.\n"
 "\n"
@@ -19568,7 +19086,6 @@ msgid ""
 "When used on yourself, this power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.\n"
 "\n"
 "Level 8 leads to Beastmaster.\n"
-"Level 12 leads to Mind Control with Mood Stabilization 12 + Primal Terror 5 OR Beastmaster 8 + Mood Stabilization 12 OR Mood Stabilization 12 + Sensory Deprivation 7 OR Obscurity 6 + Primal Terror 5 OR Beastmaster 8 + Obscurity 6 OR Obscurity 6 + Sensory Deprivation 7.\n"
 "Level 12 leads to Network Effect with Mind Sonar 10 + Mood Stabilization 12 + Psychic Scream 6 OR Mind Sonar 10 + Obscurity 6 + Psychic Scream 6.\n"
 "Level 6 leads to Obscurity with Mood Stabilization 6 + Sensory Deprivation 8 OR Sensory Deprivation 8 + Synaptic Overload 11 OR Sensory Deprivation 8 + Telepathic Shield 8.\n"
 "Level 8 leads to Primal Terror with Synaptic Overload 8.\n"
@@ -19581,7 +19098,7 @@ msgstr ""
 msgid ""
 "Short-circuit and overwhelm a target's brain, causing extreme damage or death.\n"
 "\n"
-"<color_yellow>This power needs a mind to seize hold of.</color>  The walking dead, robots, and other <color_light_gray>mindless</color> things have none, and are <color_light_gray>wholly unaffected</color>.\n"
+"<color_yellow>This power needs a living mind to seize hold of.</color>  Anything alive will do, even the walking dead, slimes, plants and things from the Nether, but <color_light_gray>robots</color> have none, and <color_light_gray>psi-null</color> creatures and enemy telepaths ward their minds against you.\n"
 "\n"
 "Level 11 leads to Obscurity with Mood Stabilization 6 + Sensory Deprivation 8 OR Sensory Deprivation 8 + Synaptic Overload 11 OR Sensory Deprivation 8 + Telepathic Shield 8.\n"
 "Level 8 leads to Primal Terror with Mood Stabilization 8.\n"
@@ -19591,14 +19108,13 @@ msgstr ""
 #. ~ Description for [Ψ]Beastmaster
 #: ./spells/telepathy.json
 msgid ""
-"Take control of an animal's mind, forcing it to obey you.  This also works on feral humans.\n"
+"Seize a creature's mind and bend it to your will.  For a few minutes it fights at your side and follows where you lead.\n"
 "\n"
-"<color_yellow>This power needs a mind to seize hold of.</color>  The walking dead, robots, and other <color_light_gray>mindless</color> things have none, and are <color_light_gray>wholly unaffected</color>.\n"
+"<color_yellow>This power needs a living mind to seize hold of.</color>  Anything alive will do, even the walking dead, slimes, plants and things from the Nether, but <color_light_gray>robots</color> have none, and <color_light_gray>psi-null</color> creatures and enemy telepaths ward their minds against you.\n"
 "\n"
 "<color_light_green>Pack Leader:</color> once you know this power, every pet you have deals <color_light_green>25%</color> more melee damage.  Pets fighting within 12 tiles of you also gain a compounding <color_light_green>15%</color> for each packmate beyond the first, counting up to 8 pets (x3.33 at 8).  Pets near you also hold their nerve and will not flee until badly wounded.  Pets that wander off will find their way back to your side.  Pets that stray too far break off their hunt and return.  Guns, psionic powers and a few hard-wired abilities are not boosted.\n"
 "\n"
-"Level 10 leads to Beast Tamer.\n"
-"Level 8 leads to Mind Control with Mood Stabilization 12 + Primal Terror 5 OR Beastmaster 8 + Mood Stabilization 12 OR Mood Stabilization 12 + Sensory Deprivation 7 OR Obscurity 6 + Primal Terror 5 OR Beastmaster 8 + Obscurity 6 OR Obscurity 6 + Sensory Deprivation 7."
+"Level 10 leads to Beast Tamer."
 msgstr ""
 
 #: ./spells/telepathy.json
@@ -19610,7 +19126,6 @@ msgstr ""
 msgid ""
 "Disconnect a target's brain from its senses, leaving it blinded and confused.\n"
 "\n"
-"Level 7 leads to Mind Control with Mood Stabilization 12 + Primal Terror 5 OR Beastmaster 8 + Mood Stabilization 12 OR Mood Stabilization 12 + Sensory Deprivation 7 OR Obscurity 6 + Primal Terror 5 OR Beastmaster 8 + Obscurity 6 OR Obscurity 6 + Sensory Deprivation 7.\n"
 "Level 8 leads to Obscurity with Mood Stabilization 6 + Sensory Deprivation 8 OR Sensory Deprivation 8 + Synaptic Overload 11 OR Sensory Deprivation 8 + Telepathic Shield 8."
 msgstr ""
 
@@ -19628,7 +19143,6 @@ msgstr ""
 msgid ""
 "Use a target's own inner fears against them, paralyzing them with overwhelming terror.  The effect will not last long, but is completely immobilizing while it does, and it leaves a lingering horror behind in the target.\n"
 "\n"
-"Level 5 leads to Mind Control with Mood Stabilization 12 + Primal Terror 5 OR Beastmaster 8 + Mood Stabilization 12 OR Mood Stabilization 12 + Sensory Deprivation 7 OR Obscurity 6 + Primal Terror 5 OR Beastmaster 8 + Obscurity 6 OR Obscurity 6 + Sensory Deprivation 7.\n"
 "Level 7 leads to Psychic Scream with Synaptic Overload 11 + Telepathic Shield 5 OR Primal Terror 7 + Telepathic Shield 5."
 msgstr ""
 
@@ -19644,7 +19158,6 @@ msgid ""
 "\n"
 "This power is <color_red>canceled by engaging in combat</color> with your target.\n"
 "\n"
-"Level 6 leads to Mind Control with Mood Stabilization 12 + Primal Terror 5 OR Beastmaster 8 + Mood Stabilization 12 OR Mood Stabilization 12 + Sensory Deprivation 7 OR Obscurity 6 + Primal Terror 5 OR Beastmaster 8 + Obscurity 6 OR Obscurity 6 + Sensory Deprivation 7.\n"
 "Level 6 leads to Network Effect with Mind Sonar 10 + Mood Stabilization 12 + Psychic Scream 6 OR Mind Sonar 10 + Obscurity 6 + Psychic Scream 6."
 msgstr ""
 
@@ -19653,7 +19166,7 @@ msgstr ""
 msgid ""
 "Emit an uncontrolled psychic scream, attacking the mind of anyone nearby.  This power does not distinguish between friend and foe.\n"
 "\n"
-"<color_yellow>This power needs a mind to seize hold of.</color>  The walking dead, robots, and other <color_light_gray>mindless</color> things have none, and are <color_light_gray>wholly unaffected</color>.\n"
+"<color_yellow>This power needs a living mind to seize hold of.</color>  Anything alive will do, even the walking dead, slimes, plants and things from the Nether, but <color_light_gray>robots</color> have none, and <color_light_gray>psi-null</color> creatures and enemy telepaths ward their minds against you.\n"
 "\n"
 "Level 6 leads to Network Effect with Mind Sonar 10 + Mood Stabilization 12 + Psychic Scream 6 OR Mind Sonar 10 + Obscurity 6 + Psychic Scream 6."
 msgstr ""
@@ -19665,28 +19178,14 @@ msgstr ""
 #. ~ Description for [Ψ]Beast Tamer
 #: ./spells/telepathy.json
 msgid ""
-"Perform mental surgery on an animal, making it friendly to you for a much longer duration.  The animal must already be friendly, either naturally or through powers such as Beastmastery, in order to be tamed.  This also works on feral humans.\n"
+"Perform mental surgery on a creature's mind, making it your loyal companion for good.  The creature must already be friendly, either naturally or through Beastmaster, in order to be tamed.\n"
 "\n"
-"<color_yellow>This power needs a mind to seize hold of.</color>  The walking dead, robots, and other <color_light_gray>mindless</color> things have none, and are <color_light_gray>wholly unaffected</color>."
+"<color_yellow>This power needs a living mind to seize hold of.</color>  Anything alive will do, even the walking dead, slimes, plants and things from the Nether, but <color_light_gray>robots</color> have none, and <color_light_gray>psi-null</color> creatures and enemy telepaths ward their minds against you."
 msgstr ""
 
 #. ~ Message for SPELL '[Ψ]Beast Tamer'
 #: ./spells/telepathy.json
-msgid "The animal sniffs at your palm."
-msgstr ""
-
-#: ./spells/telepathy.json
-msgid "[Ψ]Mind Control"
-msgstr ""
-
-#. ~ Description for [Ψ]Mind Control
-#: ./spells/telepathy.json
-msgid "Seize control of the target's mind, forcing them to do your bidding."
-msgstr ""
-
-#. ~ Message for SPELL '[Ψ]Mind Control'
-#: ./spells/telepathy.json
-msgid "You take control of your target's mind!"
+msgid "The creature's mind settles under your hand."
 msgstr ""
 
 #: ./spells/telepathy.json
@@ -19699,7 +19198,8 @@ msgid ""
 "Forge an unconscious telepathic network between you and nearby allies, "
 "allowing you all to send and receive information about nearby dangers and "
 "react more quickly in combat.  The network requires at least one ally nearby"
-" to be effective."
+" to be effective; pets count, and linked pets move faster and dodge and "
+"strike more surely."
 msgstr ""
 
 #: ./spells/teleportation.json
@@ -19990,7 +19490,7 @@ msgstr ""
 #. ~ Description for [Ψ]Flickerflash Stance
 #: ./spells/teleportation.json
 msgid ""
-"Through constant contraction and expansion of nearby space, as well as near-constant micro-teleports less than decimeter in distance, you can increase the effective momentum behind your strikes, make your exact position nearly impossible to determine, and your blows nearly impossible to stop.\n"
+"Through constant contraction and expansion of nearby space, as well as near-constant micro-teleports less than a decimeter in distance, you can increase the effective momentum behind your strikes, make your exact position nearly impossible to determine, and your blows nearly impossible to stop.\n"
 "\n"
 "This power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.  It requires <color_yellow>even more concentration</color> than usual."
 msgstr ""

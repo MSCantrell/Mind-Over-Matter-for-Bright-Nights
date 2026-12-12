@@ -108,10 +108,16 @@ return function(mod)
   -- card who dies has their pin painted black (mod.on_character_death, registered
   -- in preload.lua).
   --
+  -- A recruit who dies BEFORE settling (2026-12-11, once failed missions could be
+  -- reported) gets a card too, already black: an L record.  Lost recruits never
+  -- unlock a service.  Older mod versions skip L lines, so saves stay compatible.
+  --
   -- Storage: one string on the avatar (set_value persists with the save), one
-  -- record per line, tab-separated:   P <name> <school> <date>  |  D <name> <date>
+  -- record per line, tab-separated:   P <name> <school> <date> [<where>]
+  --   |  D <name> <date>  |  L <name> <school> <date of death> [<where>]
   ---------------------------------------------------------------------------
   local PINS_KEY = "mom_psi_green_pins"
+  local HIDE_KEY = "mom_pin_hideout"   -- where a recruit hid (see Hiding places)
 
   -- trait id, card label, Wren's note on who in camp took them in
   local SCHOOLS = {
@@ -187,8 +193,10 @@ return function(mod)
     for line in raw:gmatch("[^\n]+") do
       local f = {}
       for field in line:gmatch("[^\t]+") do f[#f + 1] = field end
-      if f[1] == "P" and f[2] then
-        pins[#pins + 1] = { name = f[2], school = f[3] or "psion", date = f[4] or "", where = f[5] }
+      if (f[1] == "P" or f[1] == "L") and f[2] then
+        pins[#pins + 1] = { name = f[2], school = f[3] or "psion", date = f[4] or "", where = f[5],
+                            lost = (f[1] == "L") or nil }
+        if f[1] == "L" then dead[f[2]] = f[4] or "" end
       elseif f[1] == "D" and f[2] then
         dead[f[2]] = f[3] or ""
       end
@@ -213,15 +221,20 @@ return function(mod)
     return false
   end
 
+  -- School label of an awakened psion, or nil.
+  function mod.psi_school_of(guy)
+    for _, s in ipairs(SCHOOLS) do
+      if guy:has_trait(MutationBranchId.new(s[1])) then return s[2] end
+    end
+    return nil
+  end
+
   -- A Green Pin recruit settling into camp gets a card (once).
   function mod.psi_record_green_pin(guy)
     local name = clean(guy.name)
     local pins = load_pins()
     if name == "" or has_card(name, pins) then return end
-    local school = "psion"
-    for _, s in ipairs(SCHOOLS) do
-      if guy:has_trait(MutationBranchId.new(s[1])) then school = s[2]; break end
-    end
+    local school = mod.psi_school_of(guy) or "psion"
     local where = ""
     pcall(function() where = clean(guy:get_value("mom_pin_hideout") or "") end)
     local rec = { "P", name, school, today() }
@@ -235,7 +248,9 @@ return function(mod)
   -- Schools you've brought home at least one psion of (set of school labels).
   function mod.psi_green_pin_schools()
     local set = {}
-    for _, p in ipairs((load_pins())) do set[p.school] = true end
+    for _, p in ipairs((load_pins())) do
+      if not p.lost then set[p.school] = true end
+    end
     return set
   end
 
@@ -249,8 +264,17 @@ return function(mod)
       if not guy then return end
       local name = clean(guy.name)
       local pins, dead = load_pins()
-      if dead[name] or not has_card(name, pins) then return end
-      append_record({ "D", name, today() })
+      if dead[name] then return end
+      if has_card(name, pins) then
+        append_record({ "D", name, today() })
+      elseif mod.psi_is_pin_recruit and mod.psi_is_pin_recruit(guy) then
+        -- Died before you got them home: their pin goes black, with a card.
+        local rec = { "L", name, mod.psi_school_of(guy) or "psion", today() }
+        local where = ""
+        pcall(function() where = clean(guy:get_value(HIDE_KEY) or "") end)
+        if where ~= "" then rec[5] = where end
+        append_record(rec)
+      end
     end)
     if prev_death then return prev_death(params) end
   end
@@ -278,7 +302,6 @@ return function(mod)
   -- place is stamped on the recruit (creature var mom_pin_hideout) and the board
   -- card says where you found them.
   ---------------------------------------------------------------------------
-  local HIDE_KEY = "mom_pin_hideout"
   local KINDS = {   -- first match wins; order matters only for overlapping prefixes
     { "house", "PREFIX", "house" }, { "s_library", "PREFIX", "library" },
     { "bank", "PREFIX", "bank" }, { "cabin", "PREFIX", "cabin" },
@@ -352,6 +375,28 @@ return function(mod)
   end
 
   local function same_omt(a, b) return a.x == b.x and a.y == b.y and a.z == b.z end
+
+  -- Is this NPC the awakened psion of a Green Pin?  Either the hiding logic
+  -- stamped them (you got close; they may be following you home by now), or
+  -- they're standing on an open or just-failed Green Pin's target (they died
+  -- before you arrived).  Only school psions count.  Lua can't read a mission's
+  -- target NPC, so this goes by stamp and place.
+  function mod.psi_is_pin_recruit(guy)
+    if not mod.psi_school_of(guy) then return false end
+    if (guy:get_value(HIDE_KEY) or "") ~= "" then return true end
+    local you = gapi.get_avatar()
+    if not you then return false end
+    local at = coords.project_to_omt(guy:abs_pos())
+    for _, list in ipairs({ you:get_active_missions(), you:get_failed_missions() }) do
+      for _, m in ipairs(list) do
+        if is_green_pin(m) then
+          local ok, there = pcall(function() return m:get_target_point() end)
+          if ok and there and same_omt(at, there) then return true end
+        end
+      end
+    end
+    return false
+  end
 
   function mod.psi_pin_hide_tick(you, m)
     local there = m:get_target_point()
@@ -502,6 +547,24 @@ return function(mod)
     return list[h % #list + 1]
   end
 
+  -- Lost recruits (2026-12-11): Wren's card for a pin that went black before
+  -- it ever came home.  Found = you'd reached them; unfound = you hadn't.
+  local LOST_FOUND = {
+    "You found them.  They didn't make it the rest of the way.",
+    "You had them.  You were bringing them home.  I'm writing that down so it's somewhere.",
+    "They were nearly here.  I keep doing the arithmetic on how nearly.",
+  }
+  local LOST_UNFOUND = {
+    "I felt them go out before anybody reached them.  I put the pin in anyway.",
+    "Nobody got there in time.  I'd only just finished pinning them.",
+    "Something found them first.  I don't know what.  I don't want the card to say.",
+  }
+  local function pick(name, list)
+    local h = 5381
+    for i = 1, #name do h = (h * 33 + name:byte(i)) % 2147483647 end
+    return list[h % #list + 1]
+  end
+
   local function pin_map_cards()
     local pins, dead = load_pins()
     local cards = {}
@@ -516,16 +579,23 @@ return function(mod)
       card(h.name, h.school, h.text, h.dead or dead[h.name] ~= nil, dead[h.name])
     end
     for _, p in ipairs(pins) do
-      local died = dead[p.name]
-      local body = "Brought home by you, " .. p.date .. "."
-      local found = found_line(p.name, p.where)
-      if found then body = found .. "  " .. body end
-      if not died and SCHOOL_NOTE[p.school] then
-        local res = SCHOOL_RESIDENT[p.school]
-        local gone = res and (dead[res[1]] ~= nil)
-        body = body .. "  " .. (gone and res[2] or SCHOOL_NOTE[p.school])
+      if p.lost then
+        local found = found_line(p.name, p.where)
+        local body = found and (found .. "  " .. pick(p.name, LOST_FOUND))
+          or pick(p.name, LOST_UNFOUND)
+        card(p.name, p.school, body, true, p.date)
+      else
+        local died = dead[p.name]
+        local body = "Brought home by you, " .. p.date .. "."
+        local found = found_line(p.name, p.where)
+        if found then body = found .. "  " .. body end
+        if not died and SCHOOL_NOTE[p.school] then
+          local res = SCHOOL_RESIDENT[p.school]
+          local gone = res and (dead[res[1]] ~= nil)
+          body = body .. "  " .. (gone and res[2] or SCHOOL_NOTE[p.school])
+        end
+        card(p.name, p.school, body, died ~= nil, died)
       end
-      card(p.name, p.school, body, died ~= nil, died)
     end
     local ok, newest = pcall(open_pin_line)
     if not ok then

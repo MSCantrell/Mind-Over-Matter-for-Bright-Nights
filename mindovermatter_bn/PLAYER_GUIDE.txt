@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.11
+                    Written against mod version 2026.12.11-D
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -56,6 +56,11 @@ later.
 
 As you progress, you'll benefit from mutations and bionics that add Int and
 Stamina (yay Respirator!).
+
+Feral psions grow stronger over time, two steps on the same clock as zombie
+brutes and hulks. Expect the most dangerous ferals about when hulks and
+skeletal juggernauts show up. A faster or slower evolution setting for your
+world speeds or slows them the same way.
 
 
 ===============================================================================
@@ -1007,7 +1012,9 @@ They welcome awakened psions; the rest are told to behave.
   * Ray, who runs the mess hall, trades in vegetables, lots of them and all
     kinds. His stock refills every few days.
   * If a Green Pin mission goes wrong (the recruit dies on the way), tell
-    Wren you failed. The next pin still comes.
+    Wren you failed. The next pin still comes. The one you lost gets a
+    black pin and a card of their own on the map; it doesn't unlock a
+    service.
   * Services are on cooldown PER PSION. More psions of a school means more
     help. The camp's original residents don't serve until you've brought home
     someone of their school.

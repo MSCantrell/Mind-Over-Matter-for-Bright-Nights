@@ -4,6 +4,8 @@
     "type": "MONSTER",
     "copy-from": "mon_feral_human_pipe",
     "//": "interstitial copy-from to edit flags and special attacks appropriately",
+    "//2": "EVOLUTION (2026-12-11, user design): `upgrades: false` here, because mon_feral_human_pipe evolves (half_life 40) into BN's GROUP_FERAL_UPGRADE -- plain survivalist/prepper/militia ferals.  Every psion without its own `upgrades` inherited that, so tier-3 ferals, the lab psychics and the transcendant alpha all eventually LOST their powers.  Tiers 1 and 2 set their own.  Pace: tier 1 -> 2 half_life 21, tier 2 -> 3 half_life 24, mirroring BN's zombie (14) -> brute (21) -> hulk and skeleton (15) -> brute (24) -> juggernaut, so the worst psions arrive with the worst zombies and both scale with the world's MONSTER_UPGRADE_FACTOR.  Was 180/180 (DDA in-tree MoM), which put tier 3 a year or more out.",
+    "upgrades": false,
     "default_faction": "feral_psychic",
     "special_attacks": [
       [
@@ -48,7 +50,7 @@
     "death_drops": "feral_humans_death_drops_bio",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 21,
       "into": "mon_feral_human_bio2",
       "into_group": "GROUP_NULL"
     },
@@ -96,7 +98,7 @@
     "death_drops": "feral_humans_death_drops_bio",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 24,
       "into": "mon_feral_human_bio3",
       "into_group": "GROUP_NULL"
     },
@@ -248,7 +250,7 @@
     "death_drops": "feral_humans_death_drops_clair",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 21,
       "into": "mon_feral_human_clair2",
       "into_group": "GROUP_NULL"
     },
@@ -294,7 +296,7 @@
       "rock": 6
     },
     "upgrades": {
-      "half_life": 180,
+      "half_life": 24,
       "into": "mon_feral_human_clair3",
       "into_group": "GROUP_NULL"
     },
@@ -413,7 +415,7 @@
     "death_drops": "feral_humans_death_drops_electro",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 21,
       "into": "mon_feral_human_electrokin2",
       "into_group": "GROUP_NULL"
     },
@@ -460,7 +462,7 @@
     "death_drops": "feral_humans_death_drops_electro",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 24,
       "into": "mon_feral_human_electrokin3",
       "into_group": "GROUP_NULL"
     },
@@ -599,7 +601,7 @@
     "death_drops": "feral_humans_death_drops_photo",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 21,
       "into": "mon_feral_human_photokin2",
       "into_group": "GROUP_NULL"
     },
@@ -650,7 +652,7 @@
     "zombify_into": "mon_zombie_survivor",
     "luminance": 50,
     "upgrades": {
-      "half_life": 180,
+      "half_life": 24,
       "into": "mon_feral_human_photokin3",
       "into_group": "GROUP_NULL"
     },
@@ -809,7 +811,7 @@
     "death_drops": "feral_humans_death_drops_pyro",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 21,
       "into": "mon_feral_human_pyrokin2",
       "into_group": "GROUP_NULL"
     },
@@ -877,7 +879,7 @@
     "zombify_into": "mon_zombie_survivor",
     "luminance": 50,
     "upgrades": {
-      "half_life": 180,
+      "half_life": 24,
       "into": "mon_feral_human_pyrokin3",
       "into_group": "GROUP_NULL"
     },
@@ -1028,7 +1030,7 @@
     "death_drops": "feral_humans_death_drops_telekin",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 21,
       "into": "mon_feral_human_telekin2",
       "into_group": "GROUP_NULL"
     },
@@ -1128,7 +1130,7 @@
     "death_drops": "feral_humans_death_drops_telekin",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 24,
       "into": "mon_feral_human_telekin3",
       "into_group": "GROUP_NULL"
     },
@@ -1354,7 +1356,7 @@
     "death_drops": "feral_humans_death_drops_teep",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 21,
       "into": "mon_feral_human_teep2",
       "into_group": "GROUP_NULL"
     },
@@ -1397,7 +1399,7 @@
     "death_drops": "feral_humans_death_drops_teep",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 24,
       "into": "mon_feral_human_teep3",
       "into_group": "GROUP_NULL"
     },
@@ -1459,11 +1461,7 @@
     "symbol": "@",
     "death_drops": "feral_humans_death_drops_teep",
     "zombify_into": "mon_zombie_survivor",
-    "upgrades": {
-      "half_life": 180,
-      "into": "mon_feral_human_teep3",
-      "into_group": "GROUP_NULL"
-    },
+    "upgrades": false,
     "extend": {
       "special_attacks": [
         [
@@ -1531,7 +1529,7 @@
     "death_drops": "feral_humans_death_drops_porter",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 21,
       "into": "mon_feral_human_porter2",
       "into_group": "GROUP_NULL"
     },
@@ -1585,7 +1583,7 @@
     "death_drops": "feral_humans_death_drops_porter",
     "zombify_into": "mon_zombie_survivor",
     "upgrades": {
-      "half_life": 180,
+      "half_life": 24,
       "into": "mon_feral_human_porter3",
       "into_group": "GROUP_NULL"
     },

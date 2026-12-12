@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.11-D
+                    Written against mod version 2026.12.12
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -603,7 +603,11 @@ Electrocutioner is a powerful way to clear an alleyway.
   Lucid Shadows                      Decoy images of you. They last about
                                      50 seconds -> 2 minutes.
   Radio Transception (C)             Listen to and send radio.
-  Gamma Sterilization                Make food last far longer. Very taxing.
+  Gamma Sterilization                Irradiate one food or drink so it never
+                                     spoils (it becomes the irradiated kind,
+                                     like irradiated blueberries). Only foods
+                                     with an irradiated version, not rotten.
+                                     Very taxing.
   Sensor Jamming                     Overload electronic sensors nearby:
                                      robots and other electronic eyes in a
                                      radius of 1 -> 4 go blind for up to

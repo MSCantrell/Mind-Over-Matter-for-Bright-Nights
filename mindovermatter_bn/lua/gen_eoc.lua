@@ -9490,13 +9490,56 @@ C['EOC_PHOTOKINETIC_STERILIZE_FOODS'] = function(you, npc, ctx)
   ctx = ctx or {}
   return true
 end
+-- Gamma Sterilization, BN-native (2026-12-12).  DDA marked the food with the
+-- mod flag PHOTOKIN_IRRADIATION_READY and finished by setting DDA's IRRADIATED
+-- item flag.  BN has neither flag (setting the first fired "invalid flag_id",
+-- and nothing was ever sterilized), and the transpile dropped DDA's food/drink
+-- search filter, so the picker listed the whole inventory.  BN preserves food
+-- the way its own irradiator terminal does (computer_session.cpp): convert the
+-- item into its `irradiated_<id>` twin, if one exists and the food isn't
+-- rotten.  That same test now decides what the picker offers.  The chosen item
+-- is marked with an item var until the channel completes.
+local IRRADIATE_MARK = 'mom_photokin_irradiate'
+local function irradiated_twin(it)
+  local ok, tid = pcall(function()
+    local t = ItypeId.new('irradiated_' .. it:get_type():str())
+    return t:is_valid() and t or nil
+  end)
+  return ok and tid or nil
+end
+local function food_rotten(it)
+  local ok, r = pcall(function()
+    local itype = it:get_type():obj()
+    local c = type(itype.slot_comestible) == 'function' and itype:slot_comestible() or itype.slot_comestible
+    if not c then return false end
+    local sp = c.spoils:to_turns()
+    return sp > 0 and it:get_rot():to_turns() >= sp
+  end)
+  return ok and r
+end
+local function sterilizable(it)
+  return irradiated_twin(it) ~= nil and not food_rotten(it)
+end
 M['EOC_PHOTOKINETIC_STERILIZE_FOODS'] = function(you, npc, ctx)
   ctx = ctx or {}
   V.uset(you, 'photokinetic_sterilize_item_weight_in_grams', 0)
-  U.run_inv_eocs(you, ctx, 'manual_mult', {excluded_flags = {'IRRADIATED'}}, function(_it)
-    V.uset(you, 'photokinetic_sterilize_item_weight_in_grams', (V.uget(you, 'photokinetic_sterilize_item_weight_in_grams')) + ((U.item_weight(_it) / 1000)))
-    _it:set_flag(JsonFlagId.new('PHOTOKIN_IRRADIATION_READY'))
+  -- A cancelled channel leaves its mark behind; clear stale marks so only
+  -- this cast's pick is converted.
+  U.run_inv_eocs(you, ctx, 'all', {cond = function(it) return it:has_var(IRRADIATE_MARK) end}, function(_it)
+    _it:erase_var(IRRADIATE_MARK)
   end)
+  local picked = false
+  local found = U.run_inv_eocs(you, ctx, 'manual_mult',
+    {cond = sterilizable, title = 'What food or drink do you want to sterilize?'}, function(_it)
+    picked = true
+    V.uset(you, 'photokinetic_sterilize_item_weight_in_grams', (V.uget(you, 'photokinetic_sterilize_item_weight_in_grams')) + ((U.item_weight(_it) / 1000)))
+    _it:set_var_str(IRRADIATE_MARK, '1')
+  end)
+  if not found then
+    U.msg(you, 'You have nothing that radiation would keep fresh.')
+    return false
+  end
+  if not picked then return false end
   V.uset(you, 'photokinetic_sterilize_item_weight_in_grams', (V.uget(you, 'photokinetic_sterilize_item_weight_in_grams')) / (40))
   U.add_effect(you, 'effect_photokin_sterilization', TimeDuration.from_turns(U.round(math.max((V.uget(you, 'photokinetic_sterilize_item_weight_in_grams') + 1), 1))), nil, nil)
   U.assign_activity(you, 'ACT_PSI_PHOTOKIN_RADIATION_STERILIZATION', math.max((V.uget(you, 'photokinetic_sterilize_item_weight_in_grams') + 1), 1))
@@ -10232,9 +10275,14 @@ M['EOC_PHOTOKIN_RADIATION_STERILIZATION_FINALIZE'] = function(you, npc, ctx)
   if not C['EOC_PHOTOKIN_RADIATION_STERILIZATION_FINALIZE'](you, npc, ctx) then
     return false
   end
-  U.run_inv_eocs(you, ctx, 'all', {flags = {'PHOTOKIN_IRRADIATION_READY'}}, function(_it)
-    _it:unset_flag(JsonFlagId.new('PHOTOKIN_IRRADIATION_READY'))
-    _it:set_flag(JsonFlagId.new('IRRADIATED'))
+  U.run_inv_eocs(you, ctx, 'all', {cond = function(it) return it:has_var(IRRADIATE_MARK) end}, function(_it)
+    _it:erase_var(IRRADIATE_MARK)
+    local twin = irradiated_twin(_it)
+    if twin and not food_rotten(_it) then
+      local before = U.item_name(_it)
+      _it:convert(twin)
+      U.msg(you, 'The ' .. before .. ' will keep now.')
+    end
   end)
   return true
 end

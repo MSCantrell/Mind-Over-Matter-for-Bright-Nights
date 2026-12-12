@@ -2311,7 +2311,7 @@ return function(mod)
       elseif mode == "manual" or mode == "manual_mult" then
         local names = {}
         for i, it in ipairs(matches) do names[i] = item_name(it) end
-        local pick = U.select_menu("Choose an item", names, nil, who, ctx)
+        local pick = U.select_menu(filt.title or "Choose an item", names, nil, who, ctx)
         if pick and matches[pick] then inner_fn(matches[pick]) end
       else  -- "all"
         for _, it in ipairs(matches) do inner_fn(it) end

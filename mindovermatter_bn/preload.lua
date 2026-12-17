@@ -124,10 +124,23 @@ game.add_hook("on_dialogue_start", function(params)
   pcall(function()
     if mod.mission_fail then mod.mission_fail.on_dialogue_start(params) end
   end)
+  -- Teaching gate (lua/mom_teach_gate.lua): hide the NPC's spells from schools
+  -- you lack so "Can you teach me anything?" can't open a new school.
+  pcall(function()
+    if mod.teach_gate then mod.teach_gate.on_dialogue_start(params) end
+  end)
   return ""
 end)
 game.add_hook("on_dialogue_option", function(params)
   if mod.mission_fail then mod.mission_fail.on_dialogue_option(params) end
+  pcall(function()
+    if mod.teach_gate then mod.teach_gate.on_dialogue_option(params) end
+  end)
+end)
+game.add_hook("on_dialogue_end", function(params)
+  pcall(function()
+    if mod.teach_gate then mod.teach_gate.on_dialogue_end(params) end
+  end)
 end)
 
 -- Contemplation recipes: crafting a "contemplation: <power>" recipe fires this

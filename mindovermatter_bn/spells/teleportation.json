@@ -41,6 +41,8 @@
       "str": "The actual spell that blinks you.  You should not see this",
       "//~": "NO_I18N"
     },
+    "//": "max_level 10 added 2026-12-18: without it BN's default cap is 0, so U.cast_spell's set_level could never raise it (Blink at your level, Displacement/Reactive Displacement at 10).  Range stops growing at level 10 (5 + 10 = max_range 15).",
+    "max_level": 10,
     "message": "",
     "valid_targets": [
       "none"

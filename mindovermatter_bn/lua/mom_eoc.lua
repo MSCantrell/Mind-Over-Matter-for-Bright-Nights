@@ -1338,21 +1338,36 @@ return function(mod)
                             J.psionic_power_modifiers(you, npc, ctx), 10)
     local target = U.find_visible_monster(you, 0, radius)
     if target then
+      -- One damage roll for both deliveries (2026-12-18 user decision): scales
+      -- only with Galvanic Aura's own level and Int.  It used to be 8-22 flat
+      -- on your floor (the bolt spell was cast at level 0) and, across floors,
+      -- capped by ELECTROCUTIONER's level.  Int factor = (Int+10)/20.
+      local L = math.max(lvl, 0)
+      local sf = J.scaling_factor(you, npc, ctx, m.int(you))
+      local lo = U.round((L + 5) * sf)
+      local hi = U.round((L * 1.5 + 20) * sf)
+      local dmg = gapi.rng(lo, math.max(hi, lo))
       if target:get_pos_ms().z == you:get_pos_ms().z then
-        -- same floor: real spell, unchanged (armour, effects, field, arc)
-        U.cast_spell(you, "electrokinetic_lightning_aura_attack_placeholder",
-                     nil, target:get_pos_ms())
+        -- same floor: the real line spell (armour, resistance, field, arc).
+        -- Its damage = its level (see the spell's "//"), so cast it at
+        -- level dmg.  Spell.new's 2nd arg is XP, not level -- set_level is
+        -- the only way to get a real level onto a fresh Spell.
+        local ok, err = pcall(function()
+          local sp = Spell.new(SpellTypeId.new(
+            "electrokinetic_lightning_aura_attack_placeholder"), 0)
+          sp:set_level(dmg)
+          sp:cast(you, target:get_pos_ms())
+        end)
+        if not ok then
+          gdebug.log_error("MoM-BN Galvanic Aura bolt: " .. tostring(err))
+        end
       else
         -- clear-air cross-z: 2D spell would fizzle, so deliver it directly
-        local bolt = m.spell_level(you, "electrokinetic_lightning_bolt")
-        local sf = J.scaling_factor(you, npc, ctx, m.int(you))
-        local lo = U.round(((lvl * 1) + 5) * sf)
-        local hi = U.round(((bolt * 1.5) + 20) * sf)
-        if hi < lo then hi = lo end
+        -- (armour-agnostic: Lua has no resistance-aware damage binding).
         -- pass `you` as the source so a cross-z kill CREDITS the caster + fires
         -- the kill message (a nil source is sourceless like field damage -> the
         -- long-standing "aura kills give no credit up a tree" bug).
-        U.deal_flat_damage(target, gapi.rng(lo, hi), you)
+        U.deal_flat_damage(target, dmg, you)
       end
     end
     U.cast_spell(you, "electrokinetic_lightning_aura_spark", nil, nil)
@@ -1620,6 +1635,31 @@ return function(mod)
     return n
   end
   M._network_link_pets = link_pets
+
+  -- Spent crystals (2026-12-18).  Upstream EOC_<SCHOOL>_CRYSTAL_DRAINING runs
+  -- a turn after a success/failure: "if you still carry the crystal, consume
+  -- it and spawn a black one".  Here mom_hooks' consume_one (queued later,
+  -- but util.queue drains newest first) had always removed it already, so no
+  -- black crystal ever appeared.  Pay on mom_hooks' record of the crystal just
+  -- used instead (consume_one does the removing).  Keyed per crystal so the
+  -- coruscating crystal, which chains into a school's SUCCESS/FAILURE, still
+  -- pays once; the already-have-the-school path never drains (upstream: no husk).
+  local DRAIN_CRYSTAL = {
+    BIOKIN = "matrix_crystal_biokinesis", CLAIR = "matrix_crystal_clairsentience",
+    ELECTRO = "matrix_crystal_electrokinesis", PHOTOKIN = "matrix_crystal_photokinesis",
+    PYROKIN = "matrix_crystal_pyrokinesis", TELEKIN = "matrix_crystal_telekinesis",
+    TELEPATH = "matrix_crystal_telepathy", TELEPORT = "matrix_crystal_teleportation",
+    VITAKIN = "matrix_crystal_vitakinesis", CORUSCATING = "matrix_crystal_coruscating",
+  }
+  for school, crystal in pairs(DRAIN_CRYSTAL) do
+    M["EOC_" .. school .. "_CRYSTAL_DRAINING"] = function(you, npc, ctx)
+      local used = mod._crystal_used and mod._crystal_used[crystal]
+      if not used or gapi.current_turn():to_turn() - used > 5 then return false end
+      mod._crystal_used[crystal] = nil
+      U.give_item(you, "matrix_crystal_drained", 1)
+      return true
+    end
+  end
 
   M.EOC_TELEPATH_NETWORK_ALLY_CHECK = function(you, npc, ctx)
     ctx = ctx or {}

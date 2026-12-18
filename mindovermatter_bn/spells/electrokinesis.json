@@ -512,7 +512,7 @@
   },
   {
     "id": "electrokinetic_lightning_aura_attack_placeholder",
-    "//": "Currently galvanic aura successfully calls this spell to attack enemies.  However, it does not 'draw a line' towards the enemy, merely spawning on top of them.  Still not fully functional.",
+    "//": "Galvanic Aura's same-floor bolt (mom_eoc.lua EOC_ELECTROKIN_LIGHTNING_AURA_EFFECTS).  Lua rolls the damage from the aura's level + Int and casts this at LEVEL = that damage (damage_increment 1, min 0), so armour/resistance still apply.  No RANDOM_DAMAGE / scale_int: the roll already includes both.  max_level/max_damage 80 = overflow guard: spell XP is a 32-bit int and wraps past level ~83 (BN gain_levels stops at max_level); a roll above 80 needs Int 28+ at level 15.  Field intensity has no increment, so the level trick leaves it at 1.",
     "type": "SPELL",
     "name": {
       "str": "[\u03a8]Galvanic Aura Bolt",
@@ -530,21 +530,20 @@
     "skill": "metaphysics",
     "flags": [
       "SILENT",
-      "RANDOM_DAMAGE",
       "NO_EXPLOSION_VFX"
     ],
     "effect": "line_attack",
     "damage_type": "ELECTRIC",
-    "max_level": 15,
-    "min_damage": 8,
-    "max_damage": 22,
+    "max_level": 80,
+    "min_damage": 0,
+    "damage_increment": 1.0,
+    "max_damage": 80,
     "min_range": 2,
     "max_range": 10,
     "field_id": "fd_electricity",
     "min_field_intensity": 1,
     "max_field_intensity": 4,
-    "field_chance": 1,
-    "scale_int": true
+    "field_chance": 1
   },
   {
     "id": "electrokinetic_lightning_blast",

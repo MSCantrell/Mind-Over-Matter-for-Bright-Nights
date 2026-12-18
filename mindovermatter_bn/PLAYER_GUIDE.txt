@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.17
+                    Written against mod version 2026.12.18-E
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -61,6 +61,10 @@ Feral psions grow stronger over time, two steps on the same clock as zombie
 brutes and hulks. Expect the most dangerous ferals about when hulks and
 skeletal juggernauts show up. A faster or slower evolution setting for your
 world speeds or slows them the same way.
+
+Mind the dead, too. A dying feral telepath screams through walls, stunning
+minds within 6, 11 or 16 tiles as it grows stronger, and a photokinetic's
+light-army image bursts into blinding light within 6 tiles when destroyed.
 
 
 ===============================================================================
@@ -573,7 +577,9 @@ Clairvoyance has really strong synergies with the Teleport powers.
   >> TIPS:
 
 Galvanic Aura is a slow-and-steady crowd killer if you can dodge, walk, or get
-a safe spot on a roof.
+a safe spot on a roof. Every 5 turns it bolts one creature it can see, and its
+reach and bolt damage both grow with its level and your Intelligence. It also
+sparks everything within 2 tiles of you for a small, fixed jolt.
 Electrocutioner is a powerful way to clear an alleyway.
 
 -------------------------------------------------------------------------------
@@ -589,8 +595,9 @@ Electrocutioner is a powerful way to clear an alleyway.
                                      it. Range 3 -> 19.
   Blackout                           Create darkness: radius 1 -> 13, for
                                      50 seconds -> over 3 minutes.
-  Trick of the Light (C)             Blurred outline: harder to hit. A hit on
-                                     you ends it.
+  Trick of the Light (C)             Blurred outline: +3 -> +8 dodge, and a
+                                     chance to slip gunfire and special
+                                     attacks. A hit on you ends it.
   Photon Beam                        A fairly strong single-line laser. 3 -> 25
                                      damage, range 2 -> 11. Cheap.
   Chameleoflage (C)                  Much harder to spot at a distance:
@@ -893,7 +900,8 @@ moose, bears, and sewer gators; they'll hit you too.
   Mobility, escape, logistics and removing problems permanently.
 
   Blink [start]                      Pop to a random nearby spot. Your
-                                     cheapest escape.
+                                     cheapest escape. Distance grows with
+                                     level: 6-10 tiles -> 16-20 at level 10.
   Stutterstep [start]                Slow a target by stretching space around
                                      it: -25% Speed for 1 -> 12 seconds,
                                      and from mid levels everything near it
@@ -902,7 +910,10 @@ moose, bears, and sewer gators; they'll hit you too.
   Flickerflash Stance [start]        Micro-teleports: harder to pin down,
                                      stronger blows. +1 -> +4 dodge
                                      attempts per turn, +0 -> +3 to hit,
-                                     but -4 Perception.
+                                     but -4 Perception. One hit in three,
+                                     you warp: hop a tile when struck, or
+                                     flicker to a spot near the enemy when
+                                     you land a blow.
   Phase                              Step through a wall or up onto a roof.
   Apportation                        Send an item you're holding somewhere
                                      nearby.
@@ -910,8 +921,9 @@ moose, bears, and sewer gators; they'll hit you too.
                                      costs 5% -> 35% less.
   Transposition                      Swap places with a target. Range
                                      1 -> 23.
-  Displacement                       Send a target somewhere further away.
-  Reactive Displacement (C)          Fling attackers away after they hit you.
+  Displacement                       Send a target 16-20 tiles away.
+  Reactive Displacement (C)          Fling attackers 16-20 tiles away after
+                                     they hit you.
   Warped Strikes (C)                 Melee with reach.
   Spacial Vortex                     Pull everything toward a point.
   Relocation                         Send a carried item (not wielded or
@@ -937,6 +949,13 @@ Teleporters can target bank vaults, gun stores, lab armories/libraries/finales
 much sooner and more safely than other characters.
 
 Teleportation has great synergy with the Clairsentience school.
+
+Every Teleporter has the Spacial Recalibration trait. When one blow takes more
+than a quarter of a limb's health, there's a 1-in-4 chance you blink away
+on reflex, to a place you've already been, up to 150 tiles off. It prefers
+spots with no hostiles within 15 tiles. If it can't find one, it throws you
+as far as it can reach, hostiles or not. It can also yank you out of a fight
+you were winning. A dimensional anchor stops it.
 
 
 ===============================================================================
@@ -965,7 +984,8 @@ COLORED CRYSTALS -- one per school
   Golden = Photokinesis   Red    = Pyrokinesis      Yellow = Telekinesis
   White = Telepathy       Blue   = Teleportation
 
-  Wield the crystal, then activate it. It's used up either way.
+  Wield the crystal, then activate it. It's used up either way, and leaves
+  a black (drained) crystal behind whether the awakening works or not.
     * First school: 55% (certain for Awakening Psion / Unwilling Psionic)
     * Second: 31%   Third: 17%   Fourth: 9.5%   Fifth: about 5%
     * The Noetic Flexibility trait improves every roll by about half again.

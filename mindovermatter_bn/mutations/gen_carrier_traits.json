@@ -11543,6 +11543,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 3.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11569,6 +11570,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 3.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11595,6 +11597,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 3.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11621,6 +11624,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 4.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11647,6 +11651,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 4.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11673,6 +11678,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 4.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11699,6 +11705,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 5.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11725,6 +11732,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 5.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11751,6 +11759,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 5.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11777,6 +11786,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 6.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11803,6 +11813,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 6.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11829,6 +11840,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 6.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11855,6 +11867,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 7.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11881,6 +11894,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 7.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11907,6 +11921,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 7.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",
@@ -11933,6 +11948,7 @@
     "purifiable": false,
     "valid": false,
     "player_display": false,
+    "dodge_modifier": 8.0,
     "mut_enchantments": [
       {
         "condition": "ALWAYS",

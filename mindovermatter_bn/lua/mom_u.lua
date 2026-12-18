@@ -808,7 +808,10 @@ return function(mod)
     end, id)
   end
 
-  -- Spell usertype ctor: Spell.new(SpellTypeId, level); cast(source, target)
+  -- Spell usertype ctor: Spell.new(SpellTypeId, XP) -- the int is EXPERIENCE,
+  -- not level (BN spell(spell_id, int xp); level 1 needs ~4,880 XP).  To cast
+  -- at a level: Spell.new(id, 0) then :set_level(n) (capped at the spell's
+  -- max_level, which defaults to 0 when the JSON omits it).  cast(source, target)
   -- Spells that teleport the caster to a chosen tile (DDA's TARGET_TELEPORT
   -- flag, which BN lacks).  mom_eoc registers per-spell {msg, range=fn(you),
   -- scatter=fn(you)} entries; cast_spell routes them to U.teleport_to instead
@@ -1560,7 +1563,12 @@ return function(mod)
       if lvl == nil then
         lvl = math.max(m.spell_level(who, spell_id), 0)
       end
-      local sp = Spell.new(SpellTypeId.new(spell_id), U.round(lvl))
+      -- 2026-12-18: Spell.new's 2nd arg is XP, so passing the level here cast
+      -- every sub-spell at level 0 from the first release on (blinks stuck at
+      -- 6-10 tiles, death scream radius 1).  Build at 0 XP, then set_level.
+      local sp = Spell.new(SpellTypeId.new(spell_id), 0)
+      lvl = U.round(lvl)
+      if lvl > 0 then sp:set_level(lvl) end
       sp:cast(who, loc or who:get_pos_ms())
       return true
     end, nil)

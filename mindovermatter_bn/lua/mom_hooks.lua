@@ -295,17 +295,27 @@ return function(mod)
         if fn then fn(foe, you, {}) end
       end,
     },
-    -- Warper Combat / Flickerflash Stance (effect_teleport_loci_establishment):
-    -- 1-in-3, you flicker away when struck (hit_me, hit_self) or blink the enemy
-    -- when you land a blow (hit_you).  Upstream cast short_range_teleport spells;
-    -- the attacker one is picker-registered (mom_eoc), so both directions reuse
-    -- the picker-free random blink instead.  (The upstream DIMENSIONAL_ANCHOR
-    -- guard on the enchantment is not modelled — accepted simplification.)
+    -- Flickerflash Stance (effect_teleport_warper_combat): 1-in-3 micro-warps,
+    -- upstream enchantment on effect_teleport_warper_combat.  2026-12-18: this
+    -- entry used to be keyed to effect_teleport_loci_establishment (wrong
+    -- effect since the initial release), so holding Loci Establishment blinked
+    -- you/your foe 6-10 tiles on hit and Flickerflash never warped at all.
+    --  * struck (hit_me_effect warp_chance_attacked, hit_self): YOU hop to a
+    --    random spot within 1 tile (short_range_teleport, aoe 1 at level 0).
+    --  * land a blow (hit_you_effect warp_chance_attacker, TARGET_TELEPORT):
+    --    YOU flicker to a random open tile within 2 of the enemy; the enemy
+    --    does not move.  That spell is picker-registered in mom_eoc (BN lacks
+    --    TARGET_TELEPORT), so teleport_to the foe's tile with scatter 2 here.
+    -- (The upstream DIMENSIONAL_ANCHOR guard is not modelled.)
     {
-      effect = "effect_teleport_loci_establishment",
+      effect = "effect_teleport_warper_combat",
       once_in = 3, hit_me = true, hit_you = true,
       proc = function(you, foe, hit_me)
-        U.cast_spell(hit_me and you or foe, "teleport_blink_real", 10, nil)
+        if hit_me then
+          U.cast_spell(you, "teleport_warper_combat_warp_chance_attacked", 0, nil)
+        else
+          U.teleport_to(you, foe:get_pos_ms(), 2)
+        end
       end,
     },
     -- Cyan Elixir shock-back (effect_electrokin_potion): the electrokinesis
@@ -2004,6 +2014,12 @@ return function(mod)
         gapi.add_msg("You need to be holding it to do that.")
         return
       end
+      -- Which crystal was just used, for mom_eoc's spent-crystal drains
+      -- (EOC_*_CRYSTAL_DRAINING): they pay the black crystal on this record
+      -- instead of upstream's "still carrying it?" check, which consume_one
+      -- (queued below, and drained first) always beat.
+      mod._crystal_used = mod._crystal_used or {}
+      mod._crystal_used[tid] = gapi.current_turn():to_turn()
       for _, id in ipairs(entry.eocs) do
         local fn = mod.eoc[id]
         if fn then

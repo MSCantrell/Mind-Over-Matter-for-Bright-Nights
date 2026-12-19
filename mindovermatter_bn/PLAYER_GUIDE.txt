@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.18-E
+                    Written against mod version 2026.12.19
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -220,6 +220,11 @@ STOPPING
   Summoned tools tied to a concentration power (Hammerhand, the hacking
   interface, Banked Flames' fire, the radio) vanish when you stop holding
   it. That's intended.
+
+"COMBAT CANCELS IT"
+  Powers marked that way drop the moment you land a hit on anything (melee,
+  gunfire or a thrown weapon) or something hits you in melee. A miss
+  doesn't count.
 
 
 ===============================================================================
@@ -618,7 +623,8 @@ Electrocutioner is a powerful way to clear an alleyway.
                                      spoils (it becomes the irradiated kind,
                                      like irradiated blueberries). Only foods
                                      with an irradiated version, not rotten.
-                                     Very taxing.
+                                     The channel takes about 1 second per
+                                     40 g of food. Very taxing.
   Sensor Jamming                     Overload electronic sensors nearby:
                                      robots and other electronic eyes in a
                                      radius of 1 -> 4 go blind for up to
@@ -707,8 +713,12 @@ of zombies will incinerate themselves below you.
   Crowd control, hauling, and knocking things (and buildings) down.
 
   Far Hand [start]                   Pick up or push items at a distance.
-  Force Shove [start]                Push or pull a target. Heavy things move
-                                     less. Range 2 -> 15.
+  Force Shove [start]                Throw a target in any of 8 directions
+                                     as far as you can, or press '.' to pull
+                                     it to you. It's hurt on landing and by
+                                     what it hits (walls, cars, other
+                                     creatures); doors and windows give way.
+                                     Heavy things fly less. Range 2 -> 15.
   No Go Zone (C) [start]*            Enemies can't stay next to you; they get
                                      shoved back, stunned and downed. Works
                                      best if you KEEP MOVING. They can still
@@ -725,8 +735,10 @@ of zombies will incinerate themselves below you.
   Slowfall                           Little or no fall damage: 50% -> 95%
                                      less, for 3 -> 18 seconds. Cast it
                                      BEFORE you step off.
-  Wave of Force                      Knock back EVERYTHING around you, in a
-                                     radius of 1 -> 4. Friends too.
+  Wave of Force                      Hurl EVERYTHING around you straight
+                                     away, in a radius of 1 -> 4. Friends
+                                     too. They're hurt on landing and by
+                                     what they hit.
   Lifting Field (C)*                 More carrying capacity: +2 kg at first,
                                      well over 400 kg mastered. Weight only,
                                      not bulk.
@@ -761,7 +773,9 @@ of zombies will incinerate themselves below you.
                                      22 -> 67 damage, radius 2 -> 6, range
                                      4 -> 17.
   Levitation (C)                     Cross open air; descend safely.
-  Megakinesis       [capstone]       Hurl huge weights, including people.
+  Megakinesis       [capstone]       Hurl huge weights, including people,
+                                     as far as your power reaches; aimed
+                                     like Force Shove. Can splat a hulk.
   Earthshaker       [capstone]       Topple buildings and knock everyone down.
                                      Radius 5 -> 17. Costs more than a full
                                      bar at Int 8 (see Section 3).

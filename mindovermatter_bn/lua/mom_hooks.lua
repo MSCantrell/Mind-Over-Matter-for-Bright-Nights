@@ -421,6 +421,54 @@ return function(mod)
     end
   end
 
+  -- "Canceled by combat" when YOU land a hit (2026-12-19, Discord report:
+  -- Lift Vehicle's jack survived rifle fire).  Upstream cancels the
+  -- maintained-power group (EOC_CONDITION_LIST_OF_POWERS_CANCELLED_BY_COMBAT:
+  -- lifting jack, Enhance Strength, Levitation, Speed Reader, Aura Sight...)
+  -- on character_takes_damage OR monster_takes_damage, run on the ATTACKER
+  -- (alpha_talker npc).  BN fires neither event; the takes-damage half rides
+  -- on_melee_attacked above, so landing a hit -- melee, gun, or thrown --
+  -- never canceled anything.  BN's on_creature_attacked_by_character fires
+  -- for every character hit (creature.cpp projectile hit, melee.cpp; params
+  -- char/target/success), so dispatch here.  A miss deals no damage, so it
+  -- doesn't count (as upstream).  The generated MONSTER_DAMAGE_CHECK would
+  -- strip effects off the monster (the transpiler dropped alpha_talker), so
+  -- call the toggle directly on the avatar.  Deferred to the turn tick: the
+  -- toggle removes summoned tools (the jack) and must not run mid-attack.
+  -- The same event also broke Mesmerism / Obscurity on the struck monster;
+  -- those only touch effects, so they run now.
+  function mod.on_attacked_by_character(params)
+    if not params or not params.success then return end
+    local ok, err = pcall(function()
+      local you = gapi.get_avatar()
+      local attacker, victim = params.char, params.target
+      if not you or not attacker or not victim then return end
+      local yp, ap = you:get_pos_ms(), attacker:get_pos_ms()
+      if not (ap.x == yp.x and ap.y == yp.y and ap.z == yp.z) then return end
+      if not mod.combat_cancel_queued then
+        mod.combat_cancel_queued = true
+        util.queue_eoc(function(y)
+          mod.combat_cancel_queued = false
+          local test = mod.eoc["EOC_CONDITION_LIST_OF_POWERS_CANCELLED_BY_COMBAT"]
+          local toggle = mod.eoc["EOC_POWER_TOGGLE_REMOVE_EFFECTS"]
+          if test and toggle and test(y, y, {}) then toggle(y, y, {}) end
+        end, you, 0)
+      end
+      local mon = victim.as_monster and victim:as_monster() or nil
+      if mon then
+        for _, id in ipairs({ "EOC_TELEPATH_MESMERISM_REMOVAL_MONSTER",
+                              "EOC_TELEPATH_OBSCURITY_REMOVAL_MONSTER" }) do
+          local f = mod.eoc[id]
+          if f then f(mon, you, {}) end
+        end
+      end
+    end)
+    if not ok then
+      mod.combat_cancel_queued = false
+      gdebug.log_error("MoM-BN: on_attacked_by_character: " .. tostring(err))
+    end
+  end
+
   -- Warped Strikes (teleport_warped_strikes) --------------------------------
   -- Now a native enchantment: BN nightly 2026-09 (#10089) added REACH_RANGE,
   -- and port_carriers maps DDA's MELEE_RANGE_MODIFIER onto REACH_RANGE_ARMED +

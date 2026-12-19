@@ -1126,6 +1126,35 @@ return function(mod)
     end, nil)
   end
 
+  -- Throw `target` up to `tiles` tiles toward the tile `toward` with BN's own
+  -- creature throw (game::fling_creature, Lua gapi.fling_creature).  Velocity
+  -- is BN's grabbed-throw rule, 10 per tile (creature_throw.h
+  -- grabbed_throw_velocity), so the flight covers exactly `tiles` tiles when
+  -- nothing is in the way.  The engine does all the damage:
+  --   * a solid obstacle hits for rng(f, 2f)/9, f = min(its bash strength,
+  --     speed), so sturdy walls and vehicles hurt more than flimsy ones, and a
+  --     breakable one (door, window, fence) is bashed and may be flown through;
+  --   * another monster on the path: both take rng(f, 2f)/6, f = min(1.5 x its
+  --     HP, speed); the flight stops unless it dies;
+  --   * the landing hits for rng(v, 2v)/9 with whatever speed is left.
+  -- Monsters take impact x6 scaled by size (tiny 0.2 .. huge 2.0), minus half
+  -- their bash armor.  fling_creature checks critter_at before every setpos, so
+  -- it can't stack two creatures on one tile (the directed_push tracker bug).
+  -- `toward` is any tripoint_bub_ms; returns true if a throw was started.
+  function U.fling(target, toward, tiles)
+    tiles = U.round(tiles or 0)
+    if not target or not toward or tiles < 1 then return false end
+    return guarded("fling", function()
+      local tp = target:get_pos_ms()
+      local dx, dy = toward.x - tp.x, toward.y - tp.y
+      if dx == 0 and dy == 0 then return false end
+      local deg = math.deg(math.atan(dy, dx))
+      if deg < 0 then deg = deg + 360 end
+      gapi.fling_creature(target, Angle.from_degrees(deg), tiles * 10.0, false)
+      return true
+    end, false)
+  end
+
   -- u_location_variable {"monster": ""}: the location of a random monster
   -- within [min_r, max_r] tiles of who, or nil (Galvanic Aura's zap picker).
   function U.find_monster_loc(who, min_r, max_r)
@@ -1895,9 +1924,14 @@ return function(mod)
     end, 0)
   end
 
+  -- u_val('weight'): DDA reports a creature's weight in MILLIGRAMS, and every
+  -- transpiled formula divides accordingly (/ 1000000 = kg).  This returned
+  -- grams until 2026-12-18-H, which made every telekinetic weight ratio 1000x
+  -- too strong (Force Shove/Wave always hit their 30-tile cap; Megakinesis L1
+  -- offered a 4,737-tile throw in playtest).
   function U.weight(who)
     return guarded("weight", function()
-      return who:get_weight():to_gram()
+      return who:get_weight():to_gram() * 1000
     end, 0)
   end
 
@@ -2076,8 +2110,11 @@ return function(mod)
   function U.item_volume(it)
     return guarded("item_volume", function() return it:volume():to_milliliter() end, 0)
   end
+  -- n_weight() on an item: DDA reports MILLIGRAMS, like u_val('weight') (see
+  -- U.weight).  Returned grams until 2026-12-18-I, so Gamma Sterilization's
+  -- channel (grams / 40 + 1 turns upstream) ran ~1 turn whatever the food.
   function U.item_weight(it)
-    return guarded("item_weight", function() return it:weight():to_gram() end, 0)
+    return guarded("item_weight", function() return it:weight():to_gram() * 1000 end, 0)
   end
 
   local function set_item_power(it, value)

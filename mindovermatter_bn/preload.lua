@@ -110,6 +110,10 @@ end
 game.add_hook("on_creature_attacked_by_character", function(params)
   if mod.rnid and mod.rnid.on_attacked then return mod.rnid.on_attacked(params) end
 end)
+-- Landing a hit cancels the "canceled by combat" powers (mom_hooks).
+game.add_hook("on_creature_attacked_by_character", function(params)
+  if mod.on_attacked_by_character then return mod.on_attacked_by_character(params) end
+end)
 
 -- Reporting failed missions (lua/mom_mission_fail.lua): BN's "I failed" line
 -- is gated on an unimplemented condition, so flag the giver before responses

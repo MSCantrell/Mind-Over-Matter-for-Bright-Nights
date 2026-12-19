@@ -839,39 +839,135 @@ return function(mod)
     return true
   end
 
-  -- [Ψ]Force Shove / Kinetic Hand / Megakinesis push-pull: the real push
-  -- spell (telekinetic_force_shove_real, effect directed_push) reads its
-  -- distance from a runtime var, which fits to 0 — so the push happens in
-  -- Lua via U.shove (knock_back_to steps) instead.  Weight-ratio math is
-  -- upstream EOC_TELEKINETIC_THROW_WEIGHT_HANDLER verbatim.  Upstream's
-  -- free-direction hurl picker for pushes is simplified to directly-away-
-  -- from-caster (BN directed_push behavior; Phase-4 nicety).
-  M.EOC_TELEKINETIC_THROW_WEIGHT_HANDLER = function(you, npc, ctx)
+  -- [Ψ]Force Shove / Megakinesis: an aimed telekinetic THROW (2026-12-18-F,
+  -- user design).  Before: U.shove stepped the target straight away from the
+  -- caster with knock_back_to, which only hurts on a collision (size-class
+  -- damage, 3 for a zombie), so neither power did real damage.  Now:
+  --   * distance is upstream's weight-ratio math (EOC_TELEKINETIC_THROW_WEIGHT_
+  --     HANDLER, verbatim): spell level x strength constant (Force Shove 25,
+  --     Megakinesis 150) x (Int+10)/20 x nether scaling, divided by the
+  --     target's weight in kg; tiles = (ratio - 1) x 2.  Force Shove keeps
+  --     upstream's 30-tile cap; Megakinesis has NO cap (user call: it's a
+  --     late capstone, splatting hulks is fine).
+  --   * the throw is BN's own creature throw (U.fling), so damage comes from
+  --     speed (10/tile) and what the target hits: walls/cars by sturdiness,
+  --     doors/windows smashed through, a monster on the path hurts both.
+  --   * the avatar AIMS with BN's 8-direction prompt (user choice after
+  --     playtest): the target flies that way as far as the power allows.
+  --     '.' is a PULL: the old no-damage U.shove that stops adjacent.  This
+  --     replaces upstream's Shove/Pull menu.
+  --   * NPC/monster casters throw straight away from themselves.
+  --   * too heavy (< 1 tile): only the knockdown roll, as upstream.
+  local THROW_W = { telekinetic_push = 25, telekinetic_move_large_weight = 150 }
+
+  -- BN's grabbed-throw knockdown (avatar_action.cpp apply_thrown_creature_
+  -- downed_effect): 3 turns, not on the dead or on fliers, no message.
+  local function thrown_down(you)
+    local ok, dead = pcall(function() return you:is_dead() end)
+    if ok and dead then return end
+    if U.has_creature_flag(you, "FLIES") then return end
+    U.add_effect(you, "downed", TimeDuration.from_turns(3), nil, nil)
+  end
+
+  local function tk_throw(you, npc, ctx, spell, knack)
     ctx = ctx or {}
     npc = npc or gapi.get_avatar()
-    V.uset(you, "telekinesis_intelligence", ((m.int(npc) + 10) / 20))
-    V.uset(you, "nether_attunement_telekinesis_scaling",
-           V.uget(npc, "nether_attunement_power_scaling"))
-    local ratio = ((((V.uget(you, "telekinesis_power_level")
-                      * V.uget(you, "telekinesis_weight_ratio"))
-                     * V.uget(you, "telekinesis_intelligence"))
-                    * V.uget(you, "nether_attunement_telekinesis_scaling"))
-                   + (V.uget(you, "telekinesis_weight_ratio") / 2))
-                  / (U.weight(you) / 1000000)
+    local W = THROW_W[spell]
+    local level = math.max(m.spell_level(npc, spell), 0)
+    if knack then level = level + math.max(m.spell_level(npc, knack), 0) end
+    local sf = (m.int(npc) + 10) / 20
+    local scale = V.uget(npc, "nether_attunement_power_scaling")
+    local kg = U.weight(you) / 1000000
+    if not (kg > 0) then return true end  -- weight lookup failed: do nothing
+    local ratio = ((level * W * sf * scale) + (W / 2)) / kg
     V.uset(you, "weight_ratio", ratio)
-    local lvl = U.clamp((ratio - 1) * 2, 0, 30)
-    V.uset(you, "telekinesis_shove_spell_level", lvl)
+    local tiles = math.max((ratio - 1) * 2, 0)
+    if spell ~= "telekinetic_move_large_weight" then tiles = math.min(tiles, 30) end
+    tiles = U.round(tiles)
     local down = mod.eoc and mod.eoc["EOC_TELEKINETIC_PUSH_DOWN_CHECKER"]
-    if lvl < 1 then
+    if tiles < 1 then
       if down then down(you, npc, ctx) end
       return true
     end
-    local pull = V.uget(you, "telekinesis_push_pull_selector") == -1
-    if not pull and U.is_avatar(npc) then
+    local cpos = npc:get_pos_ms()
+    if U.is_avatar(npc) then
+      -- BN's direction prompt (action.cpp choose_direction): a popup on top
+      -- of the map, 8 directions, '.' = pause -> (0,0).  Lua can't reach the
+      -- spell/throw targeting UI (no binding), and look_around hid the prompt
+      -- under its panel (playtest 2026-12-18), so the throw takes one of 8
+      -- directions at full distance instead of a free tile.
+      local dir = gapi.choose_direction(
+        "Throw it which way? (" .. tiles .. " tiles; '.' pulls it to you)", false)
+      if not dir then return false end
+      if dir.x == 0 and dir.y == 0 then
+        U.shove(you, npc, -tiles)
+        if down then down(you, npc, ctx) end
+        return true
+      end
+      local tpos = you:get_pos_ms()
+      local aim = TripointBubMs.new(tpos.x + dir.x, tpos.y + dir.y, tpos.z)
       U.msg(npc, "You hurl your target.", MsgType.good)
+      U.fling(you, aim, tiles)
+      thrown_down(you)
+    else
+      -- away from the caster: aim one step past the target on that line
+      local tpos = you:get_pos_ms()
+      local away = TripointBubMs.new(2 * tpos.x - cpos.x, 2 * tpos.y - cpos.y, tpos.z)
+      U.fling(you, away, tiles)
+      thrown_down(you)
     end
-    U.shove(you, npc, pull and -lvl or lvl)
-    if down then down(you, npc, ctx) end
+    return true
+  end
+
+  M.EOC_TELEKINETIC_FORCE_SHOVE_SELECTOR = function(you, npc, ctx)
+    return tk_throw(you, npc, ctx, "telekinetic_push", "telekinetic_push_knack")
+  end
+  M.EOC_TELEKINETIC_MOVE_LARGE_WEIGHT_SELECTOR = function(you, npc, ctx)
+    return tk_throw(you, npc, ctx, "telekinetic_move_large_weight", nil)
+  end
+  -- Upstream's Shove/Pull menu steps and weight handler are unreachable now,
+  -- but the generated versions fall back to telekinetic_force_shove_real
+  -- (directed_push, the tracker-corrupting spell below), so route any stray
+  -- call to the throw.  Strength constant 150 = Megakinesis, else Force Shove.
+  local function tk_throw_from_var(you, npc, ctx)
+    local mega = V.uget(you, "telekinesis_weight_ratio") == 150
+    return tk_throw(you, npc, ctx,
+      mega and "telekinetic_move_large_weight" or "telekinetic_push",
+      (not mega) and "telekinetic_push_knack" or nil)
+  end
+  M.EOC_TELEKINETIC_THROW_WEIGHT_HANDLER = tk_throw_from_var
+  M.EOC_TELEKINETIC_FORCE_SHOVE_SELECTOR_PUSH = tk_throw_from_var
+  M.EOC_TELEKINETIC_FORCE_SHOVE_SELECTOR_PULL = tk_throw_from_var
+
+  -- [Ψ]Wave of Force: upstream math and direction (straight away from the
+  -- caster, strength constant 55, 30-tile cap), but the push is now BN's
+  -- creature throw instead of knock_back_to steps, so targets take the same
+  -- speed/obstacle/landing damage as a thrown creature (2026-12-18-F, user
+  -- request).  Still hits allies in the radius, as upstream ("indiscriminately").
+  M.EOC_TELEKIN_WAVE_TARGETS = function(you, npc, ctx)
+    ctx = ctx or {}
+    if you == nil then return false end
+    npc = npc or gapi.get_avatar()
+    local cpos = npc:get_pos_ms()
+    local level = math.max(m.spell_level(npc, "telekinetic_wave"), 0)
+                + math.max(m.spell_level(npc, "telekinetic_wave_knack"), 0)
+    local sf = (m.int(npc) + 10) / 20
+    local scale = V.uget(npc, "nether_attunement_power_scaling")
+    local W = 55
+    local kg = U.weight(you) / 1000000
+    if not (kg > 0) then return true end  -- weight lookup failed: do nothing
+    local ratio = ((level * W * sf * scale) + (W / 2)) / kg
+    V.uset(you, "weight_ratio", ratio)
+    local tiles = U.round(U.clamp((ratio - 1) * 2, 0, 30))
+    if U.x_in_y(ratio * 1000, 1000) then
+      U.add_effect(you, "downed", TimeDuration.from_turns(2), nil, nil)
+    end
+    if tiles >= 1 then
+      local tpos = you:get_pos_ms()
+      local away = TripointBubMs.new(2 * tpos.x - cpos.x, 2 * tpos.y - cpos.y, tpos.z)
+      U.fling(you, away, tiles)
+    end
+    U.add_effect(you, "stunned", TimeDuration.from_turns(2))
     return true
   end
 

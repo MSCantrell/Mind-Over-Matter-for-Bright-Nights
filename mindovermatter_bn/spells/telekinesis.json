@@ -105,7 +105,7 @@
     "//": "power ID exists for legacy reasons",
     "type": "SPELL",
     "name": "[\u03a8]Force Shove",
-    "description": "Shove a target away or pull it towards you with a burst of psionic force.  The distance the target can be moved depends on its weight versus your power level; heavier things will not go as far, and if your target is too heavy, you may not be able to move it at all.\n\nLevel 6 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\nLevel 5 leads to Kinetic Trap with Far Hand 5.\nLevel 4 leads to Knockdown with Force Shove 4 OR Noisemaker 1.\nLevel 15 leads to Megakinesis with Force Shove 15 + Momentum Alteration 10 OR Force Shove 15 + Lift Vehicle 6 OR Far Hand 15 + Momentum Alteration 10 OR Far Hand 15 + Lift Vehicle 6.\nLevel 8 leads to Mindhammer with Knockdown 6 + Wave of Force 4 OR Force Shove 8 + Knockdown 6.\nLevel 5 leads to Momentum Alteration with Far Hand 5.\nLevel 3 leads to No Go Zone.\nLevel 7 leads to Wave of Force with Knockdown 4.\nLevel 10 leads to Wrecking Ball with Force Shove 10 + Knockdown 12 OR Far Hand 10 + Knockdown 12 OR Force Shove 10 + Mindhammer 7 OR Far Hand 10 + Mindhammer 7.",
+    "description": "Hurl a target with a burst of psionic force.  Choose a direction to throw it as far as your power allows, or press '.' to pull it to you.  A thrown target is hurt when it lands and by whatever it crashes into: walls and vehicles hurt more than fences, doors and windows give way, and a creature in the way gets hurt too.  How far it flies depends on its weight versus your power level and Intelligence; heavier things will not go as far, and if your target is too heavy, you may only knock it off its feet.\n\nLevel 6 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\nLevel 5 leads to Kinetic Trap with Far Hand 5.\nLevel 4 leads to Knockdown with Force Shove 4 OR Noisemaker 1.\nLevel 15 leads to Megakinesis with Force Shove 15 + Momentum Alteration 10 OR Force Shove 15 + Lift Vehicle 6 OR Far Hand 15 + Momentum Alteration 10 OR Far Hand 15 + Lift Vehicle 6.\nLevel 8 leads to Mindhammer with Knockdown 6 + Wave of Force 4 OR Force Shove 8 + Knockdown 6.\nLevel 5 leads to Momentum Alteration with Far Hand 5.\nLevel 3 leads to No Go Zone.\nLevel 7 leads to Wave of Force with Knockdown 4.\nLevel 10 leads to Wrecking Ball with Force Shove 10 + Knockdown 12 OR Far Hand 10 + Knockdown 12 OR Force Shove 10 + Mindhammer 7 OR Far Hand 10 + Mindhammer 7.",
     "message": "",
     "valid_targets": [
       "ally",
@@ -313,7 +313,7 @@
     "id": "telekinetic_wave",
     "type": "SPELL",
     "name": "[\u03a8]Wave of Force",
-    "description": "Unleash a telekinetic wave around you that indiscriminately knocks everything back.\n\nLevel 13 leads to Earthshaker with Megakinesis 5 + Wrecking Ball 8 OR Mindhammer 9 + Wrecking Ball 8 OR Megakinesis 5 + Wave of Force 13 OR Mindhammer 9 + Wave of Force 13.\nLevel 8 leads to Inertial Barrier with Momentum Alteration 10.\nLevel 4 leads to Mindhammer with Knockdown 6 + Wave of Force 4 OR Force Shove 8 + Knockdown 6.",
+    "description": "Unleash a telekinetic wave around you that indiscriminately hurls everything straight away from you, hard enough to hurt when they land or crash into something.\n\nLevel 13 leads to Earthshaker with Megakinesis 5 + Wrecking Ball 8 OR Mindhammer 9 + Wrecking Ball 8 OR Megakinesis 5 + Wave of Force 13 OR Mindhammer 9 + Wave of Force 13.\nLevel 8 leads to Inertial Barrier with Momentum Alteration 10.\nLevel 4 leads to Mindhammer with Knockdown 6 + Wave of Force 4 OR Force Shove 8 + Knockdown 6.",
     "message": "You knock everything nearby backwards!",
     "valid_targets": [
       "hostile",
@@ -588,7 +588,7 @@
     "id": "telekinetic_move_large_weight",
     "type": "SPELL",
     "name": "[\u03a8]Megakinesis",
-    "description": "Telekinesis on a grand scale, this power allows you to move truly enormous amounts of weight, hurling a human-sized target at lethal speeds or picking up and throwing something monstrously large.  The amount of weight you can move is dependent on the power level.\n\nLevel 5 leads to Earthshaker with Megakinesis 5 + Wrecking Ball 8 OR Mindhammer 9 + Wrecking Ball 8 OR Megakinesis 5 + Wave of Force 13 OR Mindhammer 9 + Wave of Force 13.",
+    "description": "Telekinesis on a grand scale, this power allows you to move truly enormous amounts of weight, hurling a human-sized target at lethal speeds or picking up and throwing something monstrously large.  Aim it like Force Shove.  The amount of weight you can move, and how far it flies, depends on the power level; there is no limit to how far a light target can go.\n\nLevel 5 leads to Earthshaker with Megakinesis 5 + Wrecking Ball 8 OR Mindhammer 9 + Wrecking Ball 8 OR Megakinesis 5 + Wave of Force 13 OR Mindhammer 9 + Wave of Force 13.",
     "message": "",
     "valid_targets": [
       "ally",

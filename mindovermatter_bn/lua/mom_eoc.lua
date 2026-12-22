@@ -940,7 +940,7 @@ return function(mod)
   M.EOC_TELEKINETIC_FORCE_SHOVE_SELECTOR_PULL = tk_throw_from_var
 
   -- [Ψ]Wave of Force: upstream math and direction (straight away from the
-  -- caster, strength constant 55, 30-tile cap), but the push is now BN's
+  -- caster, 30-tile cap; strength constant retuned below), but the push is now BN's
   -- creature throw instead of knock_back_to steps, so targets take the same
   -- speed/obstacle/landing damage as a thrown creature (2026-12-18-F, user
   -- request).  Still hits allies in the radius, as upstream ("indiscriminately").
@@ -953,7 +953,10 @@ return function(mod)
                 + math.max(m.spell_level(npc, "telekinetic_wave_knack"), 0)
     local sf = (m.int(npc) + 10) / 20
     local scale = V.uget(npc, "nether_attunement_power_scaling")
-    local W = 55
+    -- Strength constant: upstream 55; user retune 2026-12-19 to 20 (just under
+    -- Force Shove's 25) -- with real throw damage on every target in the
+    -- radius, 55 flattened crowds.
+    local W = 20
     local kg = U.weight(you) / 1000000
     if not (kg > 0) then return true end  -- weight lookup failed: do nothing
     local ratio = ((level * W * sf * scale) + (W / 2)) / kg
@@ -1776,5 +1779,20 @@ return function(mod)
     return true
   end
 
+
+  -- Robotic Interface (2026-12-21).  Each cast spawns electro_robot_interface
+  -- and activates it once (ROBOTCONTROL), but nothing ever removed the item,
+  -- so a faux tool piled up in the inventory per cast.  BN's ACT_ROBOT_CONTROL
+  -- activity holds only the target monster, never the tool, so the item can go
+  -- the moment its use-action returns -- picked, cancelled or not.  Removing
+  -- every copy also clears ones left over from earlier casts.
+  M.EOC_ELECTROKIN_USE_ROBOT_INTERFACE = function(you, npc, ctx)
+    ctx = ctx or {}
+    U.run_inv_eocs(you, ctx, 'random', {ids = {'electro_robot_interface'}}, function(_it)
+      U.activate_item(you, _it)
+    end)
+    U.remove_item_with(you, 'electro_robot_interface')
+    return true
+  end
   return M
 end

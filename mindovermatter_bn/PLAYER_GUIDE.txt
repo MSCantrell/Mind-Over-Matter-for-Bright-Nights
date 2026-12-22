@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.19
+                    Written against mod version 2026.12.21-B
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind

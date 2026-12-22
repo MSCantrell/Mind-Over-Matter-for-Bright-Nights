@@ -27,7 +27,7 @@ return function(mod)
   local HOOKS = {
     "on_effect_added", "on_effect_removed", "on_mon_effect_added", "on_mon_effect",
     "on_mon_effect_removed", "on_mon_death", "on_character_death", "on_shoot",
-    "on_mapgen_postprocess", "on_melee_attacked", "on_weather_changed",
+    "on_melee_attacked", "on_weather_changed",
     "on_craft_result", "on_spell_try_cast", "on_spell_cast", "on_game_save",
   }
 

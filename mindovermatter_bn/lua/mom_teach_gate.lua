@@ -27,6 +27,26 @@ return function(mod)
   T.NPC_VAR = "mom_teach_hidden"   -- "spell_id:level:xp;..."
   local cast_map = mod.cast_map or require("lua/gen_cast_map")
 
+  -- Spells the port wrote itself (fork_powers.json) are not in the generated
+  -- cast map, so the gate didn't know their school and let NPCs teach them --
+  -- opening the school (2026-12-19 report: Lightning Strike, Circuit Sense).
+  -- BN's Lua has no binding for a spell's class, so list them here.  Any new
+  -- hand-written classed SPELL must be added.
+  local FORK_SCHOOLS = {
+    electrokinetic_circuit_sense = "ELECTROKINETIC",
+    electrokinetic_lightning_strike = "ELECTROKINETIC",
+    telekinetic_nogozone = "TELEKINETIC",
+    telekinetic_kinetic_trap = "TELEKINETIC",
+    clair_see_mechanisms = "CLAIRSENTIENT",
+    clair_locate_items_thoroughly = "CLAIRSENTIENT",
+    pyrokinetic_aoe_blast = "PYROKINETIC",
+    pyrokinetic_pyrolytic_trap = "PYROKINETIC",
+  }
+  local function school_of(id)
+    local e = cast_map[id]
+    return (e and e.school) or FORK_SCHOOLS[id]
+  end
+
   local function km_of(who) return who:get_magic() end
 
   local function has_school(you, school)
@@ -62,8 +82,8 @@ return function(mod)
     for i = 1, #spells do
       local sp = spells[i]
       local id = sp.id:str()
-      local e = cast_map[id]
-      if e and e.school and not has_school(you, e.school) then
+      local school = school_of(id)
+      if school and not has_school(you, school) then
         stash[#stash + 1] = string.format("%s:%d:%d", id, sp:get_level(), sp:xp())
         ids[#ids + 1] = sp.id
       end

@@ -61,13 +61,6 @@ game.add_hook("on_shoot", function(params)
   if mod.on_shoot then return mod.on_shoot(params) end
 end)
 
--- Survivor graffiti (lua/mom_graffiti.lua): params map (MapgenConstructor), omt
--- (TripointAbsOmt), when.  Registering this hook makes BN queue a deferred call for every
--- generated overmap tile, so the handler bails out fast for tiles it doesn't want.
-game.add_hook("on_mapgen_postprocess", function(params)
-  if mod.on_mapgen_postprocess then return mod.on_mapgen_postprocess(params) end
-end)
-
 -- Melee combat auras (Blinding Radiance &c.): re-create the enchantment
 -- hit_me_effect / hit_you_effect procs BN can't read off an effect_type.
 -- params: char (attacker), target (victim), success (bool).

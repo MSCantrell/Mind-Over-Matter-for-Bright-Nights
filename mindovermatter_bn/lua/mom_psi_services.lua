@@ -291,8 +291,8 @@ return function(mod)
       .. "a day.  Don't stare at the sun.\""
   end
 
-  -- Places a clairsentient can look for and a teleporter can send you to.  Prefixes as in
-  -- mom_graffiti.lua.  `lab = true` entries are scouting-only (no dropping you on a lab).
+  -- Places a clairsentient can look for and a teleporter can send you to.  BN's PREFIX match needs
+  -- the id to equal the prefix or continue with '_', so never end one in '_'.  `lab = true` entries are scouting-only (no dropping you on a lab).
   local PLACES = {
     { what = "town", p = { "house" } },
     { what = "pharmacy", p = { "s_pharm" } },

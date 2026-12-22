@@ -251,8 +251,7 @@ return function(mod)
         U.effect_around(foe:get_pos_ms(), radius, "blind",
                         TimeDuration.from_turns(U.rng(5, 20)))
         if fresh then
-          U.msg(you, "Your blinding radiance floods " .. foe:get_name() ..
-                "'s eyes!", MsgType.good)
+          U.msg(you, string.format(locale.gettext("Your blinding radiance floods %s's eyes!"), tostring(foe:get_name())), MsgType.good)
         end
       end,
     },
@@ -1068,9 +1067,7 @@ return function(mod)
            and mod.math.spell_level(you, "telekinetic_push") >= 3
            and not km:knows_spell(SpellTypeId.new("telekinetic_nogozone")) then
           mod.u.set_spell_level(you, "telekinetic_nogozone", 1)
-          mod.u.power_learned_msg(you, "A new configuration of force resolves in your mind: "
-            .. "you could hold a clear space around yourself at will.  "
-            .. "(Learned No Go Zone.)")
+          mod.u.power_learned_msg(you, locale.gettext("A new configuration of force resolves in your mind: you could hold a clear space around yourself at will."), mod.u.spell_name("telekinetic_nogozone"))
         end
       end)
     end,
@@ -1463,9 +1460,7 @@ return function(mod)
            and mod.math.spell_level(you, "electrokinetic_see_electric") >= 3
            and not km:knows_spell(SpellTypeId.new("electrokinetic_circuit_sense")) then
           mod.u.set_spell_level(you, "electrokinetic_circuit_sense", 1)
-          mod.u.power_learned_msg(you, "The current speaks to you more clearly now -- you find "
-            .. "you can hold your senses open to the workings of any circuit at "
-            .. "will.  (Learned Circuit Sense.)")
+          mod.u.power_learned_msg(you, locale.gettext("The current speaks to you more clearly now -- you find you can hold your senses open to the workings of any circuit at will."), mod.u.spell_name("electrokinetic_circuit_sense"))
         end
       end)
     end,
@@ -1585,8 +1580,7 @@ return function(mod)
   local function start_lockpick(you, map, p)
     if not has_lockpick(you) then
       mod.u.msg(you,
-        "You see exactly how the pins would fall -- but seeing isn't turning.  "
-        .. "You need something to actually work the lock with.", MsgType.info, nil)
+        locale.gettext("You see exactly how the pins would fall -- but seeing isn't turning.  You need something to actually work the lock with."), MsgType.info, nil)
       return
     end
     -- Reuses BN's real ACT_LOCKPICK activity_type (player_activities.json)
@@ -1603,8 +1597,7 @@ return function(mod)
       name = "clair_see_mechanisms",
     })
     mod.u.msg(you,
-      "You set to work on the lock, guided by an inner eye that already knows "
-      .. "exactly where every pin needs to fall.", MsgType.good, nil)
+      locale.gettext("You set to work on the lock, guided by an inner eye that already knows exactly where every pin needs to fall."), MsgType.good, nil)
   end
 
   -- game.activity_functions trampoline target; registered in preload.lua.
@@ -1659,10 +1652,7 @@ return function(mod)
            and mod.math.spell_level(you, "clair_better_senses") >= 3
            and not km:knows_spell(SpellTypeId.new("clair_see_mechanisms")) then
           mod.u.set_spell_level(you, "clair_see_mechanisms", 1)
-          mod.u.power_learned_msg(you, "You turn your heightened senses inward on the world's "
-            .. "locks and feel their hidden mechanisms lay themselves bare -- "
-            .. "pins, wards, and tumblers, all plain to your inner eye.  "
-            .. "(Learned See Mechanisms.)")
+          mod.u.power_learned_msg(you, locale.gettext("You turn your heightened senses inward on the world's locks and feel their hidden mechanisms lay themselves bare -- pins, wards, and tumblers, all plain to your inner eye."), mod.u.spell_name("clair_see_mechanisms"))
         end
       end)
     end,
@@ -1810,8 +1800,8 @@ return function(mod)
     if e.also then
       for _, s in ipairs(e.also) do mod.u.set_spell_level(you, s, 1) end
     end
-    local nm = (mod.spell_names and mod.spell_names[e.target]) or e.target
-    mod.u.power_learned_msg(you, e.msg .. "  (Learned: " .. nm .. ".)")
+    local nm = mod.u.spell_name(e.target)
+    mod.u.power_learned_msg(you, e.msg(), nm)
   end
 
   -- Errors used to be swallowed by a bare pcall, so a broken grant looked exactly
@@ -2312,7 +2302,34 @@ return function(mod)
   end
 
   -- band: 1 = adjacent, 2 = close, 3 = nearby, 4 = distant
-  local SONAR_BANDWORD = { [2] = "close by", [3] = "nearby", [4] = "far off" }
+  local function sonar_distance(band)
+    if band == 1 then return locale.gettext("right beside you") end
+    if band == 2 then return locale.gettext("close by") end
+    if band == 4 then return locale.gettext("far off") end
+    return locale.gettext("nearby")
+  end
+
+  local function sonar_direction(dir, dz)
+    if dir == "right here" then
+      if dz < 0 then return locale.gettext("directly below you") end
+      if dz > 0 then return locale.gettext("directly above you") end
+      return locale.gettext("right here")
+    end
+    local directions = {
+      north = locale.pgettext("mind sonar direction", "north"),
+      south = locale.pgettext("mind sonar direction", "south"),
+      east = locale.pgettext("mind sonar direction", "east"),
+      west = locale.pgettext("mind sonar direction", "west"),
+      northeast = locale.pgettext("mind sonar direction", "northeast"),
+      northwest = locale.pgettext("mind sonar direction", "northwest"),
+      southeast = locale.pgettext("mind sonar direction", "southeast"),
+      southwest = locale.pgettext("mind sonar direction", "southwest"),
+    }
+    local label = directions[dir]
+    if dz < 0 then return string.format(locale.gettext("%s and below"), label) end
+    if dz > 0 then return string.format(locale.gettext("%s and above"), label) end
+    return label
+  end
   local function sonar_band(d)
     if d <= 1 then return 1 elseif d <= 5 then return 2
     elseif d <= 12 then return 3 else return 4 end
@@ -2359,13 +2376,12 @@ return function(mod)
           local d = U.dist(origin, p)
           if d <= R then
             local dir = sonar_compass(p.x - origin.x, p.y - origin.y)
-            if p.z < origin.z then dir = dir .. " and below"
-            elseif p.z > origin.z then dir = dir .. " and above" end
+            local dz = p.z < origin.z and -1 or (p.z > origin.z and 1 or 0)
             local bnd = sonar_band(d)
-            local key = dir .. "|" .. bnd
+            local key = dir .. "|" .. dz .. "|" .. bnd
             local g = groups[key]
             if not g then
-              g = { count = 0, hostile = 0, dir = dir, band = bnd,
+              g = { count = 0, hostile = 0, dir = dir, dz = dz, band = bnd,
                     name = nil, named = 0 }
               groups[key] = g
               order[#order + 1] = { key = key, d = d }
@@ -2386,36 +2402,35 @@ return function(mod)
       end
       if #order == 0 then
         gapi.add_msg(MsgType.info,
-          "You cast your mind outward, but sense no other minds nearby.")
+          locale.gettext("You cast your mind outward, but sense no other minds nearby."))
         return
       end
       table.sort(order, function(a, b) return a.d < b.d end)
       for _, e in ipairs(order) do
         local g = groups[e.key]
-        local who
-        if g.count == 1 and g.name and g.named == 1 then
-          who = g.name .. "'s mind"
-        elseif g.count == 1 then
-          who = "a mind"
-        else
-          who = tostring(g.count) .. " minds"
-        end
-        local where
-        if g.dir == "right here" then
-          where = " right beside you"
-        elseif g.band == 1 then
-          where = " right beside you, to the " .. g.dir
-        else
-          where = " to the " .. g.dir .. ", " .. (SONAR_BANDWORD[g.band] or "nearby")
-        end
         local qualifier = ""
         if g.hostile > 0 then
-          if g.count == 1 then qualifier = " (hostile)"
-          elseif g.hostile == g.count then qualifier = " (all hostile)"
-          else qualifier = " (" .. g.hostile .. " hostile)" end
+          if g.count == 1 then qualifier = locale.gettext(" It is hostile.")
+          elseif g.hostile == g.count then qualifier = locale.gettext(" All of them are hostile.")
+          else
+            qualifier = string.format(locale.vgettext(
+              " %d of them is hostile.", " %d of them are hostile.", g.hostile), g.hostile)
+          end
         end
-        gapi.add_msg(g.hostile > 0 and MsgType.warning or MsgType.info,
-          "You sense " .. who .. where .. qualifier .. ".")
+        local direction = sonar_direction(g.dir, g.dz)
+        local distance = sonar_distance(g.band)
+        local text
+        if g.count == 1 and g.name and g.named == 1 then
+          text = string.format(
+            locale.gettext("You sense a mind: %s. Direction: %s. Distance: %s.%s"),
+            g.name, direction, distance, qualifier)
+        else
+          text = string.format(locale.vgettext(
+            "You sense %d mind. Direction: %s. Distance: %s.%s",
+            "You sense %d minds. Direction: %s. Distance: %s.%s", g.count),
+            g.count, direction, distance, qualifier)
+        end
+        gapi.add_msg(g.hostile > 0 and MsgType.warning or MsgType.info, text)
       end
     end)
   end

@@ -48,7 +48,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -59,7 +59,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create a burst of light.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:pyrokinetic_flash>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -85,7 +85,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -96,7 +96,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to increase the strength of existing flames.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:pyrokinetic_intensify_flames>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -122,7 +122,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -133,7 +133,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to melt the ground into lava.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:pyrokinetic_eruption>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -159,7 +159,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -170,7 +170,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to close your wounds with precisely-directed fire.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:pyrokinetic_cauterize>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -196,7 +196,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -207,7 +207,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to douse flames.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:pyrokinetic_quell_flames>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -233,7 +233,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -244,7 +244,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to summon a controlled flame.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:pyrokinetic_call_flames>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -278,7 +278,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -289,7 +289,7 @@
     ],
     "description": "Contemplate your powers and improve your control of nearby temperatures.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:pyrokinetic_cloak>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -323,7 +323,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -334,7 +334,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to direct a spray of flame.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:pyrokinetic_flamethrower>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -368,7 +368,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -379,7 +379,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to focus heat into a searing point.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:pyrokinetic_lance>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -413,7 +413,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -424,7 +424,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to warm the air to produce lasting heat.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:pyrokinetic_thermogenesis>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -458,7 +458,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -469,7 +469,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to heat the surrounding air to dangerous temperatures.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:pyrokinetic_aura>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -503,7 +503,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -514,7 +514,7 @@
     ],
     "description": "Contemplate your powers and improve your immunity to fire.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:pyrokinetic_flame_immunity>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -548,7 +548,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -559,7 +559,7 @@
     ],
     "description": "Contemplate your powers and improve your manifestation of explosions.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:pyrokinetic_blast>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -593,7 +593,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -604,7 +604,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to boil the fluids inside every creature you can see.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:pyrokinetic_aoe_blast>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -638,7 +638,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -649,7 +649,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to completely incinerate your target.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:pyrokinetic_incineration>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -683,7 +683,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -694,7 +694,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to hold a splash of fuel a hair's breadth from bursting into flame.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:pyrokinetic_pyrolytic_trap>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   }
 ]

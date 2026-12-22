@@ -48,7 +48,7 @@
     "nested_name": "contemplation: adrenaline trigger",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -59,7 +59,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to trigger a burst of adrenaline on command.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:biokin_adrenaline_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -69,7 +69,7 @@
     "nested_name": "contemplation: heightened senses",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -80,7 +80,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to enhance your mundane senses.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:clair_better_senses_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -90,7 +90,7 @@
     "nested_name": "contemplation: premonition",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -101,7 +101,7 @@
     ],
     "description": "Contemplate your powers and improve your sense of nearby danger.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:clair_danger_sense_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -111,7 +111,7 @@
     "nested_name": "contemplation: psychometry",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -122,7 +122,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to read the impressions that past owners leave on their belongings.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:clair_examine_item_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -132,7 +132,7 @@
     "nested_name": "contemplation: spark sight",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -143,7 +143,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to detect electrical creatures or robots.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:electrokinetic_see_electric_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -153,7 +153,7 @@
     "nested_name": "contemplation: analgesic block",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -164,7 +164,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to put off the effects of pain completely until later.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:electrokinetic_pain_immune_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -174,7 +174,7 @@
     "nested_name": "contemplation: hacking interface",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -185,7 +185,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to hack nearby devices with your powers.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:electrokinetic_hacking_interface_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -195,7 +195,7 @@
     "nested_name": "contemplation: chameleoflage",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -206,7 +206,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to hide your presence from distant observers.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:photokinetic_camouflage_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -216,7 +216,7 @@
     "nested_name": "contemplation: mirror-mask",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -227,7 +227,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to disguise your appearance behind an illusion.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:photokinetic_hide_ugly_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -237,7 +237,7 @@
     "nested_name": "contemplation: radio transception",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -248,7 +248,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to see, interpret, and transmit radio waves.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:photokinetic_radio_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -258,7 +258,7 @@
     "nested_name": "contemplation: brilliant flash",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -269,7 +269,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create light.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:pyrokinetic_flash_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -279,7 +279,7 @@
     "nested_name": "contemplation: intensify flames",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -290,7 +290,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to increase the strength of existing flames.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:pyrokinetic_intensify_flames_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -300,7 +300,7 @@
     "nested_name": "contemplation: molten land",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -311,7 +311,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to melt the ground into lava.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:pyrokinetic_eruption_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -321,7 +321,7 @@
     "nested_name": "contemplation: banked flames",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -332,7 +332,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to summon a controlled flame.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:pyrokinetic_call_flames_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -342,7 +342,7 @@
     "nested_name": "contemplation: cloak of warmth",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -353,7 +353,7 @@
     ],
     "description": "Contemplate your powers and improve your control of nearby temperatures.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:pyrokinetic_cloak_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -363,7 +363,7 @@
     "nested_name": "contemplation: flamethrower",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -374,7 +374,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to direct a spray of flame.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:pyrokinetic_flamethrower_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -384,7 +384,7 @@
     "nested_name": "contemplation: blazing aura",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -395,7 +395,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to heat the surrounding air to dangerous temperatures.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:pyrokinetic_aura_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -405,7 +405,7 @@
     "nested_name": "contemplation: conflagration",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -416,7 +416,7 @@
     ],
     "description": "Contemplate your powers and improve your manifestation of explosions.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:pyrokinetic_blast_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -426,7 +426,7 @@
     "nested_name": "contemplation: far hand",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -437,7 +437,7 @@
     ],
     "description": "Contemplate your powers and improve your manipulation of non-living matter.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telekinetic_pull_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -447,7 +447,7 @@
     "nested_name": "contemplation: force shove",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -458,7 +458,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to hurl other creatures away or pull them to you.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telekinetic_push_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -468,7 +468,7 @@
     "nested_name": "contemplation: knockdown",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -479,7 +479,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to knock your targets over.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telekinetic_slam_down_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -489,7 +489,7 @@
     "nested_name": "contemplation: wave of force",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -500,7 +500,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to hurl everything around you away at once.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telekinetic_wave_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -510,7 +510,7 @@
     "nested_name": "contemplation: telepathic shield",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -521,7 +521,7 @@
     ],
     "description": "Contemplate your powers and improve the resilience of your mind.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telepathic_shield_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -531,7 +531,7 @@
     "nested_name": "contemplation: mind sonar",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -542,7 +542,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to sense the direction and distance of living minds around you.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telepathic_mind_sense_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -552,7 +552,7 @@
     "nested_name": "contemplation: mood stabilization",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -563,7 +563,7 @@
     ],
     "description": "Contemplate your powers and improve your control of your own emotions.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telepathic_morale_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -573,7 +573,7 @@
     "nested_name": "contemplation: synaptic overload",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -584,7 +584,7 @@
     ],
     "description": "Contemplate your powers and improve your mental strength to telepathically assault your enemies.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telepathic_blast_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -594,7 +594,7 @@
     "nested_name": "contemplation: mesmerize",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -605,7 +605,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to place your opponents into a trance.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telepathic_mesmerize_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -615,7 +615,7 @@
     "nested_name": "contemplation: beastmaster",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -626,7 +626,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to overpower the minds of other creatures.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telepathic_animal_mind_control_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -636,7 +636,7 @@
     "nested_name": "contemplation: obscurity",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -647,7 +647,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to make your enemies ignore you.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:telepathic_invisibility_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -657,7 +657,7 @@
     "nested_name": "contemplation: psychic scream",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -668,7 +668,7 @@
     ],
     "description": "Contemplate your powers and improve the volume of your undirected psionic shrieking.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:telepathic_blast_radius_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -678,7 +678,7 @@
     "nested_name": "contemplation: healthy glow",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -689,7 +689,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to enhance your overall health.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:vita_health_power_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -699,7 +699,7 @@
     "nested_name": "contemplation: detoxification",
     "time": "0 s",
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -710,7 +710,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to sweat out any dangerous toxins.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:vita_remove_poison_knack>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   }
 ]

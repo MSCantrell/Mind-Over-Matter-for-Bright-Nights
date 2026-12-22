@@ -52,7 +52,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -63,7 +63,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to resist pain.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:biokin_overcome_pain>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -97,7 +97,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -108,7 +108,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to sharpen your strength, dexterity, intelligence and perception all at once.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:biokin_physical_enhance>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -134,7 +134,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -145,7 +145,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to draw any possible oxygen from the environment.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:biokin_breathe_skin>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -171,7 +171,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -182,7 +182,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to cross distances in moments.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:biokin_dash>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -216,7 +216,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -227,7 +227,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to harden your flesh against incoming damage.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:biokin_armor_skin>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -261,7 +261,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -272,7 +272,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to withstand temperature variations.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:biokin_climate_control>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -306,7 +306,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -317,7 +317,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to trigger a burst of adrenaline on command.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:biokin_adrenaline>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -351,7 +351,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -362,7 +362,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to deal with encumbering gear.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:biokin_enhance_mobility>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -396,7 +396,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -407,7 +407,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to eschew the use of tools, using your own body in place of a hammer or wrench.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:biokin_hammerhand>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -441,7 +441,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -452,7 +452,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to enhance your reflexes.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:biokin_reflex_enhance>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -486,7 +486,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -497,7 +497,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to hermetically seal your body.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:biokin_sealed_system>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -531,7 +531,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -542,7 +542,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to extract every possible nutrient from your food and water.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:biokin_metabolism_enhance>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -576,7 +576,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -587,7 +587,7 @@
     ],
     "description": "Contemplate your powers and improve your overall combat prowess.\n\nPower Difficulty: 8\n\nCurrent Power Level: <u_spell_level:biokin_combat_dance>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -621,7 +621,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -632,7 +632,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to outrun a racehorse.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:biokin_perfected_motion>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -666,7 +666,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -677,7 +677,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to strike your opponents faster than thought.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:biokin_hurricane_blows>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -703,7 +703,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -714,7 +714,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to enhance your overall health.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:vita_health_power>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -740,7 +740,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -751,7 +751,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to stop bleeding.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:vita_stop_bleeding>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -777,7 +777,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -788,7 +788,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to sweat out any dangerous toxins.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:vita_remove_poison>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -822,7 +822,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -833,7 +833,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to flush radiation from your body.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:vita_purge_rads>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -867,7 +867,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -878,7 +878,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to speed your healing a hundredfold.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:vita_super_heal>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   }
 ]

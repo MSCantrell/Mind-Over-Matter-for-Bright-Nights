@@ -52,7 +52,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -63,7 +63,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create a small amount of light.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:photokinetic_light_local>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -89,7 +89,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -100,7 +100,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create light at a distance.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:photokinetic_create_light>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -126,7 +126,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -137,7 +137,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to snuff the light of an area.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:photokinetic_snuff_light>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -163,7 +163,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -174,7 +174,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to light up a single target.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:photokinetic_light_up_enemy>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -200,7 +200,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -211,7 +211,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create illusionary forms around yourself.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:photokinetic_light_dodge>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -237,7 +237,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -248,7 +248,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to focus photons into a high-energy beam.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:photokinetic_light_beam>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -274,7 +274,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -285,7 +285,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to hide your presence from distant observers.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:photokinetic_camouflage>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -311,7 +311,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -322,7 +322,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create a barrier of light around you.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:photokinetic_rad_immunity>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -356,7 +356,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -367,7 +367,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create illusions of extra arms.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:photokinetic_light_arms>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -401,7 +401,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -412,7 +412,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create a burst of light that will blind and deafen anyone nearby.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:photokinetic_flash_bang>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -446,7 +446,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -457,7 +457,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to disguise your appearance behind an illusion.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:photokinetic_hide_ugly>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -491,7 +491,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -502,7 +502,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create light clones.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:photokinetic_light_image>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -536,7 +536,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -547,7 +547,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to see, interpret, and transmit radio waves.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:photokinetic_radio>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -581,7 +581,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -592,7 +592,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to use focused radiation to make food last longer.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:photokinetic_sterilize_food>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -626,7 +626,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -637,7 +637,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to overload the sensors of robots and other electronics.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:photokinetic_stun_robots>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -671,7 +671,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -682,7 +682,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to refract light in a way that makes you invisible.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:photokinetic_invisibility>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -716,7 +716,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -727,7 +727,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create a destructive flash of light towards a target.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:photokinetic_light_flash>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -761,7 +761,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -772,7 +772,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to glow so brightly you can blind your enemies.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:photokinetic_blinding_glare>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -806,7 +806,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -817,7 +817,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to disintegrate matter with light.\n\nPower Difficulty: 8\n\nCurrent Power Level: <u_spell_level:photokinetic_light_disintegrate>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -851,7 +851,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -862,7 +862,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to summon a myriad of holographic clones of yourself.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:photokinetic_light_army>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   }
 ]

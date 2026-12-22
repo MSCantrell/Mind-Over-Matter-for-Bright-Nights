@@ -52,7 +52,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -63,7 +63,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to travel to a random location nearby without crossing the intervening space.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:teleport_blink>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -89,7 +89,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -100,7 +100,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to reshape space around your enemies.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:teleport_slow>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -126,7 +126,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -137,7 +137,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to travel short distances in a controlled manner without crossing the intervening space.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:teleport_phase>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -163,7 +163,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -174,7 +174,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to teleport an item without following it to its destination.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:teleport_item_apport>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -200,7 +200,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -211,7 +211,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to warp space around your movements.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:teleport_stride>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -245,7 +245,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -256,7 +256,7 @@
     ],
     "description": "Contemplate your powers and improve your control of relative position exchange.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:teleport_transpose>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -290,7 +290,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -301,7 +301,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to teleport your enemies away from you.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:teleport_displacement>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -335,7 +335,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -346,7 +346,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to automatically teleport attackers away from you.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:teleport_reactive_displacement>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -380,7 +380,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -391,7 +391,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to bring distant points close together.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:teleport_collapse>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -425,7 +425,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -436,7 +436,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to strike enemies from well beyond arm's reach.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:teleport_warped_strikes>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -470,7 +470,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -481,7 +481,7 @@
     ],
     "description": "Contemplate your powers and develop your ability to instantly travel to a new location.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:teleport_farstep>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -515,7 +515,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -526,7 +526,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to banish your enemies to other dimensions.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:teleport_banish>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -560,7 +560,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -571,7 +571,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to maintain an established locus that you can teleport to.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:teleport_loci_establishment>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -605,7 +605,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -616,7 +616,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to travel to an established locus.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:teleport_loci_technique>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -650,7 +650,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -661,7 +661,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to travel to long-distant points.\n\nPower Difficulty: 8\n\nCurrent Power Level: <u_spell_level:teleport_gateway>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -695,7 +695,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -706,7 +706,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to teleport other creatures with you to long-distant points.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:teleport_dilated_gateway>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -740,7 +740,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -751,7 +751,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to teleport held items to long-distant points.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:teleport_relocation>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -785,7 +785,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -796,7 +796,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to open momentary portals to the Nether.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:teleport_summon>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -830,7 +830,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -841,7 +841,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to enact the TURQUOISE KEYSTONE protocols while in combat.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:teleport_warper_combat>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -875,7 +875,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -886,7 +886,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to tear open reality itself.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:teleport_reality_tear>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   }
 ]

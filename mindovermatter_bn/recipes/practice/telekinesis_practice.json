@@ -50,7 +50,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -61,7 +61,7 @@
     ],
     "description": "Contemplate your powers and improve your manipulation of non-living matter.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telekinetic_pull>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -87,7 +87,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -98,7 +98,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to hurl other creatures away or pull them to you.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telekinetic_push>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -124,7 +124,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -135,7 +135,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to create noisy distractions.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telekinetic_noise>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -161,7 +161,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -172,7 +172,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to knock your targets over.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telekinetic_slam_down>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -198,7 +198,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -209,7 +209,7 @@
     ],
     "description": "Contemplate your powers and improve your control of nearby momentum.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:telekinetic_momentum>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -235,7 +235,7 @@
       ]
     ],
     "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -246,7 +246,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to reduce the pull of gravity on yourself.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:telekinetic_slowfall>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -280,7 +280,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -291,7 +291,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to hurl everything around you away at once.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:telekinetic_wave>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -325,7 +325,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -336,7 +336,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to hold up the weight of the load you carry.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:telekinetic_lifting_field>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -370,7 +370,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -381,7 +381,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to move very heavy objects.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:telekinetic_strength>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -415,7 +415,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -426,7 +426,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to smash a small area with telekinetic force.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:telekinetic_hammer>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -460,7 +460,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -471,7 +471,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to pick up vehicles briefly.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:telekinetic_vehicle_lift>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -505,7 +505,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -516,7 +516,7 @@
     ],
     "description": "Contemplate your powers and improve your creation of force barriers.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:telekinetic_shield>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -550,7 +550,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -561,7 +561,7 @@
     ],
     "description": "Contemplate your powers and improve your manifestation of telekinetic explosions.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:telekinetic_explosion>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -595,7 +595,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -606,7 +606,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to not quite fly.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:telekinetic_levitation>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -640,7 +640,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -651,7 +651,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to pick up and throw truly enormous creatures.\n\nPower Difficulty: 8\n\nCurrent Power Level: <u_spell_level:telekinetic_move_large_weight>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -685,7 +685,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -696,7 +696,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to grip the very earth and shake it.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:telekinetic_earthshaker>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -730,7 +730,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -741,7 +741,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to keep your enemies from closing with you.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:telekinetic_nogozone>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   },
   {
@@ -775,7 +775,7 @@
         ]
       ]
     ],
-    "subcategory": "CSC_*_NESTED",
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
     "flags": [
       "SECRET",
       "BLIND_EASY",
@@ -786,7 +786,7 @@
     ],
     "description": "Contemplate your powers and improve your ability to wind kinetic energy into a pile of scrap metal.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:telekinetic_kinetic_trap>",
     "difficulty": 0,
-    "category": "CC_*",
+    "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
   }
 ]

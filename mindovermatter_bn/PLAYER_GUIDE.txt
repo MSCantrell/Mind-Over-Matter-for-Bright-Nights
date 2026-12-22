@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.22
+                    Written against mod version 2026.12.22-B
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -359,6 +359,8 @@ CONTEMPLATION (levels one power without casting it)
   over time (up to a 24-hour session) and you train Metaphysics. It adds
   Nether Attunement. Powers of difficulty 4 and up use up a crystal dust;
   easier ones don't. Psychic knacks need neither crystal nor dust.
+  In the crafting menu, look under PRACTICE: METAPHYSICS groups them by
+  school, ALL lists them one by one.
 
   It's the only way to level a power you can't safely/easily practice in the
   field, like Gateway, Oubliette, or Reality Tear.

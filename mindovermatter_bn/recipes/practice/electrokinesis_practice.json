@@ -19,7 +19,9 @@
       "practice_electrokinetic_kill_robot",
       "practice_electrokinetic_lightning_aura",
       "practice_electrokinetic_lightning_blast",
-      "practice_electrokinetic_revive"
+      "practice_electrokinetic_revive",
+      "practice_electrokinetic_circuit_sense",
+      "practice_electrokinetic_lightning_strike"
     ],
     "subcategory": "CSC_PRACTICE_METAPHYSICS"
   },
@@ -625,6 +627,80 @@
       "NO_ENCHANTMENT"
     ],
     "description": "Contemplate your powers and improve your ability to make the dead move again briefly.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:electrokinetic_revive>",
+    "difficulty": 0,
+    "category": "CC_*",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "electrokinetic_circuit_sense",
+    "nested_name": "contemplation: circuit sense",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_electrokinesis",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "subcategory": "CSC_*_NESTED",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to feel how current wants to move through electronics.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:electrokinetic_circuit_sense>",
+    "difficulty": 0,
+    "category": "CC_*",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "electrokinetic_lightning_strike",
+    "nested_name": "contemplation: lightning strike",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_electrokinesis",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "subcategory": "CSC_*_NESTED",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to call down lightning on a distant target.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:electrokinetic_lightning_strike>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"

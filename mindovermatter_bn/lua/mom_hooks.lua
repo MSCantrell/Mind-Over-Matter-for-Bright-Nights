@@ -2547,6 +2547,7 @@ return function(mod)
     cold_boot_rearm(you)  -- claim the per-VM re-arm slot (no-op for a new char)
     fire_game_start_once(you)
     fire_event_eocs("game_begin", you)
+    if mod.contemplation then mod.contemplation.teach_known(you) end
     mod.u.discard_power_news()  -- starting powers aren't news
   end
 
@@ -2563,6 +2564,7 @@ return function(mod)
     cold_boot_rearm(you)  -- restart maintained-power XP loops after a full restart
     fire_game_start_once(you)
     fire_event_eocs("game_begin", you)
+    if mod.contemplation then mod.contemplation.teach_known(you) end
     sonar_reconcile(you)  -- restart the Mind Sonar pulse if its effect survived
     pcall(mod.nullification_restore_legacy, you)  -- pre-2026-10 save migration
     pcall(mod.warped_strikes_legacy_cleanup, you) -- ditto

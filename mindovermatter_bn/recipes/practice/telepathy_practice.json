@@ -63,7 +63,7 @@
     "type": "recipe",
     "result": "practice",
     "id_suffix": "telepathic_mind_sense",
-    "nested_name": "contemplation: mind sense",
+    "nested_name": "contemplation: mind sonar",
     "time": "0 s",
     "tools": [
       [
@@ -91,7 +91,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to detect other minds.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telepathic_mind_sense>",
+    "description": "Contemplate your powers and improve your ability to sense the direction and distance of living minds around you.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telepathic_mind_sense>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -562,7 +562,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to link multiple people into a gestalt whole.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:telepathic_network>",
+    "description": "Contemplate your powers and improve your ability to link yourself and your allies, pets included, into a gestalt whole.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:telepathic_network>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"

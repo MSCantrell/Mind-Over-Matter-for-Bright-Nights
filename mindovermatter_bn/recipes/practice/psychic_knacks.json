@@ -28,7 +28,6 @@
       "practice_telekinetic_push_knack",
       "practice_telekinetic_slam_down_knack",
       "practice_telekinetic_wave_knack",
-      "practice_telekinetic_shield_knack",
       "practice_telepathic_shield_knack",
       "practice_telepathic_mind_sense_knack",
       "practice_telepathic_morale_knack",
@@ -121,7 +120,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to determine hidden aspects of items.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:clair_examine_item_knack>",
+    "description": "Contemplate your powers and improve your ability to read the impressions that past owners leave on their belongings.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:clair_examine_item_knack>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -298,7 +297,7 @@
     "type": "recipe",
     "result": "practice",
     "id_suffix": "pyrokinetic_eruption_knack",
-    "nested_name": "contemplation: fountain of flames",
+    "nested_name": "contemplation: molten land",
     "time": "0 s",
     "autolearn": false,
     "subcategory": "CSC_*_NESTED",
@@ -310,7 +309,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to summon flames.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:pyrokinetic_eruption_knack>",
+    "description": "Contemplate your powers and improve your ability to melt the ground into lava.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:pyrokinetic_eruption_knack>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -457,7 +456,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your manipulation of living beings.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telekinetic_push_knack>",
+    "description": "Contemplate your powers and improve your ability to hurl other creatures away or pull them to you.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telekinetic_push_knack>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -499,28 +498,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and develop your ability to control bursts of telekinetic force.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telekinetic_wave_knack>",
-    "difficulty": 0,
-    "category": "CC_*",
-    "skill_used": "metaphysics"
-  },
-  {
-    "type": "recipe",
-    "result": "practice",
-    "id_suffix": "telekinetic_shield_knack",
-    "nested_name": "contemplation: inertial barrier",
-    "time": "0 s",
-    "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
-    "flags": [
-      "SECRET",
-      "BLIND_EASY",
-      "NO_MANIP",
-      "AFFECTED_BY_PAIN",
-      "NO_BENCH",
-      "NO_ENCHANTMENT"
-    ],
-    "description": "Contemplate your powers and improve your creation of force barriers.\n\nCurrent Power Level: <u_spell_level:telekinetic_shield_knack>",
+    "description": "Contemplate your powers and improve your ability to hurl everything around you away at once.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telekinetic_wave_knack>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -550,7 +528,7 @@
     "type": "recipe",
     "result": "practice",
     "id_suffix": "telepathic_mind_sense_knack",
-    "nested_name": "contemplation: mind sense",
+    "nested_name": "contemplation: mind sonar",
     "time": "0 s",
     "autolearn": false,
     "subcategory": "CSC_*_NESTED",
@@ -562,7 +540,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to detect other minds.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telepathic_mind_sense_knack>",
+    "description": "Contemplate your powers and improve your ability to sense the direction and distance of living minds around you.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:telepathic_mind_sense_knack>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -583,7 +561,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to detect other minds.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telepathic_morale_knack>",
+    "description": "Contemplate your powers and improve your control of your own emotions.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:telepathic_morale_knack>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"

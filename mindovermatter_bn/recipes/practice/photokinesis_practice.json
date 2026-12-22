@@ -635,7 +635,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to overload the sensors of robots and other electronics.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:photokinetic_stun_robots>",
+    "description": "Contemplate your powers and improve your ability to overload the sensors of robots and other electronics.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:photokinetic_stun_robots>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"

@@ -20,7 +20,8 @@
       "practice_pyrokinetic_flame_immunity",
       "practice_pyrokinetic_blast",
       "practice_pyrokinetic_aoe_blast",
-      "practice_pyrokinetic_incineration"
+      "practice_pyrokinetic_incineration",
+      "practice_pyrokinetic_pyrolytic_trap"
     ],
     "subcategory": "CSC_PRACTICE_METAPHYSICS"
   },
@@ -102,7 +103,7 @@
     "type": "recipe",
     "result": "practice",
     "id_suffix": "pyrokinetic_eruption",
-    "nested_name": "contemplation: fountain of flames",
+    "nested_name": "contemplation: molten land",
     "time": "0 s",
     "tools": [
       [
@@ -130,7 +131,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to summon flames.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:pyrokinetic_eruption>",
+    "description": "Contemplate your powers and improve your ability to melt the ground into lava.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:pyrokinetic_eruption>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -647,6 +648,51 @@
       "NO_ENCHANTMENT"
     ],
     "description": "Contemplate your powers and improve your ability to completely incinerate your target.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:pyrokinetic_incineration>",
+    "difficulty": 0,
+    "category": "CC_*",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "pyrokinetic_pyrolytic_trap",
+    "nested_name": "contemplation: pyrolytic trap",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_pyrokinesis",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "components": [
+      [
+        [
+          "matrix_crystal_pyrokin_dust",
+          1
+        ]
+      ]
+    ],
+    "subcategory": "CSC_*_NESTED",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to hold a splash of fuel a hair's breadth from bursting into flame.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:pyrokinetic_pyrolytic_trap>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"

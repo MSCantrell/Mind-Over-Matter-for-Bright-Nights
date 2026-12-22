@@ -434,7 +434,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to maintain a slight distance from reality.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:teleport_warped_strikes>",
+    "description": "Contemplate your powers and improve your ability to strike enemies from well beyond arm's reach.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:teleport_warped_strikes>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -569,7 +569,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to maintain an established locus that you can teleport to.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:teleport_loci_establishment>",
+    "description": "Contemplate your powers and improve your ability to maintain an established locus that you can teleport to.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:teleport_loci_establishment>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -614,7 +614,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to travel to an established locus.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:teleport_loci_technique>",
+    "description": "Contemplate your powers and improve your ability to travel to an established locus.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:teleport_loci_technique>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -749,7 +749,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to teleport held items to long-distant points.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:teleport_relocation>",
+    "description": "Contemplate your powers and improve your ability to teleport held items to long-distant points.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:teleport_relocation>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -884,7 +884,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to permanently tear open reality.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:teleport_reality_tear>",
+    "description": "Contemplate your powers and improve your ability to tear open reality itself.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:teleport_reality_tear>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"

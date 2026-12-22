@@ -20,7 +20,12 @@
       "practice_biokin_metabolism_enhance",
       "practice_biokin_combat_dance",
       "practice_biokin_perfected_motion",
-      "practice_biokin_hurricane_blows"
+      "practice_biokin_hurricane_blows",
+      "practice_vita_health_power",
+      "practice_vita_stop_bleeding",
+      "practice_vita_remove_poison",
+      "practice_vita_purge_rads",
+      "practice_vita_super_heal"
     ],
     "subcategory": "CSC_PRACTICE_METAPHYSICS"
   },
@@ -65,7 +70,7 @@
     "type": "recipe",
     "result": "practice",
     "id_suffix": "biokin_physical_enhance",
-    "nested_name": "contemplation: physical enhancement",
+    "nested_name": "contemplation: personal enhancement",
     "time": "0 s",
     "tools": [
       [
@@ -84,6 +89,14 @@
       ]
     ],
     "autolearn": false,
+    "components": [
+      [
+        [
+          "matrix_crystal_biokin_dust",
+          1
+        ]
+      ]
+    ],
     "subcategory": "CSC_*_NESTED",
     "flags": [
       "SECRET",
@@ -93,7 +106,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to enhance your physical strength and agility.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:biokin_physical_enhance>",
+    "description": "Contemplate your powers and improve your ability to sharpen your strength, dexterity, intelligence and perception all at once.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:biokin_physical_enhance>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -176,7 +189,7 @@
     "type": "recipe",
     "result": "practice",
     "id_suffix": "biokin_armor_skin",
-    "nested_name": "contemplation: armor skin",
+    "nested_name": "contemplation: hardened skin",
     "time": "0 s",
     "tools": [
       [
@@ -663,6 +676,207 @@
       "NO_ENCHANTMENT"
     ],
     "description": "Contemplate your powers and improve your ability to strike your opponents faster than thought.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:biokin_hurricane_blows>",
+    "difficulty": 0,
+    "category": "CC_*",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "vita_health_power",
+    "nested_name": "contemplation: healthy glow",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_biokinesis",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "subcategory": "CSC_*_NESTED",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to enhance your overall health.\n\nPower Difficulty: 1\n\nCurrent Power Level: <u_spell_level:vita_health_power>",
+    "difficulty": 0,
+    "category": "CC_*",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "vita_stop_bleeding",
+    "nested_name": "contemplation: staunch wound",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_biokinesis",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "subcategory": "CSC_*_NESTED",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to stop bleeding.\n\nPower Difficulty: 2\n\nCurrent Power Level: <u_spell_level:vita_stop_bleeding>",
+    "difficulty": 0,
+    "category": "CC_*",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "vita_remove_poison",
+    "nested_name": "contemplation: detoxification",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_biokinesis",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "subcategory": "CSC_*_NESTED",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to sweat out any dangerous toxins.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:vita_remove_poison>",
+    "difficulty": 0,
+    "category": "CC_*",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "vita_purge_rads",
+    "nested_name": "contemplation: radiation decontamination",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_biokinesis",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "components": [
+      [
+        [
+          "matrix_crystal_biokin_dust",
+          1
+        ]
+      ]
+    ],
+    "subcategory": "CSC_*_NESTED",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to flush radiation from your body.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:vita_purge_rads>",
+    "difficulty": 0,
+    "category": "CC_*",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "vita_super_heal",
+    "nested_name": "contemplation: anabolic rejuvenation",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_biokinesis",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "components": [
+      [
+        [
+          "matrix_crystal_biokin_dust",
+          1
+        ]
+      ]
+    ],
+    "subcategory": "CSC_*_NESTED",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to speed your healing a hundredfold.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:vita_super_heal>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"

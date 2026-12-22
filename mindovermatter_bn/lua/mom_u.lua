@@ -732,7 +732,10 @@ return function(mod)
       end
       if not km:knows_spell(sid) then
         km:learn_spell(sid, who, true)
-        if U.is_avatar(who) then queue_power_news(spell_id) end
+        if U.is_avatar(who) then
+          queue_power_news(spell_id)
+          if mod.contemplation then mod.contemplation.teach_spell(who, spell_id) end
+        end
       end
       km:get_spell(sid):set_level(v)
       return true

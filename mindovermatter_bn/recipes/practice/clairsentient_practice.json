@@ -12,7 +12,6 @@
       "practice_clair_night_vision",
       "practice_clair_aura_sight",
       "practice_clair_sense_rads",
-      "practice_clair_spot_weakness",
       "practice_clair_ranged_enhance",
       "practice_clair_examine_item",
       "practice_clair_voyance",
@@ -21,9 +20,9 @@
       "practice_clair_see_map",
       "practice_clair_perfect_shot",
       "practice_clair_clear_sight",
-      "practice_clair_astral_projection",
       "practice_clair_group_tactics",
-      "practice_clair_omniscience"
+      "practice_clair_omniscience",
+      "practice_clair_locate_items_thoroughly"
     ],
     "subcategory": "CSC_PRACTICE_METAPHYSICS"
   },
@@ -68,7 +67,7 @@
     "type": "recipe",
     "result": "practice",
     "id_suffix": "clair_speed_reading",
-    "nested_name": "contemplation: speed reading",
+    "nested_name": "contemplation: speed reader",
     "time": "0 s",
     "tools": [
       [
@@ -178,45 +177,8 @@
   {
     "type": "recipe",
     "result": "practice",
-    "id_suffix": "clair_spot_weakness",
-    "nested_name": "contemplation: discern weakness",
-    "time": "0 s",
-    "tools": [
-      [
-        [
-          "matrix_crystal_drained",
-          -1
-        ],
-        [
-          "black_nether_crystal_pseudo_tool",
-          -1
-        ],
-        [
-          "matrix_crystal_clairsentience",
-          -1
-        ]
-      ]
-    ],
-    "autolearn": false,
-    "subcategory": "CSC_*_NESTED",
-    "flags": [
-      "SECRET",
-      "BLIND_EASY",
-      "NO_MANIP",
-      "AFFECTED_BY_PAIN",
-      "NO_BENCH",
-      "NO_ENCHANTMENT"
-    ],
-    "description": "Contemplate your powers and improve your sense of the vulnerabilities of your enemies.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:clair_spot_weakness>",
-    "difficulty": 0,
-    "category": "CC_*",
-    "skill_used": "metaphysics"
-  },
-  {
-    "type": "recipe",
-    "result": "practice",
     "id_suffix": "clair_sense_rads",
-    "nested_name": "contemplation: sense radiation",
+    "nested_name": "contemplation: radiation sense",
     "time": "0 s",
     "tools": [
       [
@@ -371,7 +333,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to determine hidden aspects of items.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:clair_examine_item>",
+    "description": "Contemplate your powers and improve your ability to read the impressions that past owners leave on their belongings.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:clair_examine_item>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"
@@ -649,53 +611,8 @@
   {
     "type": "recipe",
     "result": "practice",
-    "id_suffix": "clair_astral_projection",
-    "nested_name": "contemplation: astral projection",
-    "time": "0 s",
-    "tools": [
-      [
-        [
-          "matrix_crystal_drained",
-          -1
-        ],
-        [
-          "black_nether_crystal_pseudo_tool",
-          -1
-        ],
-        [
-          "matrix_crystal_clairsentience",
-          -1
-        ]
-      ]
-    ],
-    "autolearn": false,
-    "components": [
-      [
-        [
-          "matrix_crystal_clair_dust",
-          1
-        ]
-      ]
-    ],
-    "subcategory": "CSC_*_NESTED",
-    "flags": [
-      "SECRET",
-      "BLIND_EASY",
-      "NO_MANIP",
-      "AFFECTED_BY_PAIN",
-      "NO_BENCH",
-      "NO_ENCHANTMENT"
-    ],
-    "description": "Contemplate your powers and improve your ability to cast your spirit forth from your body.\n\nPower Difficulty: 8\n\nCurrent Power Level: <u_spell_level:clair_astral_projection>",
-    "difficulty": 0,
-    "category": "CC_*",
-    "skill_used": "metaphysics"
-  },
-  {
-    "type": "recipe",
-    "result": "practice",
     "id_suffix": "clair_group_tactics",
-    "nested_name": "contemplation: prescient tactics",
+    "nested_name": "contemplation: prescient tactician",
     "time": "0 s",
     "tools": [
       [
@@ -777,6 +694,51 @@
       "NO_ENCHANTMENT"
     ],
     "description": "Contemplate your powers and improve your ability to see everything.  <color_red>EVERYTHING</color>.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:clair_omniscience>",
+    "difficulty": 0,
+    "category": "CC_*",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "clair_locate_items_thoroughly",
+    "nested_name": "contemplation: locate items",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_clairsentience",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "components": [
+      [
+        [
+          "matrix_crystal_clair_dust",
+          1
+        ]
+      ]
+    ],
+    "subcategory": "CSC_*_NESTED",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to recall every place you have sensed an object.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:clair_locate_items_thoroughly>",
     "difficulty": 0,
     "category": "CC_*",
     "skill_used": "metaphysics"

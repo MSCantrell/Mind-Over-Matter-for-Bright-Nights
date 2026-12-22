@@ -1782,5 +1782,32 @@ return function(mod)
     U.remove_item_with(you, 'electro_robot_interface')
     return true
   end
+
+  -- Contemplation for powers whose upstream study EOC can't work (2026-12-22):
+  -- the port's own powers never had one, and the vitakinesis powers folded into
+  -- Biokinesis still required the VITAKINETIC trait.  Knowing the power is the
+  -- only condition; everything after that is the shared upstream study chain.
+  local function contemplate(spell)
+    return function(you, npc, ctx)
+      ctx = ctx or {}
+      if m.spell_level(you, spell) < 0 then return false end
+      V.usets(you, 'latest_studied_power_name', spell)
+      V.uset(you, 'latest_studied_power_difficulty', U.spell_difficulty(spell))
+      if mod.eoc['EOC_PSI_STUDYING_POWER_BEGIN'](you, npc, ctx) == false then return false end
+      mod.eoc['EOC_PSI_STUDYING_POWER_SIDE_EFFECTS'](you, npc, ctx)
+      return true
+    end
+  end
+  M.EOC_PRACTICE_ELECTROKIN_CIRCUIT_SENSE = contemplate('electrokinetic_circuit_sense')
+  M.EOC_PRACTICE_ELECTROKIN_LIGHTNING_STRIKE = contemplate('electrokinetic_lightning_strike')
+  M.EOC_PRACTICE_TELEKIN_NOGOZONE = contemplate('telekinetic_nogozone')
+  M.EOC_PRACTICE_TELEKIN_KINETIC_TRAP = contemplate('telekinetic_kinetic_trap')
+  M.EOC_PRACTICE_CLAIR_LOCATE_ITEMS = contemplate('clair_locate_items_thoroughly')
+  M.EOC_PRACTICE_PYROKIN_PYROLYTIC_TRAP = contemplate('pyrokinetic_pyrolytic_trap')
+  M.EOC_PRACTICE_VITAKIN_HEALTH = contemplate('vita_health_power')
+  M.EOC_PRACTICE_VITAKIN_STAUNCHING = contemplate('vita_stop_bleeding')
+  M.EOC_PRACTICE_VITAKIN_REMOVE_POISON = contemplate('vita_remove_poison')
+  M.EOC_PRACTICE_VITAKIN_PURGE_RADS = contemplate('vita_purge_rads')
+  M.EOC_PRACTICE_VITAKIN_SUPER_HEAL = contemplate('vita_super_heal')
   return M
 end

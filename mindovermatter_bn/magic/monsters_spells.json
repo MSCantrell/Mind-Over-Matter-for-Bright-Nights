@@ -1549,8 +1549,7 @@
     "range_increment": 1,
     "min_aoe": 1,
     "max_aoe": 6,
-    "aoe_increment": 0.15,
-    "scale_int": true
+    "aoe_increment": 0.15
   },
   {
     "type": "SPELL",
@@ -1741,7 +1740,6 @@
     "max_damage": 120,
     "min_aoe": 10,
     "max_aoe": 10,
-    "scale_int": true,
     "max_level": 20
   },
   {

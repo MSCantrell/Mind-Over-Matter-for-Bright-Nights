@@ -586,6 +586,39 @@
     "max_charges": 1
   },
   {
+    "id": "mom_telepathic_ward",
+    "type": "ARMOR",
+    "name": {
+      "str": "[\u03a8]telepathic ward"
+    },
+    "description": "The wall you are holding around your thoughts.  Creatures that attack the mind with their gaze find nothing to grip.  It lasts as long as your Telepathic Shield.",
+    "weight": "0 g",
+    "volume": "0 ml",
+    "price": "1 cent",
+    "price_postapoc": "1 cent",
+    "material": [
+      "telekinetic_force"
+    ],
+    "symbol": "[",
+    "looks_like": "ragpouch",
+    "color": "light_blue",
+    "flags": [
+      "AURA",
+      "SEMITANGIBLE",
+      "ONLY_ONE",
+      "UNBREAKABLE",
+      "NO_REPAIR",
+      "NO_SALVAGE",
+      "TRADER_AVOID",
+      "POWERARMOR_COMPATIBLE"
+    ],
+    "artifact_data": {
+      "effects_worn": [
+        "AEP_PSYSHIELD"
+      ]
+    }
+  },
+  {
     "id": "telekinetic_container_1",
     "type": "ARMOR",
     "name": {

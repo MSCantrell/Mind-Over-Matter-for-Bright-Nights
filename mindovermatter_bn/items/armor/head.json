@@ -20,6 +20,7 @@
     "material_thickness": 1,
     "flags": [
       "DIMENSIONAL_ANCHOR",
+      "MOM_PSI_DAMPENER",
       "PADDED"
     ],
     "armor_portion_data": [
@@ -54,7 +55,9 @@
     "material_thickness": 0.33,
     "flags": [
       "PADDED",
-      "PORTAL_PROOF"
+      "PORTAL_PROOF",
+      "PSI_IMMUNE",
+      "MOM_PSI_DAMPENER"
     ],
     "armor_portion_data": [
       {

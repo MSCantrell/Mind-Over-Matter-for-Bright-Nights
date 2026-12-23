@@ -11,7 +11,9 @@
 --
 -- Why a memory: Lua's `map` is only the reality bubble (~5 OMT across).  A real
 -- world scan needs the C++ mapbuffer, which isn't bound, so unloaded towns
--- can't be read.  Instead every CLAIRSENTIENT avatar passively records what
+-- can't be read.  Instead every CLAIRSENTIENT avatar (and, since 2026-12-22,
+-- anyone who has unlocked the quarry clairsentients' service, which searches
+-- the same memory through L.search) passively records what
 -- lies in the 7x7 OMTs around them (every floor but sky and solid rock) as they move, and Locate Items
 -- queries that record.  It's stale by design: what you sensed, not what's
 -- there now (the age is shown).
@@ -58,6 +60,11 @@ return function(mod)
   L.MAX_RESULTS = 200      -- Thoroughly list cap
 
   local CLAIR = MutationBranchId.new("CLAIRSENTIENT")
+  -- Set by mom_psi_services once you bring a clairsentient home to the quarry.
+  local SERVICE_VAR = "npctalk_var_dialogue_psi_alliance_svc_clairsentient"
+  local function keeps_memory(you)
+    return you:has_trait(CLAIR) or you:get_value(SERVICE_VAR) == "yes"
+  end
 
   -- ---------------------------------------------------------------- storage
   local function store()
@@ -174,11 +181,12 @@ return function(mod)
   local function ask_query(title)
     local q = U.query_string(title,
       "Part of a name is enough: \"rope\", \"9mm\", \"aspirin\".  Like the game's own search:  "
-      .. "c:category  m:material  q:tool quality  k:skill a book teaches  "
+      .. "c:category  m:material  M:only that material  q:tool quality  k:skill a book teaches  "
       .. "b:first;second (both)  a,b (either)  -x (not x)", "")
     q = (q or ""):gsub("^%s+", ""):gsub("%s+$", "")
     if q == "" then return nil end
-    return q:lower()
+    -- Case matters only for the M: prefix (made entirely of), so keep that one.
+    return (q:gsub("M:", "\1"):lower():gsub("\1", "M:"))
   end
 
   local function in_bubble(map, size, x, y, z)
@@ -287,7 +295,7 @@ return function(mod)
     return read, left
   end
 
-  -- Passive gathering for every Clairsentient avatar: cheap check every
+  -- Passive gathering for every avatar that keeps a memory: cheap check every
   -- PASSIVE_EVERY turns, real work only on entering a new OMT, when the
   -- current neighbourhood has gone stale, or while a backlog is left.
   local last = { key = nil, turn = -1e9, backlog = false }
@@ -296,7 +304,7 @@ return function(mod)
     min_turns = L.PASSIVE_EVERY, max_turns = L.PASSIVE_EVERY,
     fn = function(you)
       local ok, err = pcall(function()
-        if not you or not you:has_trait(CLAIR) then return end
+        if not you or not keeps_memory(you) then return end
         local here = coords.project_to_omt(you:abs_pos())
         local key, t = omt_key(here), now()
         if key == last.key and not last.backlog and (t - last.turn) < L.RESCAN_AFTER then
@@ -332,7 +340,7 @@ return function(mod)
   -- ------------------------------------------------- search-prefix matching
   -- Lua port of BN's item_filter_from_string (item_search.cpp/.h, not bound to
   -- Lua), run against item TYPES because that is all the memory keeps.  Plain
-  -- terms match the name; c: m: q: k: b: as in the game; "a,b" = any of them,
+  -- terms match the name; c: m: M: q: k: b: as in the game; "a,b" = any of them,
   -- "-x" = exclude.  n: (item notes) and d: (disassembly) need an item instance
   -- or recipe data Lua can't reach, so they are refused.  Matching is a
   -- case-insensitive substring of the display name, or of the raw id (so
@@ -369,18 +377,20 @@ return function(mod)
     end
     if flag == "c" then
       return function(id) return named(NAMES.categories, c.cat[id], f) end
-    elseif flag == "m" then
+    elseif flag == "m" or flag == "M" then   -- m: any material, M: every material
       return function(id)
         local o = itype_obj(id)
         if not o then return false end
-        local hit = false
-        pcall(function()
+        local total, hits = 0, 0
+        local read = pcall(function()
           for _, mat in pairs(o.materials) do
+            total = total + 1
             local ok, nm = pcall(function() return mat:obj():name() end)
-            if lcm(mat:str(), f) or (ok and lcm(nm, f)) then hit = true; return end
+            if lcm(mat:str(), f) or (ok and lcm(nm, f)) then hits = hits + 1 end
           end
         end)
-        return hit
+        if flag == "M" then return read and total > 0 and hits == total end
+        return hits > 0
       end
     elseif flag == "q" then
       return function(id)
@@ -445,12 +455,17 @@ return function(mod)
   end
   L._compile_query = compile   -- test hook
 
-  local function locate_thoroughly(you)
-    local lvl = level(you, "clair_locate_items_thoroughly")
-    local q = ask_query("What are you trying to remember?")
+  -- Search the memory out to `reach` overmap tiles.  `helper` = first name of
+  -- the quarry clairsentient doing it for you, nil when it's your own power.
+  -- Returns nil if cancelled or unusable, false if nothing was found, true if
+  -- results were shown.
+  function L.search(you, reach, helper)
+    local q = ask_query(helper and (helper .. " takes your hand.  \"What did you lose?\"")
+                        or "What are you trying to remember?")
     if not q then
-      U.msg(you, "You let the memories settle again, unsearched.", MsgType.info, nil)
-      return
+      U.msg(you, helper and (helper .. " lets go of your hand.")
+            or "You let the memories settle again, unsearched.", MsgType.info, nil)
+      return nil
     end
     local here = coords.project_to_omt(you:abs_pos())
     -- Refresh everything the bubble can show (OMTs read within the last few
@@ -463,7 +478,7 @@ return function(mod)
     if not okc then
       local why = type(pred) == "table" and pred.msg or tostring(pred)
       U.msg(you, "Your memory can't sort by that: " .. why, MsgType.info, nil)
-      return
+      return nil
     end
     local match, names = {}, {}
     for i, id in ipairs(c.list) do
@@ -474,7 +489,6 @@ return function(mod)
       end
     end
 
-    local reach = 20 + 10 * lvl
     local t = now()
     local found = {}
     for key, v in pairs(s.omt) do
@@ -501,9 +515,14 @@ return function(mod)
     end
 
     if #found == 0 then
+      if helper then
+        return false, helper .. " walks back through everywhere you've been, and shakes their "
+          .. "head.  \"You haven't passed one.  Not that I can see.\"\n\n(No trace of \""
+          .. q .. "\" in " .. s.n .. " remembered places within " .. reach .. " map tiles.)"
+      end
       U.msg(you, "You search " .. s.n .. " remembered places for \"" .. q
         .. "\" and find no trace of it within " .. reach .. " map tiles.", MsgType.info, nil)
-      return
+      return false
     end
     table.sort(found, function(a, b)
       if a.d ~= b.d then return a.d < b.d end
@@ -526,7 +545,7 @@ return function(mod)
     end
     for i, f in ipairs(found) do labels[i] = label(f) end
 
-    local title = "You recall \"" .. q .. "\" in " .. total .. (total == 1 and " place" or " places")
+    local title = (helper and (helper .. " sees \"") or "You recall \"") .. q .. "\" in " .. total .. (total == 1 and " place" or " places")
       .. (total > #found and (" (nearest " .. #found .. " shown)") or "")
       .. ".  Choose one to mark it on your map.  (Type / to filter.)"
     U.msg(you, "Your memory of " .. s.n .. " places gives up \"" .. q .. "\" in "
@@ -549,6 +568,11 @@ return function(mod)
       U.msg(you, "You fix " .. marked .. (marked == 1 and " place" or " places")
         .. " on your map.", MsgType.info, nil)
     end
+    return true
+  end
+
+  local function locate_thoroughly(you)
+    L.search(you, 20 + 10 * level(you, "clair_locate_items_thoroughly"), nil)
   end
 
   -- -------------------------------------------------------------- wiring

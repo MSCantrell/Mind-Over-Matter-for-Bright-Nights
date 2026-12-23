@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.22-C
+                    Written against mod version 2026.12.22-I
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -507,14 +507,10 @@ amount of food. Get ready to turn it on and off to eat.
                                      close. Results come nearest first,
                                      with how long ago you sensed them;
                                      pick one to put a note on your map.
-                                     Takes the game's search shortcuts:
-                                     c:books, m:kevlar, q:hammering,
-                                     k:mechanics, b:m:steel;c:tools, commas
-                                     for "any of", -x to exclude. Not n:
-                                     (notes) or d: (disassembly). Categories
-                                     (c:) are learned as you sense items, so
-                                     an old character's memory fills them
-                                     in over time. Feels inside bags, boxes
+                                     Takes search shortcuts like c:books
+                                     and q:hammering: see SEARCH SHORTCUTS
+                                     at the end of this school's section.
+                                     Feels inside bags, boxes
                                      and jars (mutagen in a bottle counts),
                                      but not into vehicles.
   Satellite View                     Reveal a large area of the map: 4
@@ -533,6 +529,49 @@ amount of food. Get ready to turn it on and off to eat.
 Walking on the ground above labs lets you see where all the armories, etc.,
 are. Same with checking for the gun/chem/electronics basements in town.
 Clairvoyance has really strong synergies with the Teleport powers.
+
+  SEARCH SHORTCUTS
+  For Locate Items and the quarry clairsentients' item search (section 11).
+  Most of them also work in the game's own item filters.
+
+    rope               the item's name contains "rope"
+    c:guns             CATEGORY
+    m:kevlar           MATERIAL: at least partly made of it
+    M:steel            made ENTIRELY of it (capital M)
+    q:hammering        tool QUALITY
+    k:mechanics        a book that teaches the SKILL
+    b:m:steel;c:guns   BOTH: matches the two halves around the ;
+    rope,9mm           ANY of these (commas; as many as you like)
+    -canned            EXCLUDE: anything that doesn't match
+
+  They combine:
+    c:food,c:drugs     food or drugs
+    c:food,-canned     food, but nothing with "canned" in the name
+    b:c:guns;-rifle    the same idea with b:, for exactly two conditions
+    q:lockpick,q:pry   anything that picks or pries
+
+  Apart from M:, capital letters don't matter, and part of a word is
+  enough (q:hammer).
+
+  Words for c:  ammo, artifacts, batteries, bionics, books, chemical stuff,
+    chemistry tools, clothing, containers, cooking ingredients, cooking
+    tools, deployables, drugs, electronics, entry tools, fabrics, farm
+    tools, food, fuel, guns, magazines, maps, mods, mutagens, other tools,
+    rocks, seeds, soil, spare parts, spellbooks, valuables, vehicle parts,
+    weapons, workshop tools, and scrap (ceramic, electronic, glass, metal,
+    plastic, wood).
+  Common words for q:  anvil, boiling, bolt turning, butchering, chiseling,
+    cutting, digging, distilling, drilling, food cooking, grinding,
+    hammering, jacking, lifting, lockpicking, metal sawing, prying, screw
+    driving, sewing, siphoning, tree cutting, welding, wood sawing.
+  Common words for m:  aluminum, bone, bronze, ceramic, copper, cotton, fur,
+    glass, gold, kevlar, leather, neoprene, nomex, paper, plastic, rubber,
+    silver, steel, superalloy, wood, wool.
+
+  Two of the game's own shortcuts don't work here: n: (item notes) and
+  d: (what it disassembles into).
+  Categories (c:) are learned as you sense items, so an old character's
+  memory fills them in over time.
 
 -------------------------------------------------------------------------------
  ELECTROKINESIS -- lightning and machines
@@ -838,6 +877,9 @@ Wrecking Ball hits a crowd like a grenade.
                                      hostile, even through walls. Names
                                      lone NPCs from level 4.
   Telepathic Shield (C)              Protect your mind from psychic attacks.
+                                     Blocks the paralyzing gaze of flesh
+                                     angels and the like, and the stare of
+                                     flaming eyes and Arcana's archons.
   Mesmerize                          Put a target in a trance (damage breaks
                                      it). Range 3 -> 19; from mid levels it
                                      catches a small group.
@@ -1017,6 +1059,16 @@ CORUSCATING CRYSTAL (brown)
   Odds = (8 - schools you have) / 8. Far better than colored crystals once you
   have two or more schools. It's the most valuable psionic item in the mod.
 
+PSI-BLOCKING HEADGEAR
+  Two craftable pieces, from schematics found as loot. Both work only while
+  worn, and both SHUT DOWN YOUR OWN PSIONICS: you can't use powers, and any
+  you're holding usually break within about 20 turns.
+  * Anchoring crown: nothing can teleport you, and the stare of flaming eyes
+    and Arcana's archons slides off.
+  * Telepathic dampener: immune to psionic damage, which is nearly all
+    telepathic, and ignored by the Nether attention that psionics draw.
+    Stuns, fear and hallucinations can still get through.
+
 CRYSTALLINE ELIXIRS
   Brewed from refined crystal dust + clean water (Cooking 5 / Metaphysics 3 to
   learn). Each one gives a powerful 30-hour buff themed to its school. The
@@ -1050,7 +1102,13 @@ They welcome awakened psions; the rest are told to behave.
       Pyrokinetic      12 hours of steady warmth; chill lifts at once,
                        frostbite fades over the next few minutes
       Photokinetic     24 hours of full night vision
-      Clairsentient    reveal the map around a kind of place you name
+      Clairsentient    find places by name within 120 map tiles, just like
+                       an upgraded scouting visor; or find an item, like
+                       the Locate Items power at level 10 (each has its
+                       own cooldown). Search shortcuts such as c:books
+                       work; they're listed after the Clairsentient
+                       powers in section 8. Not a clairsentient yourself? They
+                       only know what you've passed since you unlocked it
       Teleporter       a one-way trip to near one of your map notes
       Telepath         clear bad moods, plus a morale boost (moods that
                        come from your traits, like Bad Tempered, stay and

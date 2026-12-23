@@ -492,6 +492,20 @@ return function(mod)
       transient = true,   -- remove the item as soon as the trait is gone
     }
   end
+  -- Telepathic Shield: BN's own psychic shield (AEP_PSYSHIELD) is what stops the
+  -- fear gaze (mattack::fear_paralyze), and the engine only reads it off a worn
+  -- artifact item.  Keyed on the shield's effect rather than a trait, and
+  -- `prompt`: worn the turn the shield goes up, not at the next sweep.
+  INTEGRATED_ARMOR[#INTEGRATED_ARMOR + 1] = {
+    effect = "effect_telepathic_psi_armor",
+    item = "mom_telepathic_ward",
+    transient = true,
+    prompt = true,
+  }
+  local function ia_active(who, e)
+    if e.effect then return who:has_effect(EffectTypeId.new(e.effect)) end
+    return who:has_trait(MutationBranchId.new(e.trait))
+  end
   local IA_PERIOD = 60          -- turns between sweeps; the check is 1 has_trait
   local IA_MAX_FAILS = 3        -- stop retrying a wear that keeps refusing
   local ia_next_turn = 0
@@ -580,9 +594,7 @@ return function(mod)
     -- ia_worn tracks those, and this checks just their traits -- 1 has_trait
     -- while a field is up, zero otherwise, against 31 for a full sweep.
     for item_id, e in pairs(ia_worn) do
-      local okt, has = pcall(function()
-        return who:has_trait(MutationBranchId.new(e.trait))
-      end)
+      local okt, has = pcall(ia_active, who, e)
       -- a FAILED read must never destroy gear -- only act on a definite false
       if okt and not has then
         U.remove_item_with(who, item_id)
@@ -601,12 +613,18 @@ return function(mod)
       end
     end
 
+    for _, e in ipairs(INTEGRATED_ARMOR) do
+      if e.prompt and not ia_worn[e.item]
+         and (ia_fails[e.item] or 0) < IA_MAX_FAILS then
+        local okp, up = pcall(ia_active, who, e)
+        if okp and up then ia_next_turn = 0 end
+      end
+    end
+
     if turn < ia_next_turn then return end
     ia_next_turn = turn + IA_PERIOD
     for _, e in ipairs(INTEGRATED_ARMOR) do
-      local okt, has = pcall(function()
-        return who:has_trait(MutationBranchId.new(e.trait))
-      end)
+      local okt, has = pcall(ia_active, who, e)
       -- `transient` entries belong to a maintained power: the trait going away
       -- means the power ended (or levelled into a different tier), so the item
       -- has to go with it or it lingers forever -- exactly the bug that left
@@ -647,11 +665,68 @@ return function(mod)
             if ia_fails[e.item] >= IA_MAX_FAILS then
               once("ia|" .. e.item,
                    "integrated armor " .. e.item .. " could not be worn for " ..
-                   e.trait .. "; giving up this session")
+                   (e.trait or e.effect) .. "; giving up this session")
             end
           end
         end
       end
+    end
+  end
+
+  -- Telepathic Shield vs the STARE attack (flaming eyes, Arcana's archons).
+  -- mattack::stare only respects DIMENSIONAL_ANCHOR, which would also block the
+  -- player's own teleports, so the attack is intercepted by its timer instead.
+  -- This runs after monsters move and before their next cooldown tick: a stare
+  -- at <= 1 fires on the monster's next action.  If the monster can see you it
+  -- counts as used and repelled (same 200-move cost as the engine's); if it
+  -- can't, the timer is just held short of ready so it can't step into view and
+  -- fire before the next pass.  Nothing to undo when the shield drops.
+  local STARE, STARE_HOLD, STARE_COOLDOWN = "STARE", 2, 15
+  local SHIELD_EID = EffectTypeId.new("effect_telepathic_psi_armor")
+  function U.telepathic_ward_tick(who)
+    if not (who:has_effect(SHIELD_EID) or U.has_creature_flag(who, "TEEPSHIELD")) then
+      return
+    end
+    for _, mon in ipairs(gapi.get_all_monsters()) do
+      if mon:has_special_attack(STARE) and mon.friendly == 0
+         and not mon:is_hallucination()
+         and (mon:get_special_attack_cooldown(STARE) or 99) < STARE_HOLD then
+        if mon:sees(who) then
+          mon:set_special_attack_cooldown(STARE, STARE_COOLDOWN)
+          mon:mod_moves(-200)
+          U.msg(who, locale.gettext('You sense <npc_name> trying to enter your mind, but you repel it!'),
+                MsgType.warning, nil, who, mon)
+        else
+          mon:set_special_attack_cooldown(STARE, STARE_HOLD)
+        end
+      end
+    end
+  end
+
+  -- Anchoring crown / telepathic dampener: no psionics while worn.  Upstream
+  -- grants effect_psi_dimensionally_anchored (NO_PSIONICS) from the item and
+  -- ramps a hidden effect's intensity 1/turn, ending every power at
+  -- intensity-in-100 odds each turn.  BN has neither the item-effect link nor
+  -- that ramp (intensity only decays above 1), so both halves live here: the
+  -- cast gate in mom_hooks reads U.psi_dampened, and this tick does the ramp.
+  function U.psi_dampened(who) return U.has_worn_flag(who, "MOM_PSI_DAMPENER") end
+
+  local damp_on, damp_ramp = nil, 0
+  function U.psi_dampener_tick(who)
+    local on = U.psi_dampened(who)
+    if on and damp_on == false then
+      U.msg(who, locale.gettext("The crystal's hum closes over your mind, and your powers slip out of reach."),
+            MsgType.bad, nil)
+    elseif damp_on and not on then
+      U.msg(who, locale.gettext("The hum fades, and your powers are yours again."), MsgType.good, nil)
+    end
+    damp_on = on
+    if not on or mod.math.maintained_count(who) < 1 then damp_ramp = 0 return end
+    damp_ramp = damp_ramp + 1
+    if gapi.rng(1, 100) <= damp_ramp then
+      damp_ramp = 0
+      U.msg(who, locale.gettext("The crystal smothers the powers you were holding."), MsgType.bad, nil)
+      mod.eoc["EOC_END_PSI_POWERS"](who, nil, {})
     end
   end
 
@@ -2018,8 +2093,24 @@ return function(mod)
     return (mod.current_weather or '') == weather_id
   end
 
-  -- closest BN check for worn/wielded-with-flag: carried-with-flag
+  -- DDA `u_has_worn_with_flag`: gear that must be WORN to count.
+  function U.has_worn_flag(who, flag)
+    if not who or who:is_monster() then return false end
+    return guarded("has_worn_flag:" .. flag, function()
+      local fid = JsonFlagId.new(flag)
+      for _, it in ipairs(who:get_worn_items()) do
+        if it:has_flag(fid) then return true end
+      end
+      return false
+    end, false)
+  end
+
+  -- closest BN check for worn/wielded-with-flag: carried-with-flag, except for
+  -- the flags upstream only ever reads as worn (a crown in the pack must not
+  -- pin you in place).
+  local WORN_ONLY = { DIMENSIONAL_ANCHOR = true, PORTAL_PROOF = true }
   function U.has_item_flag(who, flag)
+    if WORN_ONLY[flag] then return U.has_worn_flag(who, flag) end
     return guarded("has_item_flag:" .. flag, function()
       return who:has_item_with_flag(JsonFlagId.new(flag), false)
     end, false)

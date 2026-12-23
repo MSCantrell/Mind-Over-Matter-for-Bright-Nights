@@ -11,7 +11,9 @@
 --   pyrokinetic     warm you through: 12 h climate-control heating; frostbite drains off
 --   photokinetic    24 h of Full Night Vision (was basement produce until 2026-11-22;
 --                   the vegetables now go to Ray's stall, npcs/psi_alliance_market.json)
---   clairsentient   reveal the map around the nearest unseen place of a type
+--   clairsentient   find places by name, exactly like BN's upgraded scouting visor; find
+--                   items you've been near, like the Locate Items power (2026-12-22; until
+--                   then it was the nearest of 13 fixed place types)
 --   teleporter      send you (one way) to one of your map notes, landing within 3 OMT
 --   telepath        calm your mind: remove bad morale, +30 morale for 24 h
 --
@@ -53,7 +55,8 @@ return function(mod)
     photokinetic = "Before you go out at night, come and find me.  I can open your eyes so "
       .. "wide the dark stops mattering, for a day or so.",
     clairsentient = "If you need to know what's out there, tell me what you're looking for.  "
-      .. "I'll look for you.",
+      .. "A place, or a thing.  I'll keep half an eye on you from now on, so I'll remember "
+      .. "whatever you pass, even if you don't.",
     teleporter = "If you need to be somewhere, mark it on your map and show me.  I can't "
       .. "bring you back, and I can't land you on a pin, but I'll get you close.",
     telepath = "When your head gets too loud, come and see me.  I can quiet it.",
@@ -62,7 +65,7 @@ return function(mod)
   local SERVICE_LABEL = {
     biokinetic = "healing and bionic surgery", electrokinetic = "charging",
     telekinetic = "gear repair", pyrokinetic = "warmth", photokinetic = "night vision",
-    clairsentient = "scouting", teleporter = "teleport", telepath = "calming your mind",
+    clairsentient = "finding places and lost things", teleporter = "teleport", telepath = "calming your mind",
   }
 
   -- kind -> { cooldown in seconds, verb used in "not ready" lines }
@@ -72,7 +75,8 @@ return function(mod)
     repair  = { cd = 24 * HOUR, tired = "is still rubbing their temples from the last repair job" },
     warm    = { cd = 24 * HOUR, tired = "is still running cold from the last time" },
     nightsight = { cd = 24 * HOUR, tired = "says your eyes need to rest a while before they can take it again" },
-    scout   = { cd = 24 * HOUR, tired = "is still seeing double from the last search" },
+    scout   = { cd = 24 * HOUR, tired = "is still seeing double from the last place they looked for" },
+    find    = { cd = 24 * HOUR, tired = "is still sorting your memories from the last thing they looked for" },
     send    = { cd = 24 * HOUR, tired = "can't manage another jump yet" },
     calm    = { cd = 72 * HOUR, tired = "says your mind needs time to settle on its own first" },
   }
@@ -291,85 +295,49 @@ return function(mod)
       .. "a day.  Don't stare at the sun.\""
   end
 
-  -- Places a clairsentient can look for and a teleporter can send you to.  BN's PREFIX match needs
-  -- the id to equal the prefix or continue with '_', so never end one in '_'.  `lab = true` entries are scouting-only (no dropping you on a lab).
-  local PLACES = {
-    { what = "town", p = { "house" } },
-    { what = "pharmacy", p = { "s_pharm" } },
-    { what = "gun store", p = { "s_gun" } },
-    { what = "grocery store", p = { "s_grocery" } },
-    { what = "hospital", p = { "hospital" } },
-    { what = "hardware store", p = { "s_hardware" } },
-    { what = "sporting goods store", p = { "s_sports" } },
-    { what = "gas station", p = { "s_gas" } },
-    { what = "police station", p = { "police" } },
-    { what = "evac shelter", p = { "evac_center", "shelter" } },
-    { what = "farm", p = { "farm" } },
-    { what = "lab", p = { "lab", "central_lab" }, lab = true },
-    { what = "military site", p = { "mil_", "bunker" }, lab = true },
-  }
-  local SEARCH = 150   -- overmap tiles
-
-  local function nearest(origin, prefixes, min_d, unseen_only)
-    local best, bd
-    for _, pre in ipairs(prefixes) do
-      local fp = OmtFindParams.new()
-      fp:add_type(pre, OtMatchType.PREFIX)
-      fp:set_search_range(min_d, SEARCH)
-      fp:set_search_layers(origin.z, origin.z)
-      fp.existing_only = true
-      if unseen_only then fp.seen = false end
-      local hit = overmapbuffer.find_closest(origin, fp)
-      if hit then
-        local d = math.max(math.abs(hit.x - origin.x), math.abs(hit.y - origin.y))
-        if not bd or d < bd then best, bd = hit, d end
-      end
-    end
-    return best, bd
-  end
-
   local function compass(dx, dy)
     local ns = (dy < -math.abs(dx) / 2) and "north" or ((dy > math.abs(dx) / 2) and "south" or "")
     local ew = (dx > math.abs(dy) / 2) and "east" or ((dx < -math.abs(dy) / 2) and "west" or "")
     return ns .. ew
   end
 
-  local function pick_place(title, allow_labs)
-    local opts, names = {}, {}
-    for _, pl in ipairs(PLACES) do
-      if allow_labs or not pl.lab then
-        opts[#opts + 1] = pl
-        names[#names + 1] = "The nearest " .. pl.what
-      end
-    end
-    local r = U.select_menu(title, names, nil, nil, nil)
-    return r and opts[r] or nil
-  end
+  -- Find a place: BN's own scouting-visor search (gps_device, radius 120, the upgraded
+  -- visor's), run through a hidden item that exists only for the call.  invoke_at returns the
+  -- actor's result: 0 = cancelled or under 3 letters, 1 = nothing found, and 1 + (places found)
+  -- otherwise, because the item sets additional_charges_per_tile to 1.  The search itself asks
+  -- for the text, reveals every match, and opens the map on the one you choose.
+  local SCRY_ITEM = "mom_psi_scry_visor"
+  local SCRY_CHARGES = 100000   -- the actor caps results at this; far above any real search
 
   function S.scout(you, npc)
-    local pl = pick_place(first_name(npc.name) .. " closes their eyes.  \"What am I looking for?\"",
-                          true)
-    if not pl then return nil end
-    local here = coords.project_to_omt(you:abs_pos())
-    local hit, d = nearest(here, pl.p, 1, true)
-    local fresh = true
-    if not hit then hit, d = nearest(here, pl.p, 1, false); fresh = false end
-    if not hit then
-      return false, first_name(npc.name) .. " searches for a long time, then opens their eyes.  "
-        .. "\"Nothing.  Not for a long way in any direction.\""
-    end
-    overmapbuffer.reveal(hit, 4)
-    pcall(function()
-      if not overmapbuffer.get_note(hit) then
-        overmapbuffer.set_note(hit, first_name(npc.name) .. ": " .. pl.what)
-      end
+    local name = first_name(npc.name)
+    local ok, res = pcall(function()
+      local it = you:create_item(ItypeId.new(SCRY_ITEM), SCRY_CHARGES)
+      return it:invoke_at(you:get_pos_ms())
     end)
-    local dir = compass(hit.x - here.x, hit.y - here.y)
-    return true, first_name(npc.name) .. "'s eyes move under their lids as though reading.  "
-      .. "\"There.  A " .. pl.what .. ", " .. d .. " tiles " .. (dir ~= "" and dir or "from here")
-      .. (fresh and ".  You've never been near it." or ".  You've seen this one already; it's "
-          .. "the closest there is.") .. "  I've drawn you the streets around it.\"\n\n"
-      .. "(The area is revealed on your map" .. (fresh and ", with a note." or ".") .. ")"
+    U.remove_item_with(you, SCRY_ITEM)   -- always, even if the search failed
+    if not ok then error(res, 0) end
+    res = tonumber(res) or 0
+    if res < 1 then return nil end
+    if res == 1 then
+      return false, name .. " searches for a long time, then opens their eyes.  \"Nothing.  "
+        .. "Not for a long way in any direction.\"\n\n(Short, lowercase words work best, such "
+        .. "as \"pharm\", \"gun\", \"hospital\", \"mil_base\" or \"lab\".)"
+    end
+    local n = res - 1
+    return true, name .. "'s eyes move under their lids as though reading.  \"There.  "
+      .. (n == 1 and "Just the one.  I've drawn it in for you.\""
+          or "I've drawn them all in for you.\"")
+      .. "\n\n(" .. n .. (n == 1 and " place is" or " places are") .. " now shown on your map.)"
+  end
+
+  -- Find an item: the Locate Items search over the same memory (mom_locate.lua), at a fixed
+  -- reach.  The memory is kept for every Clairsentient, and for anyone once this service is
+  -- unlocked.
+  local FIND_REACH = 120   -- overmap tiles: a level 10 Locate Items, and the visor's radius
+
+  function S.find(you, npc)
+    return mod.locate.search(you, FIND_REACH, first_name(npc.name))
   end
 
   -- Is this tile somewhere you could stand outdoors?

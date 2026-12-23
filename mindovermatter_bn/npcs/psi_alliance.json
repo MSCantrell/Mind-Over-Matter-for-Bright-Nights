@@ -1786,6 +1786,17 @@
       "topic": "TALK_DONE"
     },
     {
+      "text": "Could you help me find an item?",
+      "condition": {
+        "npc_has_trait": "CLAIRSENTIENT"
+      },
+      "effect": {
+        "npc_add_effect": "mom_psi_svc_find",
+        "duration": 2
+      },
+      "topic": "TALK_DONE"
+    },
+    {
       "text": "Can you send me somewhere?",
       "condition": {
         "npc_has_trait": "TELEPORTER"
@@ -1898,6 +1909,53 @@
   "max_duration": "2 seconds",
   "flags": [
     "EFFECT_LUA_ON_ADDED"
+  ]
+},
+
+{
+  "type": "effect_type",
+  "id": "mom_psi_svc_find",
+  "name": [
+    ""
+  ],
+  "desc": [
+    ""
+  ],
+  "max_duration": "2 seconds",
+  "flags": [
+    "EFFECT_LUA_ON_ADDED"
+  ]
+},
+
+{
+  "//": "Runs BN's upgraded-scouting-visor search for the clairsentient service.  lua/mom_psi_services.lua S.scout creates it, invokes it once and removes it.  additional_charges_per_tile must stay 1: the Lua reads the result count from it.",
+  "type": "TOOL",
+  "id": "mom_psi_scry_visor",
+  "name": {
+    "str": "borrowed sight"
+  },
+  "description": "Someone else's eyes, looking a long way off.",
+  "weight": "0 g",
+  "volume": "0 ml",
+  "symbol": "!",
+  "color": "cyan",
+  "ammo": "battery",
+  "charges_per_use": 1,
+  "max_charges": 100000,
+  "use_action": {
+    "type": "gps_device",
+    "radius": 120,
+    "additional_charges_per_tile": 1
+  },
+  "flags": [
+    "TRADER_AVOID",
+    "NO_DROP",
+    "PERSONAL",
+    "UNBREAKABLE",
+    "NO_SALVAGE",
+    "ZERO_WEIGHT",
+    "NO_UNLOAD",
+    "NO_RELOAD"
   ]
 },
 

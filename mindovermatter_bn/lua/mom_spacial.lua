@@ -58,6 +58,7 @@ return function(mod)
         or U.has_creature_flag(you, "TELEPORT_LOCK")
         or U.has_creature_flag(you, "DIMENSIONAL_ANCHOR")
         or U.has_item_flag(you, "DIMENSIONAL_ANCHOR")
+        or U.psi_dampened(you)
   end
 
   -- ---- breadcrumb trail ----------------------------------------------------

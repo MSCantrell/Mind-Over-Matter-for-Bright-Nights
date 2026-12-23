@@ -116,6 +116,14 @@ return function(mod)
       local ok, err = pcall(mod.u.integrated_armor_maintain, you)
       if not ok then gdebug.log_error("MoM-BN: integrated_armor: " .. tostring(err)) end
     end
+    if mod.u and mod.u.psi_dampener_tick then
+      local ok, err = pcall(mod.u.psi_dampener_tick, you)
+      if not ok then gdebug.log_error("MoM-BN: psi_dampener: " .. tostring(err)) end
+    end
+    if mod.u and mod.u.telepathic_ward_tick then
+      local ok, err = pcall(mod.u.telepathic_ward_tick, you)
+      if not ok then gdebug.log_error("MoM-BN: telepathic_ward: " .. tostring(err)) end
+    end
 
     -- Nullification is no longer polled here: since BN's on_spell_try_cast
     -- hook (nightly 2026-09, #10372) it is a cast-time gate -- see
@@ -950,6 +958,12 @@ return function(mod)
     -- concentrating?  No.").  It has no school, so none of the cast setup
     -- below applies to it either.
     if STOP_SPELLS[key] then return end
+    if mod.u.psi_dampened(who) then
+      mod.u.msg(who,
+        locale.gettext("You reach for the power, but the crystal on your brow drinks it away.  You can't use psionics while wearing this."),
+        MsgType.bad, nil)
+      return false
+    end
     if nullify_active(who) then
       mod.u.msg(who, "You reach for the power, but something smothers it.  "
         .. "Your psionics are nullified.", MsgType.bad, nil)

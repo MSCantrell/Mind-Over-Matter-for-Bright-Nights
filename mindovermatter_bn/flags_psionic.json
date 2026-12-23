@@ -311,6 +311,16 @@
   },
   {
     "type": "json_flag",
+    "id": "MOM_PSI_DAMPENER",
+    "//": "Read by U.psi_dampened (lua/mom_u.lua): the avatar can't channel while wearing it.",
+    "info": "While worn, this gear <bad>shuts down your psionic powers</bad>.",
+    "context": [
+      "ARMOR",
+      "TOOL_ARMOR"
+    ]
+  },
+  {
+    "type": "json_flag",
     "id": "PORTAL_PROOF",
     "//": "DDA: immune to portal storm damage. Inert.",
     "context": [

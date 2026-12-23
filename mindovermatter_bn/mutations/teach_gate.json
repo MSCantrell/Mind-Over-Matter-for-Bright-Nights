@@ -1,0 +1,120 @@
+[
+  {
+    "type": "mutation",
+    "id": "MOM_TEACH_BLOCK_BIOKINETIC",
+    "name": "Unopened Path",
+    "points": 0,
+    "description": "Hidden, and only present during a conversation: stops NPCs from teaching you powers of a school you don't have.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false,
+    "cancels": [
+      "BIOKINETIC"
+    ],
+    "//": "HAND-AUTHORED (2026-12-22).  Set and removed by lua/mom_teach_gate.lua."
+  },
+  {
+    "type": "mutation",
+    "id": "MOM_TEACH_BLOCK_CLAIRSENTIENT",
+    "name": "Unopened Path",
+    "points": 0,
+    "description": "Hidden, and only present during a conversation: stops NPCs from teaching you powers of a school you don't have.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false,
+    "cancels": [
+      "CLAIRSENTIENT"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MOM_TEACH_BLOCK_ELECTROKINETIC",
+    "name": "Unopened Path",
+    "points": 0,
+    "description": "Hidden, and only present during a conversation: stops NPCs from teaching you powers of a school you don't have.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false,
+    "cancels": [
+      "ELECTROKINETIC"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MOM_TEACH_BLOCK_PHOTOKINETIC",
+    "name": "Unopened Path",
+    "points": 0,
+    "description": "Hidden, and only present during a conversation: stops NPCs from teaching you powers of a school you don't have.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false,
+    "cancels": [
+      "PHOTOKINETIC"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MOM_TEACH_BLOCK_PSYCHIC_KNACK",
+    "name": "Unopened Path",
+    "points": 0,
+    "description": "Hidden, and only present during a conversation: stops NPCs from teaching you powers of a school you don't have.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false,
+    "cancels": [
+      "PSYCHIC_KNACK"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MOM_TEACH_BLOCK_PYROKINETIC",
+    "name": "Unopened Path",
+    "points": 0,
+    "description": "Hidden, and only present during a conversation: stops NPCs from teaching you powers of a school you don't have.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false,
+    "cancels": [
+      "PYROKINETIC"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MOM_TEACH_BLOCK_TELEKINETIC",
+    "name": "Unopened Path",
+    "points": 0,
+    "description": "Hidden, and only present during a conversation: stops NPCs from teaching you powers of a school you don't have.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false,
+    "cancels": [
+      "TELEKINETIC"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MOM_TEACH_BLOCK_TELEPATH",
+    "name": "Unopened Path",
+    "points": 0,
+    "description": "Hidden, and only present during a conversation: stops NPCs from teaching you powers of a school you don't have.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false,
+    "cancels": [
+      "TELEPATH"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MOM_TEACH_BLOCK_TELEPORTER",
+    "name": "Unopened Path",
+    "points": 0,
+    "description": "Hidden, and only present during a conversation: stops NPCs from teaching you powers of a school you don't have.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false,
+    "cancels": [
+      "TELEPORTER"
+    ]
+  }
+]

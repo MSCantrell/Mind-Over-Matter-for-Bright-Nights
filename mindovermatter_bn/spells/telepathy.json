@@ -415,6 +415,7 @@
     "effect": "target_attack",
     "effect_str": "telepathic_ignorance_self",
     "min_duration": 12700,
+    "duration_increment": 1300.0,
     "max_duration": 52300,
     "scale_int": true
   },

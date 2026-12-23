@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.22-I
+                    Written against mod version 2026.12.22-K
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -908,7 +908,13 @@ Wrecking Ball hits a crowd like a grenade.
                                      seconds) and can't track you by smell.
   Primal Terror                      Paralyze a target with fear. Short,
                                      but total, and it leaves them shaken.
-  Obscurity                          Become invisible to chosen minds.
+  Obscurity                          Become invisible to chosen minds. They
+                                     lose track of you once you're two or
+                                     more tiles away; right beside you, they
+                                     still notice you. Lasts 2 -> 5 minutes.
+                                     They can still hear you and follow
+                                     your scent. Hitting one breaks the
+                                     effect on it.
   Psychic Scream                     Hit every mind nearby, friend or foe:
                                      3 -> 18 damage, radius 2 -> 20.
   Beast Tamer                        Make an already-friendly creature a

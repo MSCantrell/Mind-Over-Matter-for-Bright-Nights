@@ -12,6 +12,7 @@ local mod = game.mod_runtime[game.current_mod]
 -- A callback that returns false would be unregistered, so never return false.
 gapi.add_on_every_x_hook(TimeDuration.from_turns(1), function()
   if mod.on_every_x then mod.on_every_x() end
+  if mod.obscurity then pcall(mod.obscurity.tick) end
   -- New-power popup (mom_u U.flush_power_news): its own pcall, so a failed
   -- tick above can't swallow it and a failed popup can't break the tick.
   if mod.u and mod.u.flush_power_news then pcall(mod.u.flush_power_news) end
@@ -106,6 +107,15 @@ end)
 -- Landing a hit cancels the "canceled by combat" powers (mom_hooks).
 game.add_hook("on_creature_attacked_by_character", function(params)
   if mod.on_attacked_by_character then return mod.on_attacked_by_character(params) end
+end)
+
+-- Obscurity (lua/mom_obscurity.lua): hides you from affected creatures only,
+-- by making you invisible for just their turns.
+game.add_hook("on_monster_do_turn", function(params)
+  if mod.obscurity then return mod.obscurity.on_monster_turn(params) end
+end)
+game.add_hook("on_npc_do_turn", function(params)
+  if mod.obscurity then return mod.obscurity.on_npc_turn(params) end
 end)
 
 -- Reporting failed missions (lua/mom_mission_fail.lua): BN's "I failed" line

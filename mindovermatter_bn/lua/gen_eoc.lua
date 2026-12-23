@@ -7515,24 +7515,6 @@ M['EOC_FEAR_PARALYZE1'] = function(you, npc, ctx)
   U.unported('EOC_FEAR_PARALYZE1', 'run unknown EOC_FEAR_PARALYZE2')
   return true
 end
-C['EOC_FERAL_BIOKINESIS_HEIGHTENED_REFLEXES_APPLIER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return true
-end
-M['EOC_FERAL_BIOKINESIS_HEIGHTENED_REFLEXES_APPLIER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  U.add_effect(npc, 'effect_monster_heightened_reflex', TimeDuration.from_turns(U.round(U.rng(180, 990))), nil, nil)
-  return true
-end
-C['EOC_FERAL_BIOKINESIS_HEIGHTENED_REFLEXES_ENHANCED_APPLIER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return true
-end
-M['EOC_FERAL_BIOKINESIS_HEIGHTENED_REFLEXES_ENHANCED_APPLIER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  U.add_effect(npc, 'effect_monster_heightened_reflex_enhanced', TimeDuration.from_turns(U.round(U.rng(270, 1530))), nil, nil)
-  return true
-end
 C['EOC_FERAL_CRAZY_VITAKINETIC_INFLICT_LIGMA'] = function(you, npc, ctx)
   ctx = ctx or {}
   return true
@@ -7549,24 +7531,6 @@ end
 M['EOC_FERAL_CRAZY_VITAKINETIC_INFLICT_LIGMA_EXTREME'] = function(you, npc, ctx)
   ctx = ctx or {}
   U.add_morale(npc, 'morale_feeling_bad', U.round(-15), U.round(-80), TimeDuration.from_minutes(180), TimeDuration.from_minutes(90))
-  return true
-end
-C['EOC_FERAL_ELECTROKINETIC_NEURO_ACCELERATION_APPLIER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return true
-end
-M['EOC_FERAL_ELECTROKINETIC_NEURO_ACCELERATION_APPLIER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  U.add_effect(npc, 'effect_monster_neuro_acceleration', TimeDuration.from_turns(U.round(U.rng(225, 742))), nil, nil)
-  return true
-end
-C['EOC_FERAL_ELECTROKINETIC_NEURO_ACCELERATION_ENHANCED_APPLIER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return true
-end
-M['EOC_FERAL_ELECTROKINETIC_NEURO_ACCELERATION_ENHANCED_APPLIER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  U.add_effect(npc, 'effect_monster_neuro_acceleration_enhanced', TimeDuration.from_turns(U.round(U.rng(225, 742))), nil, nil)
   return true
 end
 C['EOC_FERAL_TELEPORTER_TELEPORTION_TOUCH'] = function(you, npc, ctx)
@@ -8382,9 +8346,8 @@ M['EOC_MONSTER_APPLY_OBSCURITY'] = function(you, npc, ctx)
   if not C['EOC_MONSTER_APPLY_OBSCURITY'](you, npc, ctx) then
     return false
   end
-  V.uset(npc, 'power_obscurity_duration', U.rng(205, 835))
-  U.add_effect(you, 'telepathic_ignorance', TimeDuration.from_turns(U.round(V.uget(npc, 'power_obscurity_duration'))), nil, nil)
-  U.add_effect(npc, 'telepathic_ignorance_self', TimeDuration.from_turns(U.round(V.uget(npc, 'power_obscurity_duration'))), nil, nil)
+  -- npc is the avatar here, not the hidebehind: don't mark the player as the hider
+  U.add_effect(you, 'telepathic_ignorance', TimeDuration.from_turns(U.rng(205, 835)), nil, nil)
   return true
 end
 C['EOC_MoM_AEA_AREA_PARALYSIS'] = function(you, npc, ctx)

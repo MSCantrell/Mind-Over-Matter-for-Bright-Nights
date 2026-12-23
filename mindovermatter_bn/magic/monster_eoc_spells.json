@@ -361,12 +361,43 @@
     ],
     "max_level": 20,
     "effect": "target_attack",
-    "effect_str": "mom_cast_biokinetic_heightened_reflexes_monster",
+    "extra_effects": [
+      {
+        "id": "biokinetic_heightened_reflexes_monster_self",
+        "hit_self": true
+      }
+    ],
     "min_range": 60,
     "max_range": 60,
-    "min_duration": 100,
-    "max_duration": 100,
     "scale_int": true
+  },
+  {
+    "type": "SPELL",
+    "id": "biokinetic_heightened_reflexes_monster_self",
+    "//": "The buff itself.  hit_self puts it on the monster; a Lua EOC can't tell which monster cast, and used to buff the player.",
+    "name": {
+      "str": "Feral speed buff",
+      "//~": "NO_I18N"
+    },
+    "description": {
+      "str": "Applies a monster's own speed power to itself.",
+      "//~": "NO_I18N"
+    },
+    "flags": [
+      "SILENT",
+      "NO_HANDS",
+      "NO_LEGS",
+      "NO_EXPLOSION_VFX",
+      "RANDOM_DURATION"
+    ],
+    "valid_targets": [
+      "self"
+    ],
+    "max_level": 20,
+    "effect": "target_attack",
+    "effect_str": "effect_monster_heightened_reflex",
+    "min_duration": 18000,
+    "max_duration": 99000
   },
   {
     "type": "SPELL",
@@ -389,12 +420,43 @@
     ],
     "max_level": 20,
     "effect": "target_attack",
-    "effect_str": "mom_cast_biokinetic_heightened_reflexes_enhanced_monster",
+    "extra_effects": [
+      {
+        "id": "biokinetic_heightened_reflexes_enhanced_monster_self",
+        "hit_self": true
+      }
+    ],
     "min_range": 60,
     "max_range": 60,
-    "min_duration": 100,
-    "max_duration": 100,
     "scale_int": true
+  },
+  {
+    "type": "SPELL",
+    "id": "biokinetic_heightened_reflexes_enhanced_monster_self",
+    "//": "The buff itself.  hit_self puts it on the monster; a Lua EOC can't tell which monster cast, and used to buff the player.",
+    "name": {
+      "str": "Feral speed buff",
+      "//~": "NO_I18N"
+    },
+    "description": {
+      "str": "Applies a monster's own speed power to itself.",
+      "//~": "NO_I18N"
+    },
+    "flags": [
+      "SILENT",
+      "NO_HANDS",
+      "NO_LEGS",
+      "NO_EXPLOSION_VFX",
+      "RANDOM_DURATION"
+    ],
+    "valid_targets": [
+      "self"
+    ],
+    "max_level": 20,
+    "effect": "target_attack",
+    "effect_str": "effect_monster_heightened_reflex_enhanced",
+    "min_duration": 27000,
+    "max_duration": 153000
   },
   {
     "type": "SPELL",
@@ -417,12 +479,43 @@
     ],
     "max_level": 20,
     "effect": "target_attack",
-    "effect_str": "mom_cast_electrokinetic_neuro_acceleration_monster",
+    "extra_effects": [
+      {
+        "id": "electrokinetic_neuro_acceleration_monster_self",
+        "hit_self": true
+      }
+    ],
     "min_range": 60,
     "max_range": 60,
-    "min_duration": 100,
-    "max_duration": 100,
     "scale_int": true
+  },
+  {
+    "type": "SPELL",
+    "id": "electrokinetic_neuro_acceleration_monster_self",
+    "//": "The buff itself.  hit_self puts it on the monster; a Lua EOC can't tell which monster cast, and used to buff the player.",
+    "name": {
+      "str": "Feral speed buff",
+      "//~": "NO_I18N"
+    },
+    "description": {
+      "str": "Applies a monster's own speed power to itself.",
+      "//~": "NO_I18N"
+    },
+    "flags": [
+      "SILENT",
+      "NO_HANDS",
+      "NO_LEGS",
+      "NO_EXPLOSION_VFX",
+      "RANDOM_DURATION"
+    ],
+    "valid_targets": [
+      "self"
+    ],
+    "max_level": 20,
+    "effect": "target_attack",
+    "effect_str": "effect_monster_neuro_acceleration",
+    "min_duration": 22500,
+    "max_duration": 74200
   },
   {
     "type": "SPELL",
@@ -445,12 +538,43 @@
     ],
     "max_level": 20,
     "effect": "target_attack",
-    "effect_str": "mom_cast_electrokinetic_neuro_acceleration_enhanced_monster",
+    "extra_effects": [
+      {
+        "id": "electrokinetic_neuro_acceleration_enhanced_monster_self",
+        "hit_self": true
+      }
+    ],
     "min_range": 60,
     "max_range": 60,
-    "min_duration": 100,
-    "max_duration": 100,
     "scale_int": true
+  },
+  {
+    "type": "SPELL",
+    "id": "electrokinetic_neuro_acceleration_enhanced_monster_self",
+    "//": "The buff itself.  hit_self puts it on the monster; a Lua EOC can't tell which monster cast, and used to buff the player.",
+    "name": {
+      "str": "Feral speed buff",
+      "//~": "NO_I18N"
+    },
+    "description": {
+      "str": "Applies a monster's own speed power to itself.",
+      "//~": "NO_I18N"
+    },
+    "flags": [
+      "SILENT",
+      "NO_HANDS",
+      "NO_LEGS",
+      "NO_EXPLOSION_VFX",
+      "RANDOM_DURATION"
+    ],
+    "valid_targets": [
+      "self"
+    ],
+    "max_level": 20,
+    "effect": "target_attack",
+    "effect_str": "effect_monster_neuro_acceleration_enhanced",
+    "min_duration": 22500,
+    "max_duration": 74200
   },
   {
     "type": "SPELL",

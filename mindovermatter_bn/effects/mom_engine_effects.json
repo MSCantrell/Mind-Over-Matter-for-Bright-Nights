@@ -138,5 +138,19 @@
         1
       ]
     }
+  },
+  {
+    "//": "HAND-AUTHORED (2026-12-22). Hidden; put on the player only while a creature fooled by Obscurity takes its turn (lua/mom_obscurity.lua).",
+    "type": "effect_type",
+    "id": "mom_obscurity_unseen",
+    "name": [
+      ""
+    ],
+    "desc": [
+      ""
+    ],
+    "flags": [
+      "EFFECT_INVISIBLE"
+    ]
   }
 ]

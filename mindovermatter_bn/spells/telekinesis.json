@@ -4,7 +4,7 @@
     "//": "power ID exists for legacy reasons",
     "type": "SPELL",
     "name": "[\u03a8]Far Hand",
-    "description": "Pick up items at a distance or push them away from you.  Pulled items travel to you through the air, so walls, closed doors, glass, solid floors and sealed containers like locked safes stop them; open windows, fences, bars and holes in the floor don't.\n\nLevel 6 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\nLevel 5 leads to Kinetic Trap with Force Shove 5.\nLevel 8 leads to Lift Vehicle with Far Hand 8 + Slowfall 8 OR Enhance Strength 10.\nLevel 7 leads to Lifting Field with Lift Vehicle 3 OR Far Hand 7 + Momentum Alteration 5.\nLevel 15 leads to Megakinesis with Force Shove 15 + Momentum Alteration 10 OR Force Shove 15 + Lift Vehicle 6 OR Far Hand 15 + Momentum Alteration 10 OR Far Hand 15 + Lift Vehicle 6.\nLevel 5 leads to Momentum Alteration with Force Shove 5.\nLevel 10 leads to Wrecking Ball with Force Shove 10 + Knockdown 12 OR Far Hand 10 + Knockdown 12 OR Force Shove 10 + Mindhammer 7 OR Far Hand 10 + Mindhammer 7.",
+    "description": "Pick up items at a distance or push them away from you.  Pulled items travel to you through the air, so walls, closed doors, glass, solid floors and sealed containers like locked safes stop them; open windows, fences, bars and holes in the floor don't.\n\nLevel 6 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\nLevel 5 leads to Kinetic Trap with Force Shove 5.\nLevel 8 leads to Lift Vehicle with Far Hand 8 + Slowfall 8 OR Enhance Strength 10.\nLevel 7 leads to Lifting Field with Lift Vehicle 3 OR Far Hand 7 + Momentum Alteration 5.\nLevel 15 leads to Megakinesis with Force Shove 15 + Momentum Alteration 10 OR Force Shove 15 + Lift Vehicle 6 OR Far Hand 15 + Momentum Alteration 10 OR Far Hand 15 + Lift Vehicle 6.\nLevel 5 leads to Momentum Alteration with Force Shove 5.",
     "message": "",
     "valid_targets": [
       "self"
@@ -105,7 +105,7 @@
     "//": "power ID exists for legacy reasons",
     "type": "SPELL",
     "name": "[\u03a8]Force Shove",
-    "description": "Hurl a target with a burst of psionic force.  Choose a direction to throw it as far as your power allows, or press '.' to pull it to you.  A thrown target is hurt when it lands and by whatever it crashes into: walls and vehicles hurt more than fences, doors and windows give way, and a creature in the way gets hurt too.  How far it flies depends on its weight versus your power level and Intelligence; heavier things will not go as far, and if your target is too heavy, you may only knock it off its feet.\n\nLevel 6 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\nLevel 5 leads to Kinetic Trap with Far Hand 5.\nLevel 4 leads to Knockdown with Force Shove 4 OR Noisemaker 1.\nLevel 15 leads to Megakinesis with Force Shove 15 + Momentum Alteration 10 OR Force Shove 15 + Lift Vehicle 6 OR Far Hand 15 + Momentum Alteration 10 OR Far Hand 15 + Lift Vehicle 6.\nLevel 8 leads to Mindhammer with Knockdown 6 + Wave of Force 4 OR Force Shove 8 + Knockdown 6.\nLevel 5 leads to Momentum Alteration with Far Hand 5.\nLevel 3 leads to No Go Zone.\nLevel 7 leads to Wave of Force with Knockdown 4.\nLevel 10 leads to Wrecking Ball with Force Shove 10 + Knockdown 12 OR Far Hand 10 + Knockdown 12 OR Force Shove 10 + Mindhammer 7 OR Far Hand 10 + Mindhammer 7.",
+    "description": "Hurl a target with a burst of psionic force.  Choose a direction to throw it as far as your power allows, or press '.' to pull it to you.  A thrown target is hurt when it lands and by whatever it crashes into: walls and vehicles hurt more than fences, doors and windows give way, and a creature in the way gets hurt too.  How far it flies depends on its weight versus your power level and Intelligence; heavier things will not go as far, and if your target is too heavy, you may only knock it off its feet.\n\nLevel 8 leads to Coinshot with Knockdown 6 + Wave of Force 4 OR Force Shove 8 + Knockdown 6.\nLevel 6 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\nLevel 5 leads to Kinetic Trap with Far Hand 5.\nLevel 4 leads to Knockdown with Force Shove 4 OR Noisemaker 1.\nLevel 15 leads to Megakinesis with Force Shove 15 + Momentum Alteration 10 OR Force Shove 15 + Lift Vehicle 6 OR Far Hand 15 + Momentum Alteration 10 OR Far Hand 15 + Lift Vehicle 6.\nLevel 5 leads to Momentum Alteration with Far Hand 5.\nLevel 3 leads to No Go Zone.\nLevel 7 leads to Wave of Force with Knockdown 4.",
     "message": "",
     "valid_targets": [
       "ally",
@@ -207,7 +207,7 @@
     "id": "telekinetic_slam_down",
     "type": "SPELL",
     "name": "[\u03a8]Knockdown",
-    "description": "Slam something to the ground with a burst of telekinetic force, doing a small amount of damage and downing them.\n\nLevel 6 leads to Mindhammer with Knockdown 6 + Wave of Force 4 OR Force Shove 8 + Knockdown 6.\nLevel 4 leads to Wave of Force with Force Shove 7.\nLevel 12 leads to Wrecking Ball with Force Shove 10 + Knockdown 12 OR Far Hand 10 + Knockdown 12 OR Force Shove 10 + Mindhammer 7 OR Far Hand 10 + Mindhammer 7.",
+    "description": "Slam something to the ground with a burst of telekinetic force, doing a small amount of damage and downing them.\n\nLevel 6 leads to Coinshot with Knockdown 6 + Wave of Force 4 OR Force Shove 8 + Knockdown 6.\nLevel 4 leads to Wave of Force with Force Shove 7.",
     "message": "Your target is knocked to the ground.",
     "valid_targets": [
       "ally",
@@ -313,7 +313,7 @@
     "id": "telekinetic_wave",
     "type": "SPELL",
     "name": "[\u03a8]Wave of Force",
-    "description": "Unleash a telekinetic wave around you that indiscriminately hurls everything straight away from you, hard enough to hurt when they land or crash into something.\n\nLevel 13 leads to Earthshaker with Megakinesis 5 + Wrecking Ball 8 OR Mindhammer 9 + Wrecking Ball 8 OR Megakinesis 5 + Wave of Force 13 OR Mindhammer 9 + Wave of Force 13.\nLevel 8 leads to Inertial Barrier with Momentum Alteration 10.\nLevel 4 leads to Mindhammer with Knockdown 6 + Wave of Force 4 OR Force Shove 8 + Knockdown 6.",
+    "description": "Unleash a telekinetic wave around you that indiscriminately hurls everything straight away from you, hard enough to hurt when they land or crash into something.\n\nLevel 4 leads to Coinshot with Knockdown 6 + Wave of Force 4 OR Force Shove 8 + Knockdown 6.\nLevel 8 leads to Inertial Barrier with Momentum Alteration 10.",
     "message": "You knock everything nearby backwards!",
     "valid_targets": [
       "hostile",
@@ -405,43 +405,63 @@
     "scale_int": true
   },
   {
-    "id": "telekinetic_hammer",
+    "id": "telekinetic_coinshot",
     "type": "SPELL",
-    "name": "[\u03a8]Mindhammer",
-    "description": "Smash a single target or small area with a fist of telekinetic force.\n\nLevel 9 leads to Earthshaker with Megakinesis 5 + Wrecking Ball 8 OR Mindhammer 9 + Wrecking Ball 8 OR Megakinesis 5 + Wave of Force 13 OR Mindhammer 9 + Wave of Force 13.\nLevel 7 leads to Wrecking Ball with Force Shove 10 + Knockdown 12 OR Far Hand 10 + Knockdown 12 OR Force Shove 10 + Mindhammer 7 OR Far Hand 10 + Mindhammer 7.",
-    "message": "You smash your target with a fist of force.",
+    "name": "[\u03a8]Coinshot",
+    "description": "Launch something you're carrying, or something lying within arm's reach, as a bullet.  You choose what to launch, then what to launch it at.\n\nThe harder you can push and the denser the thing is, the more it hurts: a cannonball beats a microwave oven, and at full strength even a spent casing stings.  Light things fly fast and far, heavy things slowly and not far, and anything past your strength won't go at all.  Blades and points pierce armor, glass shatters, and soft things hardly hurt.  Aim improves with the power's level and your Intelligence.  A hard enough shot carries on through what it hits, and breaks doors and walls.",
+    "message": "",
     "valid_targets": [
-      "hostile",
-      "ground"
+      "self"
     ],
     "spell_class": "TELEKINETIC",
     "skill": "metaphysics",
     "flags": [
-      "RANDOM_DAMAGE",
+      "SILENT",
       "NO_HANDS",
       "NO_LEGS",
-      "DAMAGE_TERRAIN"
+      "NO_EXPLOSION_VFX"
     ],
     "difficulty": 5,
     "max_level": 15,
-    "damage_type": "BASH",
     "effect": "target_attack",
-    "min_damage": 18,
-    "max_damage": 108,
-    "min_range": 3,
-    "max_range": 16,
     "base_energy_cost": 3750,
     "final_energy_cost": 1750,
     "energy_increment": -135,
     "base_casting_time": 50,
     "final_casting_time": 25,
     "casting_time_increment": -2.5,
-    "sound_type": "combat",
-    "sound_description": "a heavy thud!",
-    "damage_increment": 1.25,
-    "range_increment": 0.9,
     "energy_source": "STAMINA",
-    "scale_int": true
+    "scale_int": true,
+    "//": "HAND-AUTHORED fork power (2026-12-27), replacing Mindhammer, Wrecking Ball and Earthshaker.  The spell itself does nothing: lua/mom_coinshot.lua picks the item and target before the cast and launches after it."
+  },
+  {
+    "id": "telekinetic_coinshot_impact",
+    "type": "SPELL",
+    "name": {
+      "str": "[\u03a8]Coinshot Impact",
+      "//~": "NO_I18N"
+    },
+    "description": {
+      "str": "Breaks the door or wall a launched item hits.",
+      "//~": "NO_I18N"
+    },
+    "//": "Internal, cast by lua/mom_coinshot.lua at the level that matches the item's damage.  No scale_int: the damage already counts it.",
+    "valid_targets": [
+      "hostile",
+      "ground"
+    ],
+    "flags": [
+      "NO_EXPLOSION_VFX",
+      "IGNORE_WALLS"
+    ],
+    "effect": "bash",
+    "damage_type": "BASH",
+    "max_level": 30,
+    "min_damage": 25,
+    "max_damage": 800,
+    "damage_increment": 25.0,
+    "min_range": 60,
+    "max_range": 60
   },
   {
     "id": "telekinetic_vehicle_lift",
@@ -507,53 +527,6 @@
     "scale_int": true
   },
   {
-    "id": "telekinetic_explosion",
-    "type": "SPELL",
-    "name": "[\u03a8]Wrecking Ball",
-    "description": "A burst of telekinetic force shatters the terrain at the target location, as well as anything caught inside.\n\nLevel 8 leads to Earthshaker with Megakinesis 5 + Wrecking Ball 8 OR Mindhammer 9 + Wrecking Ball 8 OR Megakinesis 5 + Wave of Force 13 OR Mindhammer 9 + Wave of Force 13.",
-    "message": "You indiscriminately blast your targets!",
-    "valid_targets": [
-      "ally",
-      "hostile",
-      "item",
-      "ground"
-    ],
-    "spell_class": "TELEKINETIC",
-    "skill": "metaphysics",
-    "flags": [
-      "LOUD",
-      "RANDOM_DAMAGE",
-      "NO_HANDS",
-      "NO_LEGS",
-      "IGNORE_WALLS",
-      "NO_EXPLOSION_VFX",
-      "DAMAGE_TERRAIN"
-    ],
-    "difficulty": 7,
-    "max_level": 15,
-    "effect": "target_attack",
-    "damage_type": "BASH",
-    "min_damage": 22,
-    "max_damage": 212,
-    "min_range": 4,
-    "max_range": 18,
-    "min_aoe": 2,
-    "max_aoe": 6,
-    "base_energy_cost": 8500,
-    "final_energy_cost": 4500,
-    "energy_increment": -200,
-    "base_casting_time": 200,
-    "final_casting_time": 75,
-    "casting_time_increment": -7.5,
-    "sound_type": "combat",
-    "sound_description": "a loud crash!",
-    "damage_increment": 3.0,
-    "range_increment": 0.9,
-    "aoe_increment": 0.3,
-    "energy_source": "STAMINA",
-    "scale_int": true
-  },
-  {
     "id": "telekinetic_levitation",
     "type": "SPELL",
     "name": "[\u03a8]Levitation (C)",
@@ -588,7 +561,7 @@
     "id": "telekinetic_move_large_weight",
     "type": "SPELL",
     "name": "[\u03a8]Megakinesis",
-    "description": "Telekinesis on a grand scale, this power allows you to move truly enormous amounts of weight, hurling a human-sized target at lethal speeds or picking up and throwing something monstrously large.  Aim it like Force Shove.  The amount of weight you can move, and how far it flies, depends on the power level; there is no limit to how far a light target can go.\n\nLevel 5 leads to Earthshaker with Megakinesis 5 + Wrecking Ball 8 OR Mindhammer 9 + Wrecking Ball 8 OR Megakinesis 5 + Wave of Force 13 OR Mindhammer 9 + Wave of Force 13.",
+    "description": "Telekinesis on a grand scale, this power allows you to move truly enormous amounts of weight, hurling a human-sized target at lethal speeds or picking up and throwing something monstrously large.  Aim it like Force Shove.  The amount of weight you can move, and how far it flies, depends on the power level; there is no limit to how far a light target can go.",
     "message": "",
     "valid_targets": [
       "ally",
@@ -617,111 +590,6 @@
     "min_duration": 100,
     "max_duration": 100,
     "energy_source": "STAMINA",
-    "scale_int": true
-  },
-  {
-    "id": "telekinetic_earthshaker",
-    "type": "SPELL",
-    "name": "[\u03a8]Earthshaker",
-    "description": "Seize the nearby earth with your powers and *wrench* it, toppling buildings and knocking everyone nearby off their feet.",
-    "message": "The earth shakes!",
-    "valid_targets": [
-      "hostile",
-      "ground",
-      "ally"
-    ],
-    "spell_class": "TELEKINETIC",
-    "skill": "metaphysics",
-    "flags": [
-      "LOUD",
-      "NO_HANDS",
-      "NO_LEGS",
-      "IGNORE_WALLS",
-      "RANDOM_DURATION"
-    ],
-    "difficulty": 10,
-    "max_level": 15,
-    "effect": "target_attack",
-    "effect_str": "downed",
-    "extra_effects": [
-      {
-        "id": "telekinetic_earthshaker_bash_terrain",
-        "hit_self": false
-      },
-      {
-        "id": "telekinetic_earthshaker_spawn_rubble",
-        "hit_self": false
-      }
-    ],
-    "min_duration": 200,
-    "max_duration": 1625,
-    "min_aoe": 5,
-    "max_aoe": 17,
-    "base_energy_cost": 11500,
-    "final_energy_cost": 7000,
-    "base_casting_time": 150,
-    "final_casting_time": 45,
-    "casting_time_increment": -6,
-    "sound_description": "the ground shaking!",
-    "sound_id": "earth_spell",
-    "sound_variant": "strong",
-    "duration_increment": 45.0,
-    "aoe_increment": 0.8,
-    "energy_source": "STAMINA",
-    "scale_int": true
-  },
-  {
-    "id": "telekinetic_earthshaker_bash_terrain",
-    "type": "SPELL",
-    "name": {
-      "str": "[\u03a8]Earthshaker Bash Terrain",
-      "//~": "NO_I18N"
-    },
-    "description": {
-      "str": "Destroy furniture and terrain nearby.",
-      "//~": "NO_I18N"
-    },
-    "valid_targets": [
-      "hostile",
-      "ground"
-    ],
-    "flags": [
-      "SILENT",
-      "NO_EXPLOSION_VFX",
-      "IGNORE_WALLS",
-      "RANDOM_DAMAGE"
-    ],
-    "effect": "bash",
-    "min_damage": 30,
-    "max_damage": 80,
-    "min_aoe": 5,
-    "max_aoe": 35,
-    "scale_int": true
-  },
-  {
-    "id": "telekinetic_earthshaker_spawn_rubble",
-    "type": "SPELL",
-    "name": {
-      "str": "[\u03a8]Earthshaker Rubble",
-      "//~": "NO_I18N"
-    },
-    "description": {
-      "str": "Causes rubble to be spawned occasionally.",
-      "//~": "NO_I18N"
-    },
-    "valid_targets": [
-      "hostile",
-      "ground"
-    ],
-    "flags": [
-      "SILENT",
-      "NO_EXPLOSION_VFX",
-      "IGNORE_WALLS"
-    ],
-    "effect": "ter_transform",
-    "effect_str": "telekinetic_earthshaker_transform",
-    "min_aoe": 5,
-    "max_aoe": 35,
     "scale_int": true
   }
 ]

@@ -9,7 +9,7 @@ local SCHOOL_SPELLS = {
   PHOTOKINETIC = {'photokinetic_light_local', 'photokinetic_create_light', 'photokinetic_light_up_enemy', 'photokinetic_snuff_light', 'photokinetic_light_dodge', 'photokinetic_light_beam', 'photokinetic_camouflage', 'photokinetic_rad_immunity', 'photokinetic_light_arms', 'photokinetic_hide_ugly', 'photokinetic_flash_bang', 'photokinetic_light_image', 'photokinetic_radio', 'photokinetic_sterilize_food', 'photokinetic_stun_robots', 'photokinetic_invisibility', 'photokinetic_light_flash', 'photokinetic_blinding_glare', 'photokinetic_light_disintegrate', 'photokinetic_light_army', 'photokinetic_light_army_remove'},
   PSYCHIC_KNACK = {'biokin_adrenaline_knack', 'clair_better_senses_knack', 'clair_danger_sense_knack', 'clair_examine_item_knack', 'electrokinetic_see_electric_knack', 'electrokinetic_pain_immune_knack', 'electrokinetic_hacking_interface_knack', 'photokinetic_camouflage_knack', 'photokinetic_hide_ugly_knack', 'photokinetic_radio_knack', 'pyrokinetic_flash_knack', 'pyrokinetic_intensify_flames_knack', 'pyrokinetic_eruption_knack', 'pyrokinetic_call_flames_knack', 'pyrokinetic_cloak_knack', 'pyrokinetic_flamethrower_knack', 'pyrokinetic_aura_knack', 'pyrokinetic_blast_knack', 'telekinetic_pull_knack', 'telekinetic_push_knack', 'telekinetic_slam_down_knack', 'telekinetic_wave_knack', 'telepathic_shield_knack', 'telepathic_mind_sense_knack', 'telepathic_morale_knack', 'telepathic_mesmerize_knack', 'telepathic_blast_knack', 'telepathic_animal_mind_control_knack', 'telepathic_invisibility_knack', 'telepathic_blast_radius_knack', 'vita_health_power_knack', 'vita_remove_poison_knack'},
   PYROKINETIC = {'pyrokinetic_intensify_flames', 'pyrokinetic_intensify_flames_target_creature', 'pyrokinetic_eruption', 'pyrokinetic_flash', 'pyrokinetic_cauterize', 'pyrokinetic_call_flames', 'pyrokinetic_quell_flames', 'pyrokinetic_cloak', 'pyrokinetic_flamethrower', 'pyrokinetic_lance', 'pyrokinetic_thermogenesis', 'pyrokinetic_aura', 'pyrokinetic_flame_immunity', 'pyrokinetic_blast', 'pyrokinetic_incineration'},
-  TELEKINETIC = {'telekinetic_pull', 'telekinetic_push', 'telekinetic_noise', 'telekinetic_slam_down', 'telekinetic_momentum', 'telekinetic_slowfall', 'telekinetic_wave', 'telekinetic_lifting_field', 'telekinetic_strength', 'telekinetic_hammer', 'telekinetic_vehicle_lift', 'telekinetic_shield', 'telekinetic_explosion', 'telekinetic_levitation', 'telekinetic_move_large_weight', 'telekinetic_earthshaker'},
+  TELEKINETIC = {'telekinetic_pull', 'telekinetic_push', 'telekinetic_noise', 'telekinetic_slam_down', 'telekinetic_momentum', 'telekinetic_slowfall', 'telekinetic_wave', 'telekinetic_lifting_field', 'telekinetic_strength', 'telekinetic_coinshot', 'telekinetic_vehicle_lift', 'telekinetic_shield', 'telekinetic_levitation', 'telekinetic_move_large_weight'},
   TELEPATH = {'telepathic_concentration', 'telepathic_shield', 'telepathic_mind_sense', 'telepathic_mesmerize', 'telepathic_morale', 'telepathic_blast', 'telepathic_animal_mind_control', 'telepathic_confusion', 'telepathic_fear', 'telepathic_invisibility', 'telepathic_blast_radius', 'telepathic_beast_taming', 'telepathic_network'},
   TELEPORTER = {'teleport_blink', 'teleport_slow', 'teleport_phase', 'teleport_item_apport', 'teleport_stride', 'teleport_transpose', 'teleport_displacement', 'teleport_reactive_displacement', 'teleport_reactive_displacement_teleport', 'teleport_collapse', 'teleport_relocation', 'teleport_warped_strikes', 'teleport_farstep', 'teleport_farstep_real', 'teleport_banish', 'teleport_loci_establishment', 'teleport_loci_technique', 'teleport_gateway', 'teleport_dilated_gateway', 'teleport_dilated_gateway_teleport_others', 'teleport_dilated_gateway_teleport_self', 'teleport_summon', 'teleport_warper_combat', 'teleport_warper_combat_warp_chance_attacker', 'teleport_warper_combat_warp_chance_attacked', 'teleport_reality_tear'},
 }
@@ -308,18 +308,14 @@ local SPELL_NAMES = {
   ['telekinetic_barrier_monster_improved'] = 'Inertial Barrier Monster Improved enemy check',
   ['telekinetic_barrier_monster_improved_self'] = 'Inertial Barrier Monster Improved Effect',
   ['telekinetic_barrier_monster_self'] = 'Inertial Barrier Monster Effect',
-  ['telekinetic_earthshaker'] = '[Ψ]Earthshaker',
-  ['telekinetic_earthshaker_bash_terrain'] = '[Ψ]Earthshaker Bash Terrain',
   ['telekinetic_earthshaker_bash_terrain_monster'] = 'Earthshaker Monster Bash Terrain',
   ['telekinetic_earthshaker_monster'] = 'Earthshaker enemy check',
   ['telekinetic_earthshaker_monster_real'] = 'Earthshaker Monster',
-  ['telekinetic_earthshaker_spawn_rubble'] = '[Ψ]Earthshaker Rubble',
   ['telekinetic_earthshaker_spawn_rubble_monster'] = 'Earthshaker Monster Rubble',
-  ['telekinetic_explosion'] = '[Ψ]Wrecking Ball',
   ['telekinetic_explosion_monster'] = 'Wrecking Ball Monster',
   ['telekinetic_explosion_monster_bash_terrain_monster'] = 'Wrecking Ball Enemy damage',
   ['telekinetic_force_shove_real'] = '[Ψ]Force Shove Push Real',
-  ['telekinetic_hammer'] = '[Ψ]Mindhammer',
+  ['telekinetic_coinshot'] = '[Ψ]Coinshot',
   ['telekinetic_hammer_monster'] = '[Ψ]Mindhammer Monster',
   ['telekinetic_item_pull_real'] = '[Ψ]Far Hand Pull Items Real',
   ['telekinetic_item_push_real'] = '[Ψ]Far Hand Push Items Real',
@@ -586,9 +582,7 @@ local RECURRING = {
   {id = 'EOC_PYROKIN_LEARNING_QUELL_FLAMES', min_turns = 3600, max_turns = 3600},
   {id = 'EOC_PYROKIN_LEARNING_THERMOGENESIS', min_turns = 3600, max_turns = 3600},
   {id = 'EOC_RESET_TELEPATHIC_STEALING_TIMER', min_turns = 72000, max_turns = 100800},
-  {id = 'EOC_TELEKIN_LEARNING_EARTHSHAKER', min_turns = 3600, max_turns = 3600},
-  {id = 'EOC_TELEKIN_LEARNING_EXPLOSION', min_turns = 3600, max_turns = 3600},
-  {id = 'EOC_TELEKIN_LEARNING_HAMMER', min_turns = 3600, max_turns = 3600},
+  {id = 'EOC_TELEKIN_LEARNING_COINSHOT', min_turns = 3600, max_turns = 3600},
   {id = 'EOC_TELEKIN_LEARNING_LEVITATION', min_turns = 3600, max_turns = 3600},
   {id = 'EOC_TELEKIN_LEARNING_LIFTING_FIELD', min_turns = 3600, max_turns = 3600},
   {id = 'EOC_TELEKIN_LEARNING_MEGAKINESIS', min_turns = 3600, max_turns = 3600},
@@ -3430,40 +3424,16 @@ M['EOC_CHECK_GAMEBEGIN_PYROKIN_RECIPE_THERMOGENESIS'] = function(you, npc, ctx)
   you:learn_recipe(RecipeId.new('practice_pyrokinetic_thermogenesis'))
   return true
 end
-C['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_EARTHSHAKER'] = function(you, npc, ctx)
+C['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_COINSHOT'] = function(you, npc, ctx)
   ctx = ctx or {}
-  return (you:has_trait(U.mid('TELEKINETIC')) and (m.spell_level(you, 'telekinetic_earthshaker') >= 0))
+  return (you:has_trait(U.mid('TELEKINETIC')) and (m.spell_level(you, 'telekinetic_coinshot') >= 0))
 end
-M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_EARTHSHAKER'] = function(you, npc, ctx)
+M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_COINSHOT'] = function(you, npc, ctx)
   ctx = ctx or {}
-  if not C['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_EARTHSHAKER'](you, npc, ctx) then
+  if not C['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_COINSHOT'](you, npc, ctx) then
     return false
   end
-  you:learn_recipe(RecipeId.new('practice_telekinetic_earthshaker'))
-  return true
-end
-C['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_EXPLOSION'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return (you:has_trait(U.mid('TELEKINETIC')) and (m.spell_level(you, 'telekinetic_explosion') >= 0))
-end
-M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_EXPLOSION'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  if not C['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_EXPLOSION'](you, npc, ctx) then
-    return false
-  end
-  you:learn_recipe(RecipeId.new('practice_telekinetic_explosion'))
-  return true
-end
-C['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_HAMMER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return (you:has_trait(U.mid('TELEKINETIC')) and (m.spell_level(you, 'telekinetic_hammer') >= 0))
-end
-M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_HAMMER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  if not C['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_HAMMER'](you, npc, ctx) then
-    return false
-  end
-  you:learn_recipe(RecipeId.new('practice_telekinetic_hammer'))
+  you:learn_recipe(RecipeId.new('practice_telekinetic_coinshot'))
   return true
 end
 C['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_LEVITATION'] = function(you, npc, ctx)
@@ -14373,72 +14343,6 @@ M['EOC_PRACTICE_TELEKIN_BARRIER_LEARNING'] = function(you, npc, ctx)
   M['EOC_PRACTICE_PSIONICS_FINAL_LEARNING_CHECK'](you, npc, ctx)
   return true
 end
-C['EOC_PRACTICE_TELEKIN_BLAST'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return you:has_trait(U.mid('TELEKINETIC'))
-end
-M['EOC_PRACTICE_TELEKIN_BLAST'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  if not C['EOC_PRACTICE_TELEKIN_BLAST'](you, npc, ctx) then
-    return false
-  end
-  V.usets(you, 'latest_studied_power_name', 'telekinetic_explosion')
-  M['EOC_PSI_STUDYING_TELEKIN_POWER_SETUP'](you, npc, ctx)
-  if (m.spell_level(you, 'telekinetic_explosion') >= 1) then
-    M['EOC_PSI_STUDYING_POWER_BEGIN'](you, npc, ctx)
-    M['EOC_PSI_STUDYING_POWER_SIDE_EFFECTS'](you, npc, ctx)
-  else
-    M['EOC_PSI_STUDYING_POWER_INITIAL_SETUP'](you, npc, ctx)
-    M['EOC_PSI_PRACTICE_FOCUS_MOD'](you, npc, ctx)
-    util.queue_eoc(function(y) M['EOC_PRACTICE_TELEKIN_BLAST_LEARNING'](y, npc, ctx) end, you, U.rng(J.learn_new_power_lower_time_bound(you, npc, ctx, V.uget(you, 'latest_studied_power_difficulty')), J.learn_new_power_upper_time_bound(you, npc, ctx, V.uget(you, 'latest_studied_power_difficulty'))))
-  end
-  return true
-end
-C['EOC_PRACTICE_TELEKIN_BLAST_LEARNING'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return (('telekinetic_explosion' == V.ustr(you, 'latest_studied_power_name')) and U.test_eoc(C, 'EOC_CONDITION_PSI_REQUIRED_FOR_LEARNING_NEW_POWER', you, npc, ctx))
-end
-M['EOC_PRACTICE_TELEKIN_BLAST_LEARNING'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  if not C['EOC_PRACTICE_TELEKIN_BLAST_LEARNING'](you, npc, ctx) then
-    return false
-  end
-  M['EOC_PRACTICE_PSIONICS_FINAL_LEARNING_CHECK'](you, npc, ctx)
-  return true
-end
-C['EOC_PRACTICE_TELEKIN_EARTHSHAKER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return you:has_trait(U.mid('TELEKINETIC'))
-end
-M['EOC_PRACTICE_TELEKIN_EARTHSHAKER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  if not C['EOC_PRACTICE_TELEKIN_EARTHSHAKER'](you, npc, ctx) then
-    return false
-  end
-  V.usets(you, 'latest_studied_power_name', 'telekinetic_earthshaker')
-  M['EOC_PSI_STUDYING_TELEKIN_POWER_SETUP'](you, npc, ctx)
-  if (m.spell_level(you, 'telekinetic_earthshaker') >= 1) then
-    M['EOC_PSI_STUDYING_POWER_BEGIN'](you, npc, ctx)
-    M['EOC_PSI_STUDYING_POWER_SIDE_EFFECTS'](you, npc, ctx)
-  else
-    M['EOC_PSI_STUDYING_POWER_INITIAL_SETUP'](you, npc, ctx)
-    M['EOC_PSI_PRACTICE_FOCUS_MOD'](you, npc, ctx)
-    util.queue_eoc(function(y) M['EOC_PRACTICE_TELEKIN_EARTHSHAKER_LEARNING'](y, npc, ctx) end, you, U.rng(J.learn_new_power_lower_time_bound(you, npc, ctx, V.uget(you, 'latest_studied_power_difficulty')), J.learn_new_power_upper_time_bound(you, npc, ctx, V.uget(you, 'latest_studied_power_difficulty'))))
-  end
-  return true
-end
-C['EOC_PRACTICE_TELEKIN_EARTHSHAKER_LEARNING'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return (('telekinetic_earthshaker' == V.ustr(you, 'latest_studied_power_name')) and U.test_eoc(C, 'EOC_CONDITION_PSI_REQUIRED_FOR_LEARNING_NEW_POWER', you, npc, ctx))
-end
-M['EOC_PRACTICE_TELEKIN_EARTHSHAKER_LEARNING'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  if not C['EOC_PRACTICE_TELEKIN_EARTHSHAKER_LEARNING'](you, npc, ctx) then
-    return false
-  end
-  M['EOC_PRACTICE_PSIONICS_FINAL_LEARNING_CHECK'](you, npc, ctx)
-  return true
-end
 C['EOC_PRACTICE_TELEKIN_ENHANCE_STRENGTH'] = function(you, npc, ctx)
   ctx = ctx or {}
   return you:has_trait(U.mid('TELEKINETIC'))
@@ -14565,34 +14469,34 @@ M['EOC_PRACTICE_TELEKIN_LIFTING_FIELD_LEARNING'] = function(you, npc, ctx)
   M['EOC_PRACTICE_PSIONICS_FINAL_LEARNING_CHECK'](you, npc, ctx)
   return true
 end
-C['EOC_PRACTICE_TELEKIN_MINDHAMMER'] = function(you, npc, ctx)
+C['EOC_PRACTICE_TELEKIN_COINSHOT'] = function(you, npc, ctx)
   ctx = ctx or {}
   return you:has_trait(U.mid('TELEKINETIC'))
 end
-M['EOC_PRACTICE_TELEKIN_MINDHAMMER'] = function(you, npc, ctx)
+M['EOC_PRACTICE_TELEKIN_COINSHOT'] = function(you, npc, ctx)
   ctx = ctx or {}
-  if not C['EOC_PRACTICE_TELEKIN_MINDHAMMER'](you, npc, ctx) then
+  if not C['EOC_PRACTICE_TELEKIN_COINSHOT'](you, npc, ctx) then
     return false
   end
-  V.usets(you, 'latest_studied_power_name', 'telekinetic_hammer')
+  V.usets(you, 'latest_studied_power_name', 'telekinetic_coinshot')
   M['EOC_PSI_STUDYING_TELEKIN_POWER_SETUP'](you, npc, ctx)
-  if (m.spell_level(you, 'telekinetic_hammer') >= 1) then
+  if (m.spell_level(you, 'telekinetic_coinshot') >= 1) then
     M['EOC_PSI_STUDYING_POWER_BEGIN'](you, npc, ctx)
     M['EOC_PSI_STUDYING_POWER_SIDE_EFFECTS'](you, npc, ctx)
   else
     M['EOC_PSI_STUDYING_POWER_INITIAL_SETUP'](you, npc, ctx)
     M['EOC_PSI_PRACTICE_FOCUS_MOD'](you, npc, ctx)
-    util.queue_eoc(function(y) M['EOC_PRACTICE_TELEKIN_MINDHAMMER_LEARNING'](y, npc, ctx) end, you, U.rng(J.learn_new_power_lower_time_bound(you, npc, ctx, V.uget(you, 'latest_studied_power_difficulty')), J.learn_new_power_upper_time_bound(you, npc, ctx, V.uget(you, 'latest_studied_power_difficulty'))))
+    util.queue_eoc(function(y) M['EOC_PRACTICE_TELEKIN_COINSHOT_LEARNING'](y, npc, ctx) end, you, U.rng(J.learn_new_power_lower_time_bound(you, npc, ctx, V.uget(you, 'latest_studied_power_difficulty')), J.learn_new_power_upper_time_bound(you, npc, ctx, V.uget(you, 'latest_studied_power_difficulty'))))
   end
   return true
 end
-C['EOC_PRACTICE_TELEKIN_MINDHAMMER_LEARNING'] = function(you, npc, ctx)
+C['EOC_PRACTICE_TELEKIN_COINSHOT_LEARNING'] = function(you, npc, ctx)
   ctx = ctx or {}
-  return (('telekinetic_hammer' == V.ustr(you, 'latest_studied_power_name')) and U.test_eoc(C, 'EOC_CONDITION_PSI_REQUIRED_FOR_LEARNING_NEW_POWER', you, npc, ctx))
+  return (('telekinetic_coinshot' == V.ustr(you, 'latest_studied_power_name')) and U.test_eoc(C, 'EOC_CONDITION_PSI_REQUIRED_FOR_LEARNING_NEW_POWER', you, npc, ctx))
 end
-M['EOC_PRACTICE_TELEKIN_MINDHAMMER_LEARNING'] = function(you, npc, ctx)
+M['EOC_PRACTICE_TELEKIN_COINSHOT_LEARNING'] = function(you, npc, ctx)
   ctx = ctx or {}
-  if not C['EOC_PRACTICE_TELEKIN_MINDHAMMER_LEARNING'](you, npc, ctx) then
+  if not C['EOC_PRACTICE_TELEKIN_COINSHOT_LEARNING'](you, npc, ctx) then
     return false
   end
   M['EOC_PRACTICE_PSIONICS_FINAL_LEARNING_CHECK'](you, npc, ctx)
@@ -19739,13 +19643,11 @@ M['EOC_TEACH_TELEKIN_CONTEMPLATE_RECIPES'] = function(you, npc, ctx)
   M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_WAVE'](you, npc, ctx)
   M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_LIFTING_FIELD'](you, npc, ctx)
   M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_STRENGTH'](you, npc, ctx)
-  M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_HAMMER'](you, npc, ctx)
+  M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_COINSHOT'](you, npc, ctx)
   M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_VEHICLE_LIFT'](you, npc, ctx)
   M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_SHIELD'](you, npc, ctx)
-  M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_EXPLOSION'](you, npc, ctx)
   M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_LEVITATION'](you, npc, ctx)
   -- dropped EOC EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_AEGIS (power cut from port)
-  M['EOC_CHECK_GAMEBEGIN_TELEKIN_RECIPE_EARTHSHAKER'](you, npc, ctx)
   return true
 end
 C['EOC_TEACH_TELEPATH_CONTEMPLATE_RECIPES'] = function(you, npc, ctx)
@@ -20113,46 +20015,18 @@ M['EOC_TELEKIN_CRYSTAL_DRAINING'] = function(you, npc, ctx)
   U.give_item(you, 'matrix_crystal_drained', U.round(1))
   return true
 end
-C['EOC_TELEKIN_LEARNING_EARTHSHAKER'] = function(you, npc, ctx)
+C['EOC_TELEKIN_LEARNING_COINSHOT'] = function(you, npc, ctx)
   ctx = ctx or {}
-  return (you:has_trait(U.mid('TELEKINETIC')) and (V.uget(you, 'psi_learning_counter') == 1) and (U.test_eoc(C, 'EOC_CONDITION_ODDS_OF_RANDOM_TIER_THREE_POWER_INSIGHT', you, npc, ctx) or (((m.spell_level(you, 'telekinetic_explosion') >= 8) or (m.spell_level(you, 'telekinetic_wave') >= 13)) and ((m.spell_level(you, 'telekinetic_move_large_weight') >= 5) or (m.spell_level(you, 'telekinetic_hammer') >= 9)))) and U.test_eoc(C, 'EOC_PSI_LEARNING_BANNED_EFFECTS', you, npc, ctx) and (m.spell_level(you, 'telekinetic_earthshaker') <= 0) and (not you:knows_recipe(RecipeId.new('practice_telekinetic_earthshaker'))))
+  return (you:has_trait(U.mid('TELEKINETIC')) and (V.uget(you, 'psi_learning_counter') == 1) and (U.test_eoc(C, 'EOC_CONDITION_ODDS_OF_RANDOM_TIER_TWO_POWER_INSIGHT', you, npc, ctx) or (((m.spell_level(you, 'telekinetic_wave') >= 4) or (m.spell_level(you, 'telekinetic_push') >= 8)) and (m.spell_level(you, 'telekinetic_slam_down') >= 6))) and U.test_eoc(C, 'EOC_PSI_LEARNING_BANNED_EFFECTS', you, npc, ctx) and (m.spell_level(you, 'telekinetic_coinshot') <= 0) and (not you:knows_recipe(RecipeId.new('practice_telekinetic_coinshot'))))
 end
-M['EOC_TELEKIN_LEARNING_EARTHSHAKER'] = function(you, npc, ctx)
+M['EOC_TELEKIN_LEARNING_COINSHOT'] = function(you, npc, ctx)
   ctx = ctx or {}
-  if not C['EOC_TELEKIN_LEARNING_EARTHSHAKER'](you, npc, ctx) then
+  if not C['EOC_TELEKIN_LEARNING_COINSHOT'](you, npc, ctx) then
     return false
   end
   V.uset(you, 'psi_learning_counter', 0)
-  you:learn_recipe(RecipeId.new('practice_telekinetic_earthshaker'))
-  U.msg(you, 'Use of your powers has led to an insight.  You could grab the very earth with your powers, shaking it and causing a minor local earthquake, if you can figure out the proper technique.', MsgType.neutral, ctx)
-  return true
-end
-C['EOC_TELEKIN_LEARNING_EXPLOSION'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return (you:has_trait(U.mid('TELEKINETIC')) and (V.uget(you, 'psi_learning_counter') == 1) and (U.test_eoc(C, 'EOC_CONDITION_ODDS_OF_RANDOM_TIER_THREE_POWER_INSIGHT', you, npc, ctx) or (((m.spell_level(you, 'telekinetic_slam_down') >= 12) or (m.spell_level(you, 'telekinetic_hammer') >= 7)) and ((m.spell_level(you, 'telekinetic_push') >= 10) or (m.spell_level(you, 'telekinetic_pull') >= 10)))) and U.test_eoc(C, 'EOC_PSI_LEARNING_BANNED_EFFECTS', you, npc, ctx) and (m.spell_level(you, 'telekinetic_explosion') <= 0) and (not you:knows_recipe(RecipeId.new('practice_telekinetic_explosion'))))
-end
-M['EOC_TELEKIN_LEARNING_EXPLOSION'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  if not C['EOC_TELEKIN_LEARNING_EXPLOSION'](you, npc, ctx) then
-    return false
-  end
-  V.uset(you, 'psi_learning_counter', 0)
-  you:learn_recipe(RecipeId.new('practice_telekinetic_explosion'))
-  U.msg(you, 'Use of your powers has led to an insight.  Rather than striking a single point, you could create an explosion of telekinetic force, damaging an entire area, if you can figure out the proper technique.', MsgType.neutral, ctx)
-  return true
-end
-C['EOC_TELEKIN_LEARNING_HAMMER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  return (you:has_trait(U.mid('TELEKINETIC')) and (V.uget(you, 'psi_learning_counter') == 1) and (U.test_eoc(C, 'EOC_CONDITION_ODDS_OF_RANDOM_TIER_TWO_POWER_INSIGHT', you, npc, ctx) or (((m.spell_level(you, 'telekinetic_wave') >= 4) or (m.spell_level(you, 'telekinetic_push') >= 8)) and (m.spell_level(you, 'telekinetic_slam_down') >= 6))) and U.test_eoc(C, 'EOC_PSI_LEARNING_BANNED_EFFECTS', you, npc, ctx) and (m.spell_level(you, 'telekinetic_hammer') <= 0) and (not you:knows_recipe(RecipeId.new('practice_telekinetic_hammer'))))
-end
-M['EOC_TELEKIN_LEARNING_HAMMER'] = function(you, npc, ctx)
-  ctx = ctx or {}
-  if not C['EOC_TELEKIN_LEARNING_HAMMER'](you, npc, ctx) then
-    return false
-  end
-  V.uset(you, 'psi_learning_counter', 0)
-  you:learn_recipe(RecipeId.new('practice_telekinetic_hammer'))
-  U.msg(you, 'Use of your powers has led to an insight.  You could concentrate your application of force into a blunt instrument, shattering bones and splintering furniture, if you can figure out the proper technique.', MsgType.neutral, ctx)
+  you:learn_recipe(RecipeId.new('practice_telekinetic_coinshot'))
+  U.msg(you, 'Use of your powers has led to an insight.  You could put all of your force behind one small object and launch it like a bullet, if you can figure out the proper technique.', MsgType.neutral, ctx)
   return true
 end
 C['EOC_TELEKIN_LEARNING_LEVITATION'] = function(you, npc, ctx)

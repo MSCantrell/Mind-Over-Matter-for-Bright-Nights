@@ -124,15 +124,13 @@ graph TD
 
 *Move matter by will alone: shove, crush, shield, and take to the air.*
 
-**17** powers · **3** known at start · **14** trainable
+**15** powers · **3** known at start · **12** trainable
 
 **Foundations:** Far Hand · Force Shove · No Go Zone (C)
 
 ```mermaid
 graph TD
-  n_telekinetic_earthshaker["Earthshaker"]:::apex
-  n_telekinetic_explosion["Wrecking Ball"]:::power
-  n_telekinetic_hammer["Mindhammer"]:::power
+  n_telekinetic_coinshot["Coinshot ◆"]:::power
   n_telekinetic_levitation["Levitation (C)"]:::power
   n_telekinetic_lifting_field["Lifting Field (C)"]:::power
   n_telekinetic_momentum["Momentum Alteration (C)"]:::power
@@ -147,17 +145,9 @@ graph TD
   n_telekinetic_strength["Enhance Strength (C)"]:::power
   n_telekinetic_vehicle_lift["Lift Vehicle (C)"]:::power
   n_telekinetic_wave["Wave of Force"]:::power
-  n_telekinetic_explosion -.->|L8| n_telekinetic_earthshaker
-  n_telekinetic_hammer -.->|L9| n_telekinetic_earthshaker
-  n_telekinetic_wave -.->|L13| n_telekinetic_earthshaker
-  n_telekinetic_move_large_weight -.->|L5| n_telekinetic_earthshaker
-  n_telekinetic_push -.->|L10| n_telekinetic_explosion
-  n_telekinetic_slam_down -.->|L12| n_telekinetic_explosion
-  n_telekinetic_hammer -.->|L7| n_telekinetic_explosion
-  n_telekinetic_pull -.->|L10| n_telekinetic_explosion
-  n_telekinetic_push -.->|L8| n_telekinetic_hammer
-  n_telekinetic_slam_down -->|L6| n_telekinetic_hammer
-  n_telekinetic_wave -.->|L4| n_telekinetic_hammer
+  n_telekinetic_push -.->|L8| n_telekinetic_coinshot
+  n_telekinetic_slam_down -->|L6| n_telekinetic_coinshot
+  n_telekinetic_wave -.->|L4| n_telekinetic_coinshot
   n_telekinetic_slowfall -->|L9| n_telekinetic_levitation
   n_telekinetic_push -.->|L12| n_telekinetic_levitation
   n_telekinetic_pull -.->|L7| n_telekinetic_lifting_field

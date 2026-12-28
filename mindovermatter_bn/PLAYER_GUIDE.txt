@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.22-K
+                    Written against mod version 2026.12.28
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -106,7 +106,8 @@ AWAKENING MID-GAME
 
   Crystals are the only way to open a new school. A psion NPC asked "Can you
   teach me anything?" will only offer powers from schools you already have:
-  a teacher can widen a path you walk, not open a new one.
+  a teacher can widen a path you walk, not open a new one. The best teachers
+  are at the Psionic Alliance's quarry (section 11).
 
 
 ===============================================================================
@@ -136,9 +137,9 @@ INTELLIGENCE SCALES ALMOST EVERYTHING
     * -10% casting time.
   Int below 8 works the same way in reverse. So at Int 12 a power hits 40%
   harder and costs 40% less than the numbers in Section 8. At Int 6 it hits
-  20% softer and costs 20% more. A few capstones cost MORE than a full
-  Stamina bar at Int 8 (Crucible, Earthshaker), so you need extra Int, or
-  levels, before you can cast them at all.
+  20% softer and costs 20% more. A few powers (Crucible, for one) cost MORE
+  than a full Stamina bar at Int 8, so you need extra Int, or levels, before
+  you can cast them at all.
 
 POWER BOOSTS
   Some conditions cast your powers as if they were a few levels higher (never
@@ -788,8 +789,10 @@ of zombies will incinerate themselves below you.
   Enhance Strength (C)               Move heavy things, smash walls. +1
                                      Strength at first, +5 mastered.
                                      Combat cancels it.
-  Mindhammer                         A telekinetic fist on a target or small
-                                     area: 18 -> 36 damage, range 3 -> 16.
+  Coinshot*                          Launch an item you carry, or one lying
+                                     next to you, like a bullet. Pick the
+                                     item from a list, then the target. See
+                                     below.
   Lift Vehicle (C)                   Jack up a vehicle for repairs.
   Inertial Barrier (C)               A damage-absorbing shield. It takes a
                                      flat amount off every physical hit, on
@@ -812,16 +815,28 @@ of zombies will incinerate themselves below you.
                                      1 tile from 5; 50 + 50 out to 2 tiles
                                      from 10. Uses 4 scrap metal per cast.
                                      You and your allies can walk over it.
-  Wrecking Ball                      Shatter terrain and whatever's in it:
-                                     22 -> 67 damage, radius 2 -> 6, range
-                                     4 -> 17.
   Levitation (C)                     Cross open air; descend safely.
   Megakinesis       [capstone]       Hurl huge weights, including people,
                                      as far as your power reaches; aimed
                                      like Force Shove. Can splat a hulk.
-  Earthshaker       [capstone]       Topple buildings and knock everyone down.
-                                     Radius 5 -> 17. Costs more than a full
-                                     bar at Int 8 (see Section 3).
+
+COINSHOT: WHAT HITS HARD
+  The list shows each item's weight, volume, range, and damage for a solid
+  hit, before armor. A graze does far less; dead center does half again as
+  much. The first three rows sort the list, and it remembers your choice.
+  * Damage comes from speed, weight and DENSITY. A cannonball hurts more than
+    a microwave oven. Your level and Int set how hard you push.
+  * Light things fly fast and far (60 tiles at most), heavy things slowly.
+    Things too heavy for you yet are greyed out at the bottom.
+  * Blades and points add their edge and pierce some armor.
+  * (glass) shatters: weak, and the item is gone. (soft) hardly hurts.
+  * Aim improves with level and Int. Big, slow targets are easier to hit; a
+    miss keeps going and can hit something behind.
+  * A hard enough shot goes through a creature, a door or a wall and on to
+    whatever is behind. Aimed at bare ground, it lands there.
+  * Most things can be picked up and launched again.
+  * You can't launch what you're wearing or holding, what's inside another
+    item, or what belongs to someone else.
 
   >> TIPS:
 Far Hand grabs all the loot on one tile and brings it to you. This can be a
@@ -830,10 +845,10 @@ of the crowd. The loot has to fly to you, though: it can't come through walls,
 closed doors, glass or a solid floor, or out of a closed safe or crate. Open
 windows, fences, bars and holes in the floor are fine.
 
-Mindhammer, Wrecking Ball, and Earthshaker can break doors and walls so you
-can get into buildings.
+Coinshot something heavy at a door or wall to get into a building.
 
-Wrecking Ball hits a crowd like a grenade.
+A stack of throwing knives or a few rocks is all the ammunition a Coinshot
+needs early on.
 
 
 -------------------------------------------------------------------------------
@@ -1128,6 +1143,11 @@ They welcome awakened psions; the rest are told to behave.
   * Services are on cooldown PER PSION. More psions of a school means more
     help. The camp's original residents don't serve until you've brought home
     someone of their school.
+  * If you share a psion's school, ask "Can you teach me anything?" Lessons
+    don't need a rescue first. Everyone starts with the powers behind their
+    service, then works through the rest of their school, easiest first. The
+    residents know all of it by the end of the first autumn. People you
+    bring home start on the day they settle in, and take at least a season.
 
 ===============================================================================
  12. TROUBLESHOOTING

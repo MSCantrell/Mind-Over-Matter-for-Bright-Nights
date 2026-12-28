@@ -15,13 +15,11 @@
       "practice_telekinetic_wave",
       "practice_telekinetic_lifting_field",
       "practice_telekinetic_strength",
-      "practice_telekinetic_hammer",
+      "practice_telekinetic_coinshot",
       "practice_telekinetic_vehicle_lift",
       "practice_telekinetic_shield",
-      "practice_telekinetic_explosion",
       "practice_telekinetic_levitation",
       "practice_telekinetic_move_large_weight",
-      "practice_telekinetic_earthshaker",
       "practice_telekinetic_nogozone",
       "practice_telekinetic_kinetic_trap"
     ],
@@ -387,8 +385,8 @@
   {
     "type": "recipe",
     "result": "practice",
-    "id_suffix": "telekinetic_hammer",
-    "nested_name": "contemplation: mindhammer",
+    "id_suffix": "telekinetic_coinshot",
+    "nested_name": "contemplation: coinshot",
     "time": "0 s",
     "tools": [
       [
@@ -424,7 +422,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to smash a small area with telekinetic force.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:telekinetic_hammer>",
+    "description": "Contemplate your powers and improve your ability to launch things like bullets.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:telekinetic_coinshot>",
     "difficulty": 0,
     "category": "CC_PRACTICE",
     "skill_used": "metaphysics"
@@ -522,51 +520,6 @@
   {
     "type": "recipe",
     "result": "practice",
-    "id_suffix": "telekinetic_explosion",
-    "nested_name": "contemplation: wrecking ball",
-    "time": "0 s",
-    "tools": [
-      [
-        [
-          "matrix_crystal_drained",
-          -1
-        ],
-        [
-          "black_nether_crystal_pseudo_tool",
-          -1
-        ],
-        [
-          "matrix_crystal_telekinesis",
-          -1
-        ]
-      ]
-    ],
-    "autolearn": false,
-    "components": [
-      [
-        [
-          "matrix_crystal_telekin_dust",
-          1
-        ]
-      ]
-    ],
-    "subcategory": "CSC_PRACTICE_METAPHYSICS",
-    "flags": [
-      "SECRET",
-      "BLIND_EASY",
-      "NO_MANIP",
-      "AFFECTED_BY_PAIN",
-      "NO_BENCH",
-      "NO_ENCHANTMENT"
-    ],
-    "description": "Contemplate your powers and improve your manifestation of telekinetic explosions.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:telekinetic_explosion>",
-    "difficulty": 0,
-    "category": "CC_PRACTICE",
-    "skill_used": "metaphysics"
-  },
-  {
-    "type": "recipe",
-    "result": "practice",
     "id_suffix": "telekinetic_levitation",
     "nested_name": "contemplation: levitation",
     "time": "0 s",
@@ -650,51 +603,6 @@
       "NO_ENCHANTMENT"
     ],
     "description": "Contemplate your powers and improve your ability to pick up and throw truly enormous creatures.\n\nPower Difficulty: 8\n\nCurrent Power Level: <u_spell_level:telekinetic_move_large_weight>",
-    "difficulty": 0,
-    "category": "CC_PRACTICE",
-    "skill_used": "metaphysics"
-  },
-  {
-    "type": "recipe",
-    "result": "practice",
-    "id_suffix": "telekinetic_earthshaker",
-    "nested_name": "contemplation: earthshaker",
-    "time": "0 s",
-    "tools": [
-      [
-        [
-          "matrix_crystal_drained",
-          -1
-        ],
-        [
-          "black_nether_crystal_pseudo_tool",
-          -1
-        ],
-        [
-          "matrix_crystal_telekinesis",
-          -1
-        ]
-      ]
-    ],
-    "autolearn": false,
-    "components": [
-      [
-        [
-          "matrix_crystal_telekin_dust",
-          1
-        ]
-      ]
-    ],
-    "subcategory": "CSC_PRACTICE_METAPHYSICS",
-    "flags": [
-      "SECRET",
-      "BLIND_EASY",
-      "NO_MANIP",
-      "AFFECTED_BY_PAIN",
-      "NO_BENCH",
-      "NO_ENCHANTMENT"
-    ],
-    "description": "Contemplate your powers and improve your ability to grip the very earth and shake it.\n\nPower Difficulty: 10\n\nCurrent Power Level: <u_spell_level:telekinetic_earthshaker>",
     "difficulty": 0,
     "category": "CC_PRACTICE",
     "skill_used": "metaphysics"

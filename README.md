@@ -1,6 +1,6 @@
 # Mind Over Matter (BN)
 
-Psionics for **Cataclysm: Bright Nights** — eight psychic power paths and 138 powers that
+Psionics for **Cataclysm: Bright Nights** — eight psychic power paths and 136 powers that
 unlock through use rather than study.
 
 This is a Lua-based port of [Mind Over Matter](https://github.com/CleverRaven/Cataclysm-DDA/tree/master/data/mods/MindOverMatter)
@@ -93,12 +93,12 @@ grind is removed here — see [Fork changes](#fork-changes-deliberate-difference
 | **Electrokinesis** | 16 | 3 | Electricity — shocks, charging batteries, short-circuiting machines |
 | **Photokinesis** | 20 | 2 | Light — illumination, blinding glare, invisibility |
 | **Pyrokinesis** | 15 | 2 | Fire and heat — ignition, heat immunity, lava, boiling a target from within |
-| **Telekinesis** | 17 | 3 | Force at a distance — pulling, hurling, barriers, collapsing structures |
+| **Telekinesis** | 15 | 3 | Force at a distance — pulling, hurling, barriers, launching items like bullets |
 | **Telepathy** | 13 | 2 | Mind — persuasion, concealment, charming creatures, linking allies |
 | **Teleportation** | 20 | 4 | Moving without crossing the distance — escapes, long jumps, banishment |
 
-**138 powers** in total: 24 are foundations you get the moment you take up a school, and
-the remaining **114** unlock through play. Plus **psychic knacks** — talents that start at level 6 and
+**136 powers** in total: 24 are foundations you get the moment you take up a school, and
+the remaining **112** unlock through play. Plus **psychic knacks** — talents that start at level 6 and
 don't advance any further. *(Vitakinesis merged into Biokinesis 2026-08-07 — BN makes
 healing hard enough to come by that a standalone healer path read as underpowered; 5 of
 its powers, including Anabolic Rejuvenation, moved into Biokinesis instead.)*

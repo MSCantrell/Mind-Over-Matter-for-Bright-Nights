@@ -2334,7 +2334,7 @@
         "level": 10
       },
       {
-        "id": "telekinetic_hammer",
+        "id": "telekinetic_coinshot",
         "level": 6
       },
       {
@@ -2382,7 +2382,7 @@
     "type": "profession",
     "id": "late_telekinetic",
     "name": "Ascended Telekinetic",
-    "description": "Something happened during the storms that raged during the Cataclysm, and now you can do things that would have once seemed impossible.  One ton cars lift off the ground with merely a thought, bullets bounce off the air before they hit you, and you can smash whole groups of zombies to paste in seconds.  You can even fly from rooftop to rooftop, preventing gravity from affecting you by sheer force of will.",
+    "description": "Something happened during the storms that raged during the Cataclysm, and now you can do things that would have once seemed impossible.  One ton cars lift off the ground with merely a thought, bullets bounce off the air before they hit you, and you can put a cannonball through a zombie from across the street.  You can even fly from rooftop to rooftop, preventing gravity from affecting you by sheer force of will.",
     "points": 9,
     "traits": [
       "TELEKINETIC",
@@ -2428,7 +2428,7 @@
         "level": 5
       },
       {
-        "id": "telekinetic_hammer",
+        "id": "telekinetic_coinshot",
         "level": 8
       },
       {
@@ -2438,10 +2438,6 @@
       {
         "id": "telekinetic_shield",
         "level": 7
-      },
-      {
-        "id": "telekinetic_explosion",
-        "level": 6
       },
       {
         "id": "telekinetic_levitation",

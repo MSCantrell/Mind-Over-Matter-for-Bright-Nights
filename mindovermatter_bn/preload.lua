@@ -131,6 +131,11 @@ game.add_hook("on_dialogue_start", function(params)
   pcall(function()
     if mod.mission_fail then mod.mission_fail.on_dialogue_start(params) end
   end)
+  -- Quarry psions learn their school over time (lua/mom_psi_study.lua).  Before
+  -- the teaching gate, which looks at what the NPC knows.
+  pcall(function()
+    if mod.psi_study then mod.psi_study.on_dialogue_start(params) end
+  end)
   -- Teaching gate (lua/mom_teach_gate.lua): block spells from schools
   -- you lack so "Can you teach me anything?" can't open a new school.
   pcall(function()

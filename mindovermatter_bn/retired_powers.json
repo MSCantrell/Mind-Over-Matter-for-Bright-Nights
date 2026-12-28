@@ -1,0 +1,72 @@
+[
+  {
+    "//": "Save compatibility only, HAND-AUTHORED.  These three powers were cut 2026-12-27.  BN shows an error for every known spell or recipe a save names that no longer exists, so blank ones stay; lua/mom_coinshot.lua (migrate) swaps them for Coinshot on load.  Nothing grants them any more.",
+    "type": "SPELL",
+    "id": "telekinetic_hammer",
+    "name": "[Ψ]Mindhammer",
+    "description": "Retired power.",
+    "valid_targets": [
+      "self"
+    ],
+    "flags": [
+      "SILENT",
+      "NO_HANDS",
+      "NO_LEGS",
+      "NO_EXPLOSION_VFX"
+    ],
+    "effect": "target_attack",
+    "max_level": 15
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "telekinetic_hammer",
+    "obsolete": true
+  },
+  {
+    "type": "SPELL",
+    "id": "telekinetic_explosion",
+    "name": "[Ψ]Wrecking Ball",
+    "description": "Retired power.",
+    "valid_targets": [
+      "self"
+    ],
+    "flags": [
+      "SILENT",
+      "NO_HANDS",
+      "NO_LEGS",
+      "NO_EXPLOSION_VFX"
+    ],
+    "effect": "target_attack",
+    "max_level": 15
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "telekinetic_explosion",
+    "obsolete": true
+  },
+  {
+    "type": "SPELL",
+    "id": "telekinetic_earthshaker",
+    "name": "[Ψ]Earthshaker",
+    "description": "Retired power.",
+    "valid_targets": [
+      "self"
+    ],
+    "flags": [
+      "SILENT",
+      "NO_HANDS",
+      "NO_LEGS",
+      "NO_EXPLOSION_VFX"
+    ],
+    "effect": "target_attack",
+    "max_level": 15
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "telekinetic_earthshaker",
+    "obsolete": true
+  }
+]

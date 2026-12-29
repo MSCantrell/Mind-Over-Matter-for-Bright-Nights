@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.28
+                    Written against mod version 2026.12.28-C
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -215,9 +215,9 @@ ONGOING COSTS
 STOPPING
   Use the "Stop Concentrating" power to drop everything, or
   "Stop Concentrating (Individual)" to drop one. Its menu lists only the
-  powers you're actually holding, including No Go Zone and Circuit Sense,
-  and Sealed System while it's on. Stopping always works: pain and
-  nullification never block it.
+  powers you're actually holding, and Sealed System while it's on.
+  Stopping always works: pain and nullification never block it.
+  Dropping Phantom Legion, by either one, dismisses the illusions.
   Summoned tools tied to a concentration power (Hammerhand, the hacking
   interface, Banked Flames' fire, the radio) vanish when you stop holding
   it. That's intended.
@@ -816,6 +816,10 @@ of zombies will incinerate themselves below you.
                                      from 10. Uses 4 scrap metal per cast.
                                      You and your allies can walk over it.
   Levitation (C)                     Cross open air; descend safely.
+  Parallel Armament (C)*             Float more guns beside the one in your
+                                     hands; when you fire, they all fire.
+                                     1 extra gun at first, 8 at level 14.
+                                     See below.
   Megakinesis       [capstone]       Hurl huge weights, including people,
                                      as far as your power reaches; aimed
                                      like Force Shove. Can splat a hulk.
@@ -837,6 +841,27 @@ COINSHOT: WHAT HITS HARD
   * Most things can be picked up and launched again.
   * You can't launch what you're wearing or holding, what's inside another
     item, or what belongs to someone else.
+
+PARALLEL ARMAMENT: MANY GUNS, ONE AIM
+  Wield a gun, use the power, and tick off the guns to raise from the ones
+  you carry or that lie next to you. Then aim and fire as usual.
+  * When your shot hits, every floating gun's shot hits the same target; when
+    it misses, they all miss. A 3-round burst is 3 rounds from each gun.
+  * The message log gives each gun its own line, with the damage it did. A
+    burst is added up into one number per target.
+  * Each gun uses its own ammunition, and armor stops each bullet separately,
+    so a rack of pistols does little to a hulk.
+  * They stay in your inventory, weighing next to nothing. Reload them there
+    as usual. An empty one just clicks.
+  * Bows, launchers, flamethrowers and other sprayers don't work. Incendiary,
+    explosive and similar rounds only do their plain damage.
+  * Attachments on a floating gun don't count: no extra damage, and a
+    silencer won't keep it quiet. Eight guns are LOUD.
+  * The more guns, the more it wears on your concentration: 4 or more count
+    as holding two powers, 8 as three.
+  * It ends when you put away or swap the gun in your hands, use the power
+    again (free), or stop concentrating. Guns you have no room for drop at
+    your feet.
 
   >> TIPS:
 Far Hand grabs all the loot on one tile and brings it to you. This can be a

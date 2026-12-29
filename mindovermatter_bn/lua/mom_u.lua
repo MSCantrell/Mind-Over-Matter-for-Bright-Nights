@@ -2012,8 +2012,16 @@ return function(mod)
     end, 0)
   end
 
-  function U.monsters_nearby(who, ...)
-    return U.unported_num("u_monsters_nearby", "monsters_nearby")
+  -- Living monsters of one type in the loaded area.  Phantom Legion's upkeep is
+  -- the only caller; as a stub returning 0 it dropped the power after a second.
+  function U.monsters_nearby(who, type_id)
+    return guarded("monsters_nearby", function()
+      local n = 0
+      for _, mon in ipairs(gapi.get_all_monsters()) do
+        if mon:get_hp() > 0 and mon:get_type():str() == type_id then n = n + 1 end
+      end
+      return n
+    end, 0)
   end
 
   -- BN's Lua API has no binding to read a configured game option at all
@@ -2167,7 +2175,11 @@ return function(mod)
 
   function U.die(who)
     guarded("die", function()
-      who:die(nil)
+      -- BN binds no die(), so this always failed until 2026-12-28.  0 hp does it
+      -- for monsters (the engine buries them at the end of the turn); characters
+      -- are left alone, as they always have been.
+      local mon = who and who:is_monster() and who:as_monster()
+      if mon then mon:set_hp(0) end
       return true
     end, nil)
   end

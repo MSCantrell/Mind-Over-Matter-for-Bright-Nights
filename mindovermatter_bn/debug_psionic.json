@@ -452,6 +452,10 @@
         "level": 15
       },
       {
+        "id": "telekinetic_parallel_armament",
+        "level": 15
+      },
+      {
         "id": "telekinetic_pull",
         "level": 15
       },
@@ -1044,6 +1048,12 @@
             ]
           },
           {
+            "item": "lab_file_glass_anvil_item",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
             "item": "lab_file_matrix_research_item",
             "custom-flags": [
               "no_auto_equip"
@@ -1458,6 +1468,12 @@
             ]
           },
           {
+            "item": "mom_psi_scry_visor",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
             "item": "mom_pulse_rifle",
             "custom-flags": [
               "no_auto_equip"
@@ -1465,6 +1481,12 @@
           },
           {
             "item": "mom_pulse_rifle_prototype",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "mom_telepathic_ward",
             "custom-flags": [
               "no_auto_equip"
             ]
@@ -1722,6 +1744,18 @@
             ]
           },
           {
+            "item": "rnid_rifle",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "rnid_rifle_unattuned",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
             "item": "schematics_anchoring_crown",
             "custom-flags": [
               "no_auto_equip"
@@ -1783,6 +1817,12 @@
           },
           {
             "item": "schematics_reactant_liquid_base",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "schematics_rnid",
             "custom-flags": [
               "no_auto_equip"
             ]

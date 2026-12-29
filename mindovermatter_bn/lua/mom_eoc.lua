@@ -149,6 +149,17 @@ return function(mod)
     return you:has_effect(NOGO_EID)
   end
 
+  -- Parallel Armament (C): the rest is in mom_parallel.lua, whose effect-removed
+  -- handler gives the floating guns their weight back.
+  local PARALLEL_EID = EffectTypeId.new("effect_telekinetic_parallel_armament")
+  M.EOC_TELEKIN_REMOVE_PARALLEL_ARMAMENT = function(you)
+    if you:has_effect(PARALLEL_EID) then you:remove_effect(PARALLEL_EID) end
+    return true
+  end
+  mod.eoc_conds.EOC_TELEKIN_REMOVE_PARALLEL_ARMAMENT = function(you)
+    return you:has_effect(PARALLEL_EID)
+  end
+
   -- ==========================================================================
   -- [Ψ]Circuit Sense (C): ORIGINAL fork power (NOT upstream MoM).  A maintained
   -- Electrokinetic buff that raises effective Electronics skill by +3 while up
@@ -1802,6 +1813,7 @@ return function(mod)
   M.EOC_PRACTICE_ELECTROKIN_LIGHTNING_STRIKE = contemplate('electrokinetic_lightning_strike')
   M.EOC_PRACTICE_TELEKIN_NOGOZONE = contemplate('telekinetic_nogozone')
   M.EOC_PRACTICE_TELEKIN_KINETIC_TRAP = contemplate('telekinetic_kinetic_trap')
+  M.EOC_PRACTICE_TELEKIN_PARALLEL_ARMAMENT = contemplate('telekinetic_parallel_armament')
   M.EOC_PRACTICE_CLAIR_LOCATE_ITEMS = contemplate('clair_locate_items_thoroughly')
   M.EOC_PRACTICE_PYROKIN_PYROLYTIC_TRAP = contemplate('pyrokinetic_pyrolytic_trap')
   M.EOC_PRACTICE_VITAKIN_HEALTH = contemplate('vita_health_power')

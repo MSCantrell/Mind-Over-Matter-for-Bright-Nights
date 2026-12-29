@@ -708,5 +708,24 @@
         ]
       ]
     ]
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_telekinetic_parallel_armament",
+    "//": "Maintained buff.  EFFECT_LUA_ON_REMOVED -> lua/mom_parallel.lua gives the floating guns their weight and size back, however the power ends.",
+    "name": [
+      "Parallel Armament"
+    ],
+    "desc": [
+      "More guns float beside you, firing whenever the gun in your hands does."
+    ],
+    "apply_message": "",
+    "remove_message": "The floating guns settle back to you.",
+    "rating": "good",
+    "max_duration": "7 days",
+    "max_intensity": 1,
+    "flags": [
+      "EFFECT_LUA_ON_REMOVED"
+    ]
   }
 ]

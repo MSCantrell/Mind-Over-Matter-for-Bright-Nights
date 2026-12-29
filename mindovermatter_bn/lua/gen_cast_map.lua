@@ -163,6 +163,7 @@ return {
   ["telekinetic_momentum"] = { eoc = "EOC_TELEKIN_MOMENTUM_INITIATE", marker = "mom_cast_telekinetic_momentum", psionic = true, self = true, school = "TELEKINETIC", difficulty = 3, finish = "initiate", duration_moves = { min_duration = 9000, duration_increment = 1000.0, max_duration = 90000 } },
   ["telekinetic_move_large_weight"] = { eoc = "EOC_TELEKINETIC_MOVE_LARGE_WEIGHT_SELECTOR", marker = "mom_cast_telekinetic_move_large_weight", psionic = true, self = false, school = "TELEKINETIC", difficulty = 8, finish = "tag", duration_moves = nil },
   ["telekinetic_noise"] = { eoc = nil, marker = nil, psionic = true, self = false, school = "TELEKINETIC", difficulty = 2, finish = "tag", duration_moves = nil },
+  ["telekinetic_parallel_armament"] = { eoc = nil, marker = nil, psionic = true, self = false, school = "TELEKINETIC", difficulty = 7, finish = "tag", duration_moves = nil },
   ["telekinetic_pull"] = { eoc = "EOC_TELEKINETIC_FAR_HAND_SELECTOR", marker = "mom_cast_telekinetic_pull", psionic = true, self = true, school = "TELEKINETIC", difficulty = 1, finish = "initiate", duration_moves = nil },
   ["telekinetic_pull_knack"] = { eoc = "EOC_TELEKINETIC_FAR_HAND_SELECTOR", marker = "mom_cast_telekinetic_pull_knack", psionic = true, self = true, school = "PSYCHIC_KNACK", difficulty = 1, finish = "initiate", duration_moves = nil },
   ["telekinetic_pull_monster"] = { eoc = "EOC_MOM_MONSTER_TK_PULL", marker = "mom_cast_telekinetic_pull_monster", psionic = false, self = false, school = nil, difficulty = 0, finish = nil, duration_moves = nil },

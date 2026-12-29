@@ -4,7 +4,7 @@
     "//": "power ID exists for legacy reasons",
     "type": "SPELL",
     "name": "[\u03a8]Far Hand",
-    "description": "Pick up items at a distance or push them away from you.  Pulled items travel to you through the air, so walls, closed doors, glass, solid floors and sealed containers like locked safes stop them; open windows, fences, bars and holes in the floor don't.\n\nLevel 6 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\nLevel 5 leads to Kinetic Trap with Force Shove 5.\nLevel 8 leads to Lift Vehicle with Far Hand 8 + Slowfall 8 OR Enhance Strength 10.\nLevel 7 leads to Lifting Field with Lift Vehicle 3 OR Far Hand 7 + Momentum Alteration 5.\nLevel 15 leads to Megakinesis with Force Shove 15 + Momentum Alteration 10 OR Force Shove 15 + Lift Vehicle 6 OR Far Hand 15 + Momentum Alteration 10 OR Far Hand 15 + Lift Vehicle 6.\nLevel 5 leads to Momentum Alteration with Force Shove 5.",
+    "description": "Pick up items at a distance or push them away from you.  Pulled items travel to you through the air, so walls, closed doors, glass, solid floors and sealed containers like locked safes stop them; open windows, fences, bars and holes in the floor don't.\n\nLevel 6 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\nLevel 5 leads to Kinetic Trap with Force Shove 5.\nLevel 8 leads to Lift Vehicle with Far Hand 8 + Slowfall 8 OR Enhance Strength 10.\nLevel 7 leads to Lifting Field with Lift Vehicle 3 OR Far Hand 7 + Momentum Alteration 5.\nLevel 15 leads to Megakinesis with Force Shove 15 + Momentum Alteration 10 OR Force Shove 15 + Lift Vehicle 6 OR Far Hand 15 + Momentum Alteration 10 OR Far Hand 15 + Lift Vehicle 6.\nLevel 5 leads to Momentum Alteration with Force Shove 5.\nLevel 8 leads to Parallel Armament with Coinshot 6 + Far Hand 8 OR Coinshot 6 + Momentum Alteration 8.",
     "message": "",
     "valid_targets": [
       "self"
@@ -249,7 +249,7 @@
     "id": "telekinetic_momentum",
     "type": "SPELL",
     "name": "[\u03a8]Momentum Alteration (C)",
-    "description": "Edit the momentum of yourself and nearby objects to your benefit, slowing damaging force and slightly increasing your speed.\n\nThis power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.\n\nLevel 5 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\nLevel 10 leads to Inertial Barrier with Wave of Force 8.\nLevel 5 leads to Lifting Field with Lift Vehicle 3 OR Far Hand 7 + Momentum Alteration 5.\nLevel 10 leads to Megakinesis with Force Shove 15 + Momentum Alteration 10 OR Force Shove 15 + Lift Vehicle 6 OR Far Hand 15 + Momentum Alteration 10 OR Far Hand 15 + Lift Vehicle 6.\nLevel 6 leads to Slowfall.",
+    "description": "Edit the momentum of yourself and nearby objects to your benefit, slowing damaging force and slightly increasing your speed.\n\nThis power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.\n\nLevel 5 leads to Enhance Strength with Far Hand 6 + Momentum Alteration 5 OR Force Shove 6 + Momentum Alteration 5.\nLevel 10 leads to Inertial Barrier with Wave of Force 8.\nLevel 5 leads to Lifting Field with Lift Vehicle 3 OR Far Hand 7 + Momentum Alteration 5.\nLevel 10 leads to Megakinesis with Force Shove 15 + Momentum Alteration 10 OR Force Shove 15 + Lift Vehicle 6 OR Far Hand 15 + Momentum Alteration 10 OR Far Hand 15 + Lift Vehicle 6.\nLevel 8 leads to Parallel Armament with Coinshot 6 + Far Hand 8 OR Coinshot 6 + Momentum Alteration 8.\nLevel 6 leads to Slowfall.",
     "message": "",
     "valid_targets": [
       "self"
@@ -408,7 +408,7 @@
     "id": "telekinetic_coinshot",
     "type": "SPELL",
     "name": "[\u03a8]Coinshot",
-    "description": "Launch something you're carrying, or something lying within arm's reach, as a bullet.  You choose what to launch, then what to launch it at.\n\nThe harder you can push and the denser the thing is, the more it hurts: a cannonball beats a microwave oven, and at full strength even a spent casing stings.  Light things fly fast and far, heavy things slowly and not far, and anything past your strength won't go at all.  Blades and points pierce armor, glass shatters, and soft things hardly hurt.  Aim improves with the power's level and your Intelligence.  A hard enough shot carries on through what it hits, and breaks doors and walls.",
+    "description": "Launch something you're carrying, or something lying within arm's reach, as a bullet.  You choose what to launch, then what to launch it at.\n\nThe harder you can push and the denser the thing is, the more it hurts: a cannonball beats a microwave oven, and at full strength even a spent casing stings.  Light things fly fast and far, heavy things slowly and not far, and anything past your strength won't go at all.  Blades and points pierce armor, glass shatters, and soft things hardly hurt.  Aim improves with the power's level and your Intelligence.  A hard enough shot carries on through what it hits, and breaks doors and walls.\n\nLevel 6 leads to Parallel Armament with Coinshot 6 + Far Hand 8 OR Coinshot 6 + Momentum Alteration 8.",
     "message": "",
     "valid_targets": [
       "self"
@@ -591,5 +591,64 @@
     "max_duration": 100,
     "energy_source": "STAMINA",
     "scale_int": true
+  },
+  {
+    "id": "telekinetic_parallel_armament",
+    "type": "SPELL",
+    "name": "[Ψ]Parallel Armament (C)",
+    "description": "Raise more guns to float beside the one in your hands, all of them following its aim.  Fire, and they fire too: when your shot hits, theirs hit the same target, and when it misses they all miss.\n\nYou choose the guns from those you're carrying or that lie within arm's reach: one at first, up to eight at full strength.  Each uses its own ammunition and must be reloaded as usual.  While they float they weigh next to nothing.  Bows, launchers and sprayers can't be raised, or lead.\n\nPutting away or swapping the gun in your hands ends the power, as does casting it again.  The guns go back to being carried, and any you have no room for drop at your feet.\n\nThis power is maintained by concentration and may fail if concentration is interrupted.  The more guns you hold, the more of your concentration they take.",
+    "//": "ORIGINAL Bright Nights fork power (NOT in upstream MoM), 2026-12-28.  The spell itself does nothing: lua/mom_parallel.lua checks the wielded gun and asks for the others before the cast, and raises them after it.",
+    "message": "",
+    "valid_targets": [
+      "self"
+    ],
+    "spell_class": "TELEKINETIC",
+    "skill": "metaphysics",
+    "flags": [
+      "SILENT",
+      "NO_HANDS",
+      "NO_LEGS",
+      "NO_EXPLOSION_VFX"
+    ],
+    "difficulty": 7,
+    "max_level": 15,
+    "effect": "target_attack",
+    "base_energy_cost": 5000,
+    "final_energy_cost": 2750,
+    "energy_increment": -150.0,
+    "base_casting_time": 150,
+    "casting_time_increment": -7.5,
+    "final_casting_time": 50,
+    "energy_source": "STAMINA",
+    "scale_int": true
+  },
+  {
+    "id": "telekinetic_parallel_noise",
+    "type": "SPELL",
+    "name": {
+      "str": "[Ψ]Parallel Armament Noise",
+      "//~": "NO_I18N"
+    },
+    "description": {
+      "str": "The noise of the floating guns.",
+      "//~": "NO_I18N"
+    },
+    "//": "Internal, cast by lua/mom_parallel.lua at the level that matches how loud the volley is: 90 + 2 per level.",
+    "valid_targets": [
+      "self"
+    ],
+    "flags": [
+      "SILENT",
+      "NO_HANDS",
+      "NO_LEGS",
+      "NO_EXPLOSION_VFX"
+    ],
+    "effect": "noise",
+    "min_damage": 90,
+    "max_damage": 150,
+    "damage_increment": 2.0,
+    "max_level": 30,
+    "sound_type": "combat",
+    "sound_description": "a volley of gunfire!"
   }
 ]

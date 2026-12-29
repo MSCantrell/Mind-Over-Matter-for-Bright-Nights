@@ -159,6 +159,7 @@ return {
   ["telekinetic_move_large_weight"] = true,
   ["telekinetic_nogozone"] = true,
   ["telekinetic_noise"] = true,
+  ["telekinetic_parallel_armament"] = true,
   ["telekinetic_pull"] = true,
   ["telekinetic_pull_knack"] = true,
   ["telekinetic_push"] = true,

@@ -108,6 +108,10 @@ end)
 game.add_hook("on_creature_attacked_by_character", function(params)
   if mod.on_attacked_by_character then return mod.on_attacked_by_character(params) end
 end)
+-- Parallel Armament (lua/mom_parallel.lua) notes where your bullets land.
+game.add_hook("on_creature_attacked_by_character", function(params)
+  if mod.parallel then mod.parallel.on_hit(params) end
+end)
 
 -- Obscurity (lua/mom_obscurity.lua): hides you from affected creatures only,
 -- by making you invisible for just their turns.

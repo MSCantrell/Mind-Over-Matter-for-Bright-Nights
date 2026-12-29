@@ -24,7 +24,7 @@ Reading the trees:
 ## Disciplines
 
 - [Biokinesis](#biokinesis) — 20 powers
-- [Telekinesis](#telekinesis) — 17 powers
+- [Telekinesis](#telekinesis) — 18 powers
 - [Pyrokinesis](#pyrokinesis) — 15 powers
 - [Electrokinesis](#electrokinesis) — 16 powers
 - [Photokinesis](#photokinesis) — 20 powers
@@ -124,7 +124,7 @@ graph TD
 
 *Move matter by will alone: shove, crush, shield, and take to the air.*
 
-**15** powers · **3** known at start · **12** trainable
+**16** powers · **3** known at start · **13** trainable
 
 **Foundations:** Far Hand · Force Shove · No Go Zone (C)
 
@@ -137,6 +137,7 @@ graph TD
   n_telekinetic_move_large_weight["Megakinesis"]:::apex
   n_telekinetic_nogozone["No Go Zone (C)"]:::start
   n_telekinetic_noise["Noisemaker"]:::power
+  n_telekinetic_parallel_armament["Parallel Armament (C) ◆"]:::power
   n_telekinetic_pull["Far Hand"]:::start
   n_telekinetic_push["Force Shove"]:::start
   n_telekinetic_shield["Inertial Barrier (C)"]:::power
@@ -161,6 +162,9 @@ graph TD
   n_telekinetic_momentum -.->|L10| n_telekinetic_move_large_weight
   n_telekinetic_momentum -->|L10| n_telekinetic_shield
   n_telekinetic_wave -->|L8| n_telekinetic_shield
+  n_telekinetic_coinshot -->|L6| n_telekinetic_parallel_armament
+  n_telekinetic_pull -.->|L8| n_telekinetic_parallel_armament
+  n_telekinetic_momentum -.->|L8| n_telekinetic_parallel_armament
   n_telekinetic_noise -.->|L1| n_telekinetic_slam_down
   n_telekinetic_push -.->|L4| n_telekinetic_slam_down
   n_telekinetic_momentum -->|L6| n_telekinetic_slowfall

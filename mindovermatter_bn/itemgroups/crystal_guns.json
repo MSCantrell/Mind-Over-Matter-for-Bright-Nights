@@ -1,0 +1,18 @@
+[
+  {
+    "type": "item_group",
+    "subtype": "distribution",
+    "id": "schematics",
+    "//": "APPENDS to BN's science-lab schematics group, like itemgroups/rnid.json.",
+    "items": [
+      [
+        "schematics_atmospheric_discharge",
+        15
+      ],
+      [
+        "schematics_kinetic_displacement",
+        15
+      ]
+    ]
+  }
+]

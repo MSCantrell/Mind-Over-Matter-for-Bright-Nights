@@ -71,6 +71,18 @@
       {
         "item": "lab_file_glass_anvil_item",
         "prob": 2
+      },
+      {
+        "item": "lab_file_black_forest_item",
+        "prob": 2
+      },
+      {
+        "item": "lab_file_discharge_item",
+        "prob": 2
+      },
+      {
+        "item": "lab_file_displacement_item",
+        "prob": 2
       }
     ]
   },
@@ -121,6 +133,18 @@
       },
       {
         "item": "lab_file_glass_anvil_item",
+        "prob": 1
+      },
+      {
+        "item": "lab_file_black_forest_item",
+        "prob": 1
+      },
+      {
+        "item": "lab_file_discharge_item",
+        "prob": 1
+      },
+      {
+        "item": "lab_file_displacement_item",
         "prob": 1
       }
     ]

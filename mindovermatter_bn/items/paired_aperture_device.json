@@ -1,0 +1,145 @@
+[
+  {
+    "type": "ammo_effect",
+    "id": "MOM_APERTURE_SHOT",
+    "//": "See lua/mom_portal_gun.lua.",
+    "aoe": {
+      "field_type": "fd_mom_aperture_mark",
+      "intensity_min": 1,
+      "intensity_max": 1,
+      "radius": 0,
+      "chance": 100
+    }
+  },
+  {
+    "id": "paired_aperture_device",
+    "copy-from": "rifle_base",
+    "type": "GUN",
+    "//": "2026-12-30 user design.  Behavior is Lua (lua/mom_portal_gun.lua).  The modes only pick the portal's color.  NO_DAMAGE is REQUIRED or a 0-damage shot stops on the first empty tile; MOM_APERTURE_SHOT marks where it lands.",
+    "name": {
+      "str": "paired aperture device"
+    },
+    "description": "A blue matrix crystal cradled in a smooth white housing, with three prongs around the muzzle and a medium battery well in the grip.  Its two firing modes, blue and orange, each open a portal where the shot lands: on the floor, in midair, or under someone's feet.  Whatever steps into one portal comes out of the other.  Each color has only one portal, and both close if you leave the device behind or go too far away.  Fires silently, does no harm by itself, and uses 40 battery charges per shot.",
+    "looks_like": "laser_rifle",
+    "symbol": "(",
+    "color": "light_blue",
+    "weight": "2270 g",
+    "volume": "2500 ml",
+    "price": "9 kUSD",
+    "price_postapoc": "80 USD",
+    "material": [
+      "steel",
+      "glass"
+    ],
+    "weapon_category": [
+      "RIFLES"
+    ],
+    "bashing": 8,
+    "skill": "rifle",
+    "ammo": [
+      "battery"
+    ],
+    "magazines": [
+      [
+        "battery",
+        [
+          "medium_battery_cell",
+          "medium_plus_battery_cell",
+          "medium_disposable_cell",
+          "medium_atomic_battery_cell"
+        ]
+      ]
+    ],
+    "magazine_well": "250 ml",
+    "ammo_to_fire": 40,
+    "ranged_damage": {
+      "damage_type": "bash",
+      "amount": 0
+    },
+    "range": 24,
+    "dispersion": 60,
+    "loudness": -20,
+    "durability": 6,
+    "reload": 100,
+    "ammo_effects": [
+      "NO_DAMAGE",
+      "NO_PENETRATE_OBSTACLES",
+      "NO_ITEM_DAMAGE",
+      "NO_EMBED",
+      "NEVER_MISFIRES",
+      "NO_OVERSHOOT",
+      "MOM_APERTURE_SHOT"
+    ],
+    "valid_mod_locations": [
+      [
+        "sights",
+        1
+      ],
+      [
+        "grip",
+        1
+      ],
+      [
+        "rail",
+        1
+      ]
+    ],
+    "extend": {
+      "flags": [
+        "NEVER_JAMS",
+        "NON_FOULING"
+      ]
+    },
+    "modes": [
+      [
+        "DEFAULT",
+        "blue",
+        1
+      ],
+      [
+        "ORANGE",
+        "orange",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "schematics_paired_aperture",
+    "type": "BOOK",
+    "name": {
+      "str_sp": "paired aperture device schematics"
+    },
+    "description": "A binder of engineering drawings stamped with the XEDRA seal and the code name BLACK FOREST.  It details a handheld frame that drives a blue matrix crystal hard enough to fold two places together, one shot for each.  Someone has doodled a slice of cake on the cover.",
+    "copy-from": "schematics_generic",
+    "looks_like": "schematics_nursebot",
+    "required_level": 5,
+    "max_level": 5,
+    "intelligence": 10,
+    "time": "45 m",
+    "color": "light_blue",
+    "skill": "fabrication"
+  },
+  {
+    "type": "GENERIC",
+    "id": "lab_file_black_forest_item",
+    "name": {
+      "str": "report (BLACK FOREST)",
+      "str_pl": "copies of report (BLACK FOREST)"
+    },
+    "category": "books",
+    "description": "A folder of internal reports stamped BLACK FOREST.  Most of it is procedural boilerplate, but certain passages catch your eye…",
+    "snippet_category": "lab_file_black_forest",
+    "weight": "15 g",
+    "to_hit": -3,
+    "color": "white",
+    "symbol": ",",
+    "material": [
+      "paper"
+    ],
+    "volume": "50 ml",
+    "flags": [
+      "TRADER_AVOID"
+    ],
+    "copy-from": "file"
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "result": "atmospheric_discharge_device",
+    "type": "recipe",
+    "category": "CC_PSIONIC",
+    "subcategory": "CSC_PSIONIC_WEAPONS",
+    "skill_used": "fabrication",
+    "skills_required": [
+      "electronics",
+      3
+    ],
+    "difficulty": 5,
+    "time": "3 h",
+    "reversible": false,
+    "autolearn": [
+      [
+        "fabrication",
+        5
+      ],
+      [
+        "metaphysics",
+        15
+      ]
+    ],
+    "book_learn": [
+      [
+        "schematics_atmospheric_discharge",
+        5
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "using": [
+      [
+        "soldering_standard",
+        20
+      ]
+    ],
+    "components": [
+      [
+        [
+          "matrix_crystal_electrokinesis",
+          1
+        ]
+      ],
+      [
+        [
+          "gold_small",
+          50
+        ]
+      ],
+      [
+        [
+          "cable",
+          40
+        ]
+      ],
+      [
+        [
+          "power_supply",
+          2
+        ]
+      ],
+      [
+        [
+          "amplifier",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal_small",
+          4
+        ]
+      ]
+    ]
+  },
+  {
+    "result": "kinetic_displacement_device",
+    "type": "recipe",
+    "category": "CC_PSIONIC",
+    "subcategory": "CSC_PSIONIC_WEAPONS",
+    "skill_used": "fabrication",
+    "skills_required": [
+      "electronics",
+      3
+    ],
+    "difficulty": 5,
+    "time": "3 h",
+    "reversible": false,
+    "autolearn": [
+      [
+        "fabrication",
+        5
+      ],
+      [
+        "metaphysics",
+        15
+      ]
+    ],
+    "book_learn": [
+      [
+        "schematics_kinetic_displacement",
+        5
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "using": [
+      [
+        "soldering_standard",
+        20
+      ]
+    ],
+    "components": [
+      [
+        [
+          "matrix_crystal_telekinesis",
+          1
+        ]
+      ],
+      [
+        [
+          "gold_small",
+          50
+        ]
+      ],
+      [
+        [
+          "pipe",
+          2
+        ]
+      ],
+      [
+        [
+          "bearing",
+          20
+        ]
+      ],
+      [
+        [
+          "amplifier",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal_small",
+          6
+        ]
+      ]
+    ]
+  }
+]

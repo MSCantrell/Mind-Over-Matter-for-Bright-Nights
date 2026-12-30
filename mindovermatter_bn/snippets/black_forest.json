@@ -1,0 +1,24 @@
+[
+  {
+    "type": "snippet",
+    "category": "lab_file_black_forest",
+    "//": "2026-12-30: lore for the paired aperture device (items/paired_aperture_device.json).",
+    "text": [
+      {
+        "id": "lab_file_black_forest_01",
+        "name": "BLACK FOREST test log, day 12",
+        "text": "Trial 31.  Blue aperture on the floor of Chamber 4, orange on the floor of Chamber 9.  A tennis ball dropped into Chamber 4 arrived in Chamber 9 with no measurable delay, and rolled off to one side.\n\nTrial 32.  Second tennis ball.  Same result, different side.  We have stopped trying to predict which side.\n\nTrial 33.  Dr. Okonkwo's lunch.  Same result.  Dr. Okonkwo has asked that this not be repeated.\n\nTrial 34.  Technician Reyes, volunteer.  Arrived standing, in good spirits.  Reported a brief sense of being \"poured.\"  Stood on the exit for some time without being returned.  He came back as soon as he stepped off and on again, and then would not stop."
+      },
+      {
+        "id": "lab_file_black_forest_02",
+        "name": "BLACK FOREST incident report",
+        "text": "At 1420 a contained subject (approx. 190 kg, hostile) breached the inner door of Chamber 9.  The operator discharged the paired aperture device at the floor beneath it.\n\nThe other aperture was, at that time, still open eleven meters above the loading dock, where it had been left after the morning's trials.\n\nThe subject is no longer hostile.  The dock is closed until Thursday.\n\nThe operator has been reminded to close apertures at the end of a session, and has also been put forward for a commendation."
+      },
+      {
+        "id": "lab_file_black_forest_03",
+        "name": "memo: BLACK FOREST field unit guidance",
+        "text": "To: Facility Security Leads\nRe: paired aperture device (PAD)\n\n- The selector has two positions, blue and orange.  They are otherwise identical.  Please stop asking which one is the entrance.\n- Each unit maintains one aperture of each color.  A second shot in the same color moves it.\n- Apertures open on floors.  They do not open on walls or ceilings, however strongly you feel that they should.\n- Both apertures close if the device is carried out of range or left behind.\n- Personnel wearing dimensional anchors cannot pass.  This is what the anchor is for.\n- There will be a small reception with refreshments for the project team on Friday.  This is not a test.  There really will be cake."
+      }
+    ]
+  }
+]

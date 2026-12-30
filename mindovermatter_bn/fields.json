@@ -1140,5 +1140,55 @@
     "intensity_levels": [ { "name": "settling force" } ],
     "half_life": "6 seconds",
     "display_field": false
+  },
+  {
+    "id": "fd_mom_aperture_blue",
+    "type": "field_type",
+    "//": "Paired aperture device (lua/mom_portal_gun.lua repaints it every turn; the half-life clears it if the player leaves).",
+    "intensity_levels": [
+      {
+        "name": "blue portal",
+        "sym": "O",
+        "color": "light_blue",
+        "light_emitted": 6,
+        "light_color": "#4a9dff"
+      }
+    ],
+    "description_affix": "under",
+    "priority": 8,
+    "half_life": "5 seconds",
+    "phase": "plasma",
+    "display_items": true,
+    "display_field": true,
+    "looks_like": "fd_electricity"
+  },
+  {
+    "id": "fd_mom_aperture_orange",
+    "type": "field_type",
+    "//": "Paired aperture device (lua/mom_portal_gun.lua repaints it every turn; the half-life clears it if the player leaves).",
+    "intensity_levels": [
+      {
+        "name": "orange portal",
+        "sym": "O",
+        "color": "yellow",
+        "light_emitted": 6,
+        "light_color": "#ff9a3a"
+      }
+    ],
+    "description_affix": "under",
+    "priority": 8,
+    "half_life": "5 seconds",
+    "phase": "plasma",
+    "display_items": true,
+    "display_field": true,
+    "looks_like": "fd_dazzling"
+  },
+  {
+    "id": "fd_mom_aperture_mark",
+    "type": "field_type",
+    "//": "Invisible.  Dropped by ammo effect MOM_APERTURE_SHOT where the paired aperture device's shot stops; lua/mom_portal_gun.lua turns it into a portal at once.",
+    "intensity_levels": [ { "name": "folding space" } ],
+    "half_life": "2 seconds",
+    "display_field": false
   }
 ]

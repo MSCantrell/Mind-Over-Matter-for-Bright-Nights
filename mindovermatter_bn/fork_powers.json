@@ -727,5 +727,43 @@
     "flags": [
       "EFFECT_LUA_ON_REMOVED"
     ]
+  },
+  {
+    "type": "effect_type",
+    "id": "mom_aperture_arrived",
+    "//": "Just came through a portal of the paired aperture device: keeps it from being sent straight back (lua/mom_portal_gun.lua).",
+    "max_duration": "1 minute",
+    "max_intensity": 1
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_mom_scapegoat",
+    "//": "On the monster everyone turns on (lua/mom_scapegoat.lua).",
+    "name": [
+      "Scapegoat"
+    ],
+    "desc": [
+      "Everything nearby thinks this is the enemy."
+    ],
+    "max_duration": "10 minutes",
+    "max_intensity": 1
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_mom_scapegoat_crowd",
+    "//": "On the monsters that believe it (lua/mom_scapegoat.lua).",
+    "name": [
+      "Turned on the Scapegoat"
+    ],
+    "desc": [
+      "Its mind has fixed on one enemy, and it isn't you."
+    ],
+    "max_duration": "10 minutes",
+    "max_intensity": 1
+  },
+  {
+    "type": "MONSTER_FACTION",
+    "name": "mom_scapegoat",
+    "//": "Never stays on a monster: lua/mom_scapegoat.lua lends it to the scapegoat while one of the crowd acts.  Everyone's attitude to it is the default, by mood."
   }
 ]

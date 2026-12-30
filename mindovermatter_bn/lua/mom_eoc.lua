@@ -860,6 +860,7 @@ return function(mod)
   --     doors/windows smashed through, a monster on the path hurts both.
   --   * the avatar AIMS with BN's 8-direction prompt (user choice after
   --     playtest): the target flies that way as far as the power allows.
+  --     '<' and '>' throw straight up or down (throw_vertical below).
   --     '.' is a PULL: the old no-damage U.shove that stops adjacent.  This
   --     replaces upstream's Shove/Pull menu.
   --   * NPC/monster casters throw straight away from themselves.
@@ -875,17 +876,74 @@ return function(mod)
     U.add_effect(you, "downed", TimeDuration.from_turns(3), nil, nil)
   end
 
-  local function tk_throw(you, npc, ctx, spell, knack)
+  -- Straight up or down (2026-12-30-D, user idea).  One floor up per 4 tiles
+  -- of throw.  The target is set in midair and BN's own throw code drops it: a
+  -- throw too slow to move a tile still ends by letting whatever hangs over
+  -- open air fall, with the usual fall damage.  Speed it can't spend (a
+  -- ceiling, too little for one floor, or thrown at the ground) is a slam worth
+  -- what the same speed does when a sideways throw lands: rng(v, 2v)/9, x6 and
+  -- scaled by size for monsters like monster::impact, less bash armor.
+  local TILES_PER_FLOOR = 4
+  local SIZE_MOD = { 0.2, 0.6, 1.0, 1.4, 2.0 }      -- monster::fall_damage_mod, tiny (0) to huge (4)
+  local function slam(you, npc, tiles)
+    local v = math.max(U.round(tiles * 10), 0)
+    if v < 1 then return end
+    pcall(function()
+      local dmg = gapi.rng(v, v * 2) / 9
+      if you:is_monster() then
+        if U.has_creature_flag(you, "FLIES") then return end
+        dmg = dmg * 6 * (SIZE_MOD[math.max(0, math.min(4, U.round(U.size(you)))) + 1] or 1)
+      end
+      you:deal_damage(npc, BodyPartTypeId.new("torso"):int_id(),
+        DamageInstance.new(DamageType.DT_BASH, dmg, 0, 1, 1))
+    end)
+  end
+
+  local function throw_vertical(you, npc, tiles, up)
+    local map, p = gapi.get_map(), you:get_pos_ms()
+    local seen = U.is_avatar(npc) and npc:sees(p)
+    local name = you:disp_name(false, true)
+    local floors = up and tiles // TILES_PER_FLOOR or 0
+    local h, blocked = 0, false
+    if map:has_vehicle_part_with_feature_at(p, "ROOF", true) then blocked = floors > 0 end
+    while not blocked and h < floors and p.z + h < 10 do
+      local q = TripointBubMs.new(p.x, p.y, p.z + h + 1)
+      if not map:has_ter_flag_at("NO_FLOOR", q) or gapi.get_creature_at(q) then
+        blocked = true
+      else
+        h = h + 1
+      end
+    end
+    local over_air = map:has_ter_flag_at("NO_FLOOR", p)
+    if blocked then
+      if seen then U.msg(npc, string.format(locale.gettext("%s slams into the ceiling!"), name), MsgType.good) end
+      slam(you, npc, tiles - h * TILES_PER_FLOOR)
+    elseif h > 0 then
+      if seen then U.msg(npc, string.format(locale.gettext("%s shoots up into the air."), name), MsgType.good) end
+    elseif not over_air then
+      if seen then U.msg(npc, string.format(locale.gettext("%s slams into the ground!"), name), MsgType.good) end
+      slam(you, npc, tiles)
+    end
+    if you:is_dead() or (h == 0 and not over_air) then return end
+    if h > 0 then you:set_pos_ms(TripointBubMs.new(p.x, p.y, p.z + h)) end
+    -- under 10 = no tiles sideways, straight to the fall
+    gapi.fling_creature(you, Angle.from_degrees(0), 5.0, false)
+  end
+
+  -- `power` (optional) replaces spell level x strength x Int: the kinetic
+  -- displacement device (mom_crystal_guns.lua) throws with a fixed one.
+  local function tk_throw(you, npc, ctx, spell, knack, power)
     ctx = ctx or {}
     npc = npc or gapi.get_avatar()
     local W = THROW_W[spell]
-    local level = math.max(m.spell_level(npc, spell), 0)
-    if knack then level = level + math.max(m.spell_level(npc, knack), 0) end
-    local sf = (m.int(npc) + 10) / 20
-    local scale = V.uget(npc, "nether_attunement_power_scaling")
+    if not power then
+      local level = math.max(m.spell_level(npc, spell), 0)
+      if knack then level = level + math.max(m.spell_level(npc, knack), 0) end
+      power = level * W * (m.int(npc) + 10) / 20 * V.uget(npc, "nether_attunement_power_scaling")
+    end
     local kg = U.weight(you) / 1000000
     if not (kg > 0) then return true end  -- weight lookup failed: do nothing
-    local ratio = ((level * W * sf * scale) + (W / 2)) / kg
+    local ratio = (power + (W / 2)) / kg
     V.uset(you, "weight_ratio", ratio)
     local tiles = math.max((ratio - 1) * 2, 0)
     if spell ~= "telekinetic_move_large_weight" then tiles = math.min(tiles, 30) end
@@ -902,9 +960,17 @@ return function(mod)
       -- spell/throw targeting UI (no binding), and look_around hid the prompt
       -- under its panel (playtest 2026-12-18), so the throw takes one of 8
       -- directions at full distance instead of a free tile.
+      local floors = tiles // TILES_PER_FLOOR
       local dir = gapi.choose_direction(
-        "Throw it which way? (" .. tiles .. " tiles; '.' pulls it to you)", false)
+        "Throw it which way?  " .. tiles .. (tiles == 1 and " tile" or " tiles") .. " in any direction.\n"
+        .. (floors > 1 and "'<' up " .. floors .. " floors" or floors == 1 and "'<' up 1 floor" or "'<' up")
+        .. ",  '>' down,  '.' pull it to you", true)
       if not dir then return false end
+      if dir.z ~= 0 then
+        throw_vertical(you, npc, tiles, dir.z > 0)
+        thrown_down(you)
+        return true
+      end
       if dir.x == 0 and dir.y == 0 then
         U.shove(you, npc, -tiles)
         if down then down(you, npc, ctx) end
@@ -924,6 +990,8 @@ return function(mod)
     end
     return true
   end
+
+  mod.tk_throw = tk_throw
 
   M.EOC_TELEKINETIC_FORCE_SHOVE_SELECTOR = function(you, npc, ctx)
     return tk_throw(you, npc, ctx, "telekinetic_push", "telekinetic_push_knack")
@@ -1811,6 +1879,8 @@ return function(mod)
   end
   M.EOC_PRACTICE_ELECTROKIN_CIRCUIT_SENSE = contemplate('electrokinetic_circuit_sense')
   M.EOC_PRACTICE_ELECTROKIN_LIGHTNING_STRIKE = contemplate('electrokinetic_lightning_strike')
+  M.EOC_PRACTICE_TELEKIN_COMPACTOR = contemplate('telekinetic_compactor')
+  M.EOC_PRACTICE_TELEPATH_SCAPEGOAT = contemplate('telepathic_scapegoat')
   M.EOC_PRACTICE_TELEKIN_NOGOZONE = contemplate('telekinetic_nogozone')
   M.EOC_PRACTICE_TELEKIN_KINETIC_TRAP = contemplate('telekinetic_kinetic_trap')
   M.EOC_PRACTICE_TELEKIN_PARALLEL_ARMAMENT = contemplate('telekinetic_parallel_armament')

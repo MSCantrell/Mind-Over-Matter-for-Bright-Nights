@@ -1,0 +1,280 @@
+[
+  {
+    "id": "mom_discharge_strike",
+    "type": "SPELL",
+    "name": {
+      "str": "atmospheric discharge",
+      "//~": "NO_I18N"
+    },
+    "description": {
+      "str": "What the atmospheric discharge device does where its shot lands.  It's a bug if you have it.",
+      "//~": "NO_I18N"
+    },
+    "//": "2026-12-30: electrokinetic_lightning_strike (fork_powers.json) frozen at level 9 and Int 10, so anyone can fire it: 98-140 damage, and it hits the ring too.  Cast by lua/mom_crystal_guns.lua.  Keep in step with that spell.",
+    "valid_targets": [
+      "hostile",
+      "ground"
+    ],
+    "skill": "metaphysics",
+    "flags": [
+      "LOUD",
+      "RANDOM_DAMAGE",
+      "NO_HANDS",
+      "NO_LEGS"
+    ],
+    "difficulty": 0,
+    "max_level": 0,
+    "effect": "target_attack",
+    "damage_type": "ELECTRIC",
+    "min_damage": 98,
+    "max_damage": 140,
+    "min_range": 20,
+    "max_range": 20,
+    "min_aoe": 1,
+    "max_aoe": 1,
+    "field_id": "fd_electricity",
+    "min_field_intensity": 1,
+    "max_field_intensity": 2,
+    "field_chance": 2,
+    "sound_type": "combat",
+    "sound_description": "KRAKA-THOOM!"
+  },
+  {
+    "id": "atmospheric_discharge_device",
+    "copy-from": "rifle_base",
+    "type": "GUN",
+    "//": "2026-12-30 user design.  Behavior is Lua (lua/mom_crystal_guns.lua).  The shot only marks where it lands (MOM_APERTURE_SHOT, shared with the paired aperture device); the bolt is the spell mom_discharge_strike.  NO_DAMAGE is REQUIRED or a 0-damage shot stops on the first empty tile.",
+    "name": {
+      "str": "atmospheric discharge device"
+    },
+    "description": "A cyan matrix crystal in a cage of copper windings, set into a rifle frame with a medium battery well.  An ONYX LIGHTNING field unit.  It doesn't fire lightning so much as tell it where to go: a bolt comes down wherever the shot lands, and lashes everything in the ring of tiles around it.  Uses 100 battery charges per shot, and the thunderclap is louder than a gunshot.",
+    "looks_like": "v29",
+    "symbol": "(",
+    "color": "cyan",
+    "weight": "2270 g",
+    "volume": "2500 ml",
+    "price": "9 kUSD",
+    "price_postapoc": "80 USD",
+    "material": [
+      "steel",
+      "glass"
+    ],
+    "weapon_category": [
+      "RIFLES"
+    ],
+    "bashing": 8,
+    "skill": "rifle",
+    "ammo": [
+      "battery"
+    ],
+    "magazines": [
+      [
+        "battery",
+        [
+          "medium_battery_cell",
+          "medium_plus_battery_cell",
+          "medium_disposable_cell",
+          "medium_atomic_battery_cell"
+        ]
+      ]
+    ],
+    "magazine_well": "250 ml",
+    "ammo_to_fire": 100,
+    "ranged_damage": {
+      "damage_type": "bash",
+      "amount": 0
+    },
+    "range": 20,
+    "dispersion": 60,
+    "loudness": -20,
+    "durability": 6,
+    "reload": 100,
+    "ammo_effects": [
+      "NO_DAMAGE",
+      "NO_PENETRATE_OBSTACLES",
+      "NO_ITEM_DAMAGE",
+      "NO_EMBED",
+      "NEVER_MISFIRES",
+      "NO_OVERSHOOT",
+      "MOM_APERTURE_SHOT"
+    ],
+    "valid_mod_locations": [
+      [
+        "sights",
+        1
+      ],
+      [
+        "grip",
+        1
+      ],
+      [
+        "rail",
+        1
+      ]
+    ],
+    "extend": {
+      "flags": [
+        "NEVER_JAMS",
+        "NON_FOULING"
+      ]
+    }
+  },
+  {
+    "id": "kinetic_displacement_device",
+    "copy-from": "rifle_base",
+    "type": "GUN",
+    "//": "2026-12-30 user design.  Behavior is Lua (lua/mom_crystal_guns.lua).  The shot only marks where it lands (MOM_APERTURE_SHOT, shared with the paired aperture device); the throw is Force Shove's own code (mod.tk_throw).  NO_DAMAGE is REQUIRED or a 0-damage shot stops on the first empty tile.",
+    "name": {
+      "str": "kinetic displacement device"
+    },
+    "description": "A yellow matrix crystal held between two heavy prongs on a rifle frame, with a medium battery well in the stock.  A JUNIPER GOLD field unit.  It takes hold of whatever creature it hits and throws it in any direction you choose, straight up included, or drags it to you.  What happens next depends on what was in the way.  The heavier the target, the shorter the flight.  Fires silently, and uses 40 battery charges per shot.",
+    "looks_like": "emp_gun",
+    "symbol": "(",
+    "color": "yellow",
+    "weight": "2270 g",
+    "volume": "2500 ml",
+    "price": "9 kUSD",
+    "price_postapoc": "80 USD",
+    "material": [
+      "steel",
+      "glass"
+    ],
+    "weapon_category": [
+      "RIFLES"
+    ],
+    "bashing": 8,
+    "skill": "rifle",
+    "ammo": [
+      "battery"
+    ],
+    "magazines": [
+      [
+        "battery",
+        [
+          "medium_battery_cell",
+          "medium_plus_battery_cell",
+          "medium_disposable_cell",
+          "medium_atomic_battery_cell"
+        ]
+      ]
+    ],
+    "magazine_well": "250 ml",
+    "ammo_to_fire": 40,
+    "ranged_damage": {
+      "damage_type": "bash",
+      "amount": 0
+    },
+    "range": 15,
+    "dispersion": 60,
+    "loudness": -20,
+    "durability": 6,
+    "reload": 100,
+    "ammo_effects": [
+      "NO_DAMAGE",
+      "NO_PENETRATE_OBSTACLES",
+      "NO_ITEM_DAMAGE",
+      "NO_EMBED",
+      "NEVER_MISFIRES",
+      "NO_OVERSHOOT",
+      "MOM_APERTURE_SHOT"
+    ],
+    "valid_mod_locations": [
+      [
+        "sights",
+        1
+      ],
+      [
+        "grip",
+        1
+      ],
+      [
+        "rail",
+        1
+      ]
+    ],
+    "extend": {
+      "flags": [
+        "NEVER_JAMS",
+        "NON_FOULING"
+      ]
+    }
+  },
+  {
+    "id": "schematics_atmospheric_discharge",
+    "type": "BOOK",
+    "name": {
+      "str_sp": "atmospheric discharge device schematics"
+    },
+    "description": "A binder of engineering drawings stamped with the XEDRA seal and the code name ONYX LIGHTNING.  It details a rifle that drives a cyan matrix crystal to call down lightning on command.  Several pages are singed.",
+    "copy-from": "schematics_generic",
+    "looks_like": "schematics_nursebot",
+    "required_level": 5,
+    "max_level": 5,
+    "intelligence": 10,
+    "time": "45 m",
+    "color": "cyan",
+    "skill": "fabrication"
+  },
+  {
+    "id": "schematics_kinetic_displacement",
+    "type": "BOOK",
+    "name": {
+      "str_sp": "kinetic displacement device schematics"
+    },
+    "description": "A binder of engineering drawings stamped with the XEDRA seal and the code name JUNIPER GOLD.  It details a two-pronged rifle that drives a yellow matrix crystal to pick a target up and throw it.  The cover has been bent, flattened, and bent again.",
+    "copy-from": "schematics_generic",
+    "looks_like": "schematics_nursebot",
+    "required_level": 5,
+    "max_level": 5,
+    "intelligence": 10,
+    "time": "45 m",
+    "color": "yellow",
+    "skill": "fabrication"
+  },
+  {
+    "type": "GENERIC",
+    "id": "lab_file_discharge_item",
+    "name": {
+      "str": "report (ONYX LIGHTNING, field unit)",
+      "str_pl": "copies of report (ONYX LIGHTNING, field unit)"
+    },
+    "category": "books",
+    "description": "A folder of internal reports stamped ONYX LIGHTNING.  Most of it is procedural boilerplate, but certain passages catch your eye…",
+    "snippet_category": "lab_file_discharge",
+    "weight": "15 g",
+    "to_hit": -3,
+    "color": "white",
+    "symbol": ",",
+    "material": [
+      "paper"
+    ],
+    "volume": "50 ml",
+    "flags": [
+      "TRADER_AVOID"
+    ],
+    "copy-from": "file"
+  },
+  {
+    "type": "GENERIC",
+    "id": "lab_file_displacement_item",
+    "name": {
+      "str": "report (JUNIPER GOLD, field unit)",
+      "str_pl": "copies of report (JUNIPER GOLD, field unit)"
+    },
+    "category": "books",
+    "description": "A folder of internal reports stamped JUNIPER GOLD.  Most of it is procedural boilerplate, but certain passages catch your eye…",
+    "snippet_category": "lab_file_displacement",
+    "weight": "15 g",
+    "to_hit": -3,
+    "color": "white",
+    "symbol": ",",
+    "material": [
+      "paper"
+    ],
+    "volume": "50 ml",
+    "flags": [
+      "TRADER_AVOID"
+    ],
+    "copy-from": "file"
+  }
+]

@@ -115,11 +115,24 @@ end)
 
 -- Obscurity (lua/mom_obscurity.lua): hides you from affected creatures only,
 -- by making you invisible for just their turns.
+-- Scapegoat (lua/mom_scapegoat.lua) goes first: whoever it moves has no turn left.
 game.add_hook("on_monster_do_turn", function(params)
+  if mod.scapegoat and mod.scapegoat.on_monster_turn(params) then return end
   if mod.obscurity then return mod.obscurity.on_monster_turn(params) end
 end)
 game.add_hook("on_npc_do_turn", function(params)
   if mod.obscurity then return mod.obscurity.on_npc_turn(params) end
+end)
+
+-- Paired aperture device (lua/mom_portal_gun.lua): nobody runs across a portal
+-- without going through it.
+game.add_hook("on_monster_try_move", function(params)
+  if mod.portal_gun and not mod.portal_gun.on_monster_move(params) then
+    params.results.allowed = false
+  end
+end)
+game.add_hook("on_player_try_move", function(params)
+  if mod.portal_gun then mod.portal_gun.on_player_move(params) end
 end)
 
 -- Reporting failed missions (lua/mom_mission_fail.lua): BN's "I failed" line

@@ -18,7 +18,8 @@
       "practice_telepathic_fear",
       "practice_telepathic_scream",
       "practice_telepathic_beast_taming",
-      "practice_telepathic_network"
+      "practice_telepathic_network",
+      "practice_telepathic_scapegoat"
     ],
     "subcategory": "CSC_PRACTICE_METAPHYSICS"
   },
@@ -563,6 +564,51 @@
       "NO_ENCHANTMENT"
     ],
     "description": "Contemplate your powers and improve your ability to link yourself and your allies, pets included, into a gestalt whole.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:telepathic_network>",
+    "difficulty": 0,
+    "category": "CC_PRACTICE",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "telepathic_scapegoat",
+    "nested_name": "contemplation: scapegoat",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_telepathy",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "components": [
+      [
+        [
+          "matrix_crystal_telepath_dust",
+          1
+        ]
+      ]
+    ],
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to turn a crowd on one of its own.\n\nPower Difficulty: 6\n\nCurrent Power Level: <u_spell_level:telepathic_scapegoat>",
     "difficulty": 0,
     "category": "CC_PRACTICE",
     "skill_used": "metaphysics"

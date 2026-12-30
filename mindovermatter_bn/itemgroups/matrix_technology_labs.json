@@ -275,6 +275,18 @@
       {
         "group": "dist_rnid",
         "prob": 3
+      },
+      {
+        "item": "paired_aperture_device",
+        "prob": 2
+      },
+      {
+        "item": "atmospheric_discharge_device",
+        "prob": 2
+      },
+      {
+        "item": "kinetic_displacement_device",
+        "prob": 2
       }
     ]
   },
@@ -740,6 +752,18 @@
       {
         "group": "dist_rnid",
         "prob": 3
+      },
+      {
+        "item": "paired_aperture_device",
+        "prob": 2
+      },
+      {
+        "item": "atmospheric_discharge_device",
+        "prob": 2
+      },
+      {
+        "item": "kinetic_displacement_device",
+        "prob": 2
       }
     ]
   },
@@ -907,6 +931,18 @@
       {
         "group": "dist_rnid",
         "prob": 6
+      },
+      {
+        "item": "paired_aperture_device",
+        "prob": 4
+      },
+      {
+        "item": "atmospheric_discharge_device",
+        "prob": 4
+      },
+      {
+        "item": "kinetic_displacement_device",
+        "prob": 4
       }
     ]
   }

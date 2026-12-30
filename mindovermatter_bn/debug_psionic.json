@@ -432,6 +432,10 @@
         "level": 15
       },
       {
+        "id": "telekinetic_compactor",
+        "level": 15
+      },
+      {
         "id": "telekinetic_levitation",
         "level": 15
       },
@@ -577,6 +581,10 @@
       },
       {
         "id": "telepathic_network",
+        "level": 15
+      },
+      {
+        "id": "telepathic_scapegoat",
         "level": 15
       },
       {
@@ -761,6 +769,12 @@
           },
           {
             "item": "alien_tree_1_fruit",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "atmospheric_discharge_device",
             "custom-flags": [
               "no_auto_equip"
             ]
@@ -1012,6 +1026,12 @@
             ]
           },
           {
+            "item": "kinetic_displacement_device",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
             "item": "lab_file_IG882_P_item",
             "custom-flags": [
               "no_auto_equip"
@@ -1036,7 +1056,25 @@
             ]
           },
           {
+            "item": "lab_file_black_forest_item",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
             "item": "lab_file_clairsentience_item",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "lab_file_discharge_item",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "lab_file_displacement_item",
             "custom-flags": [
               "no_auto_equip"
             ]
@@ -1414,6 +1452,36 @@
             ]
           },
           {
+            "item": "mom_compacted_slug",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "mom_compacted_slug_100",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "mom_compacted_slug_150",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "mom_compacted_slug_25",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "mom_compacted_slug_50",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
             "item": "mom_exodii_stungun_pistol",
             "custom-flags": [
               "no_auto_equip"
@@ -1493,6 +1561,12 @@
           },
           {
             "item": "noetic_charge_power",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "paired_aperture_device",
             "custom-flags": [
               "no_auto_equip"
             ]
@@ -1762,6 +1836,12 @@
             ]
           },
           {
+            "item": "schematics_atmospheric_discharge",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
             "item": "schematics_everglow_lamp",
             "custom-flags": [
               "no_auto_equip"
@@ -1775,6 +1855,12 @@
           },
           {
             "item": "schematics_instability_remover",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "schematics_kinetic_displacement",
             "custom-flags": [
               "no_auto_equip"
             ]
@@ -1799,6 +1885,12 @@
           },
           {
             "item": "schematics_noetic_resilience",
+            "custom-flags": [
+              "no_auto_equip"
+            ]
+          },
+          {
+            "item": "schematics_paired_aperture",
             "custom-flags": [
               "no_auto_equip"
             ]

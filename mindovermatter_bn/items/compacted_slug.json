@@ -1,0 +1,108 @@
+[
+  {
+    "type": "GENERIC",
+    "id": "mom_compacted_slug",
+    "symbol": "*",
+    "color": "light_gray",
+    "name": {
+      "str": "compacted slug"
+    },
+    "description": "A dense lump of metal, folded in on itself until nothing of what it used to be is left.  Telekinetics make these to launch with Coinshot.",
+    "material": [
+      "steel"
+    ],
+    "category": "spare_parts",
+    "weight": "1780 g",
+    "volume": "250 ml",
+    "to_hit": -2,
+    "bashing": 8,
+    "looks_like": "lead",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "//": "lua/mom_compactor.lua sets the real weight, and on the biggest the volume, as item variables."
+  },
+  {
+    "type": "GENERIC",
+    "id": "mom_compacted_slug_25",
+    "symbol": "*",
+    "color": "light_gray",
+    "name": {
+      "str": "compacted slug"
+    },
+    "description": "A dense lump of metal, folded in on itself until nothing of what it used to be is left.  Telekinetics make these to launch with Coinshot.",
+    "material": [
+      "steel"
+    ],
+    "category": "spare_parts",
+    "weight": "175 g",
+    "volume": "25 ml",
+    "to_hit": -2,
+    "bashing": 8,
+    "looks_like": "lead",
+    "price": "0 cent",
+    "price_postapoc": "10 cent"
+  },
+  {
+    "type": "GENERIC",
+    "id": "mom_compacted_slug_50",
+    "symbol": "*",
+    "color": "light_gray",
+    "name": {
+      "str": "compacted slug"
+    },
+    "description": "A dense lump of metal, folded in on itself until nothing of what it used to be is left.  Telekinetics make these to launch with Coinshot.",
+    "material": [
+      "steel"
+    ],
+    "category": "spare_parts",
+    "weight": "350 g",
+    "volume": "50 ml",
+    "to_hit": -2,
+    "bashing": 8,
+    "looks_like": "lead",
+    "price": "0 cent",
+    "price_postapoc": "10 cent"
+  },
+  {
+    "type": "GENERIC",
+    "id": "mom_compacted_slug_100",
+    "symbol": "*",
+    "color": "light_gray",
+    "name": {
+      "str": "compacted slug"
+    },
+    "description": "A dense lump of metal, folded in on itself until nothing of what it used to be is left.  Telekinetics make these to launch with Coinshot.",
+    "material": [
+      "steel"
+    ],
+    "category": "spare_parts",
+    "weight": "700 g",
+    "volume": "100 ml",
+    "to_hit": -2,
+    "bashing": 8,
+    "looks_like": "lead",
+    "price": "0 cent",
+    "price_postapoc": "10 cent"
+  },
+  {
+    "type": "GENERIC",
+    "id": "mom_compacted_slug_150",
+    "symbol": "*",
+    "color": "light_gray",
+    "name": {
+      "str": "compacted slug"
+    },
+    "description": "A dense lump of metal, folded in on itself until nothing of what it used to be is left.  Telekinetics make these to launch with Coinshot.",
+    "material": [
+      "steel"
+    ],
+    "category": "spare_parts",
+    "weight": "1050 g",
+    "volume": "150 ml",
+    "to_hit": -2,
+    "bashing": 8,
+    "looks_like": "lead",
+    "price": "0 cent",
+    "price_postapoc": "10 cent"
+  }
+]

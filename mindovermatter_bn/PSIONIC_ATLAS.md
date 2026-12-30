@@ -24,12 +24,12 @@ Reading the trees:
 ## Disciplines
 
 - [Biokinesis](#biokinesis) — 20 powers
-- [Telekinesis](#telekinesis) — 18 powers
+- [Telekinesis](#telekinesis) — 17 powers
 - [Pyrokinesis](#pyrokinesis) — 15 powers
 - [Electrokinesis](#electrokinesis) — 16 powers
 - [Photokinesis](#photokinesis) — 20 powers
-- [Clairsentience](#clairsentience) — 18 powers
-- [Telepathy](#telepathy) — 13 powers
+- [Clairsentience](#clairsentience) — 17 powers
+- [Telepathy](#telepathy) — 14 powers
 - [Teleportation](#teleportation) — 20 powers
 
 ---
@@ -124,13 +124,14 @@ graph TD
 
 *Move matter by will alone: shove, crush, shield, and take to the air.*
 
-**16** powers · **3** known at start · **13** trainable
+**17** powers · **3** known at start · **14** trainable
 
 **Foundations:** Far Hand · Force Shove · No Go Zone (C)
 
 ```mermaid
 graph TD
   n_telekinetic_coinshot["Coinshot ◆"]:::power
+  n_telekinetic_compactor["Compactor ◆"]:::power
   n_telekinetic_levitation["Levitation (C)"]:::power
   n_telekinetic_lifting_field["Lifting Field (C)"]:::power
   n_telekinetic_momentum["Momentum Alteration (C)"]:::power
@@ -162,6 +163,9 @@ graph TD
   n_telekinetic_momentum -.->|L10| n_telekinetic_move_large_weight
   n_telekinetic_momentum -->|L10| n_telekinetic_shield
   n_telekinetic_wave -->|L8| n_telekinetic_shield
+  n_telekinetic_coinshot -->|L3| n_telekinetic_compactor
+  n_telekinetic_slam_down -.->|L8| n_telekinetic_compactor
+  n_telekinetic_pull -.->|L6| n_telekinetic_compactor
   n_telekinetic_coinshot -->|L6| n_telekinetic_parallel_armament
   n_telekinetic_pull -.->|L8| n_telekinetic_parallel_armament
   n_telekinetic_momentum -.->|L8| n_telekinetic_parallel_armament
@@ -462,7 +466,7 @@ graph TD
 
 *Reach into other minds — to read, soothe, deceive, or shatter them.*
 
-**13** powers · **2** known at start · **11** trainable
+**14** powers · **2** known at start · **12** trainable
 
 **Foundations:** Concentration Trance (C) · Mind Sonar (C)
 
@@ -479,6 +483,7 @@ graph TD
   n_telepathic_mesmerize["Mesmerize"]:::power
   n_telepathic_mind_sense["Mind Sonar (C) ◆"]:::start
   n_telepathic_morale["Mood Stabilization (C)"]:::power
+  n_telepathic_scapegoat["Scapegoat ◆"]:::power
   n_telepathic_network["Network Effect"]:::apex
   n_telepathic_shield["Telepathic Shield (C)"]:::power
   n_telepathic_morale -->|L8| n_telepathic_animal_mind_control
@@ -502,6 +507,9 @@ graph TD
   n_telepathic_mind_sense -->|L10| n_telepathic_network
   n_telepathic_blast_radius -->|L6| n_telepathic_network
   n_telepathic_morale -.->|L12| n_telepathic_network
+  n_telepathic_morale -->|L8| n_telepathic_scapegoat
+  n_telepathic_confusion -.->|L6| n_telepathic_scapegoat
+  n_telepathic_mesmerize -.->|L10| n_telepathic_scapegoat
   n_telepathic_invisibility -.->|L6| n_telepathic_network
   n_telepathic_concentration -->|L5| n_telepathic_shield
   classDef start fill:#a25fca,stroke:#6e4089,color:#ffffff,stroke-width:1.5px,font-weight:600;

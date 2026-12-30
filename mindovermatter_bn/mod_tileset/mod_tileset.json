@@ -1,0 +1,101 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UNDEAD_PEOPLE_BASE",
+      "UNDEAD_PEOPLE",
+      "MshockRealXotto",
+      "MSX++DEAD_PEOPLE",
+      "Chibi_Ultica",
+      "UltimateCataclysm"
+    ],
+    "tiles-new": [
+      {
+        "file": "mom_portals_32.png",
+        "tiles": [
+          {
+            "id": "fd_mom_aperture_blue",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "fd_mom_aperture_orange",
+            "fg": 1,
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "brownlikebears"
+    ],
+    "tiles-new": [
+      {
+        "file": "mom_portals_20.png",
+        "tiles": [
+          {
+            "id": "fd_mom_aperture_blue",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "fd_mom_aperture_orange",
+            "fg": 1,
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "ChestHole16",
+      "hoder"
+    ],
+    "tiles-new": [
+      {
+        "file": "mom_portals_16.png",
+        "tiles": [
+          {
+            "id": "fd_mom_aperture_blue",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "fd_mom_aperture_orange",
+            "fg": 1,
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "retrodays",
+      "retrodays+"
+    ],
+    "tiles-new": [
+      {
+        "file": "mom_portals_10.png",
+        "tiles": [
+          {
+            "id": "fd_mom_aperture_blue",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "fd_mom_aperture_orange",
+            "fg": 1,
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  }
+]

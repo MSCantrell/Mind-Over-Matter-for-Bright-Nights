@@ -1,0 +1,36 @@
+[
+  {
+    "type": "snippet",
+    "category": "lab_file_discharge",
+    "//": "2026-12-30: lore for the atmospheric discharge device (items/crystal_guns.json).",
+    "text": [
+      {
+        "id": "lab_file_discharge_01",
+        "name": "ONYX LIGHTNING field unit, range report",
+        "text": "Shot 1.  Direct strike on the target dummy at eighteen meters.  Dummy destroyed.\n\nShot 2.  Direct strike on the replacement dummy.  The dummies to its left and right were also destroyed.  Range staff have asked us to space them out.\n\nShot 3.  Clean miss.  Lightning struck the patch of floor that was hit instead, exactly as designed.  Please note that the lightning goes where the shot goes, not where the operator meant it to.\n\nShot 4.  Postponed.  Nobody could hear the range officer."
+      },
+      {
+        "id": "lab_file_discharge_02",
+        "name": "memo: ONYX LIGHTNING field unit, noise",
+        "text": "To: Facility Security\nRe: atmospheric discharge device\n\nThe unit is not a stealth weapon.  We've had three requests for a suppressor.  There is no such thing as a suppressor for thunder.\n\nIf you need something quiet, sign out the white one.  If you need everyone in the building to know exactly where you are, this is the unit for you."
+      }
+    ]
+  },
+  {
+    "type": "snippet",
+    "category": "lab_file_displacement",
+    "//": "2026-12-30: lore for the kinetic displacement device (items/crystal_guns.json).",
+    "text": [
+      {
+        "id": "lab_file_displacement_01",
+        "name": "JUNIPER GOLD field unit, test log",
+        "text": "Trial 8.  Subject: crash test dummy, 80 kg.  Thrown north.  Traveled roughly eight meters and stopped at the wall.\n\nTrial 9.  Same dummy, thrown at the observation window.  The window is rated for small arms.  It is not rated for dummies.\n\nTrial 10.  Subject: contained hostile, approx. 600 kg.  It did not move.  It did look at us.\n\nTrial 11.  Cancelled."
+      },
+      {
+        "id": "lab_file_displacement_02",
+        "name": "memo: JUNIPER GOLD field unit guidance",
+        "text": "To: Facility Security Leads\nRe: kinetic displacement device\n\n- After a hit, the operator picks the direction.  Think about the direction before you fire, not after.\n- \"Toward me\" is a valid direction.  We'd like to hear from anyone who has found a good reason to use it.\n- The unit does no harm by itself.  Walls, vehicles, stairwells and other personnel do.\n- It does not work on filing cabinets.  Please stop trying to rearrange the archive.\n- Do not combine with a paired aperture device.  We know what you're thinking.  So did Reyes."
+      }
+    ]
+  }
+]

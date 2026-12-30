@@ -62,6 +62,18 @@
       [
         "schematics_rnid",
         3
+      ],
+      [
+        "schematics_paired_aperture",
+        3
+      ],
+      [
+        "schematics_atmospheric_discharge",
+        3
+      ],
+      [
+        "schematics_kinetic_displacement",
+        3
       ]
     ]
   },

@@ -1,7 +1,7 @@
 ===============================================================================
                 MIND OVER MATTER (BN) -- A PLAYER'S GUIDE
                   Psionics for Cataclysm: Bright Nights
-                    Written against mod version 2026.12.28-C
+                    Written against mod version 2026.12.30-E
 ===============================================================================
 
 This guide explains how psionic powers work in the Bright Nights port of Mind
@@ -758,7 +758,8 @@ of zombies will incinerate themselves below you.
 
   Far Hand [start]                   Pick up or push items at a distance.
   Force Shove [start]                Throw a target in any of 8 directions
-                                     as far as you can, or press '.' to pull
+                                     as far as you can, straight up with '<',
+                                     down with '>', or press '.' to pull
                                      it to you. It's hurt on landing and by
                                      what it hits (walls, cars, other
                                      creatures); doors and windows give way.
@@ -816,6 +817,10 @@ of zombies will incinerate themselves below you.
                                      from 10. Uses 4 scrap metal per cast.
                                      You and your allies can walk over it.
   Levitation (C)                     Cross open air; descend safely.
+  Compactor*                         Crush loose metal into one small, dense
+                                     slug: perfect Coinshot ammunition. 4 kg
+                                     at a time at first, 75 kg mastered. See
+                                     below.
   Parallel Armament (C)*             Float more guns beside the one in your
                                      hands; when you fire, they all fire.
                                      1 extra gun at first, 8 at level 14.
@@ -823,6 +828,18 @@ of zombies will incinerate themselves below you.
   Megakinesis       [capstone]       Hurl huge weights, including people,
                                      as far as your power reaches; aimed
                                      like Force Shove. Can splat a hulk.
+
+THROWING THINGS STRAIGHT UP
+  Force Shove, Megakinesis and the kinetic displacement device can all throw
+  a target straight up. It rises one floor for every 4 tiles you could throw
+  it sideways, then falls back to the same spot and takes full fall damage:
+  about 60 per floor for a zombie. The prompt tells you how high it'll go.
+  * It needs open sky. Under a roof or a car's roof, it hits the ceiling
+    instead, and falls from wherever it got to.
+  * Too heavy to go up a whole floor? It gets heaved up and dropped, which
+    hurts about as much as landing from a sideways throw.
+  * '>' slams it straight into the ground. That works anywhere.
+  * Flying creatures don't fall.
 
 COINSHOT: WHAT HITS HARD
   The list shows each item's weight, volume, range, and damage for a solid
@@ -841,6 +858,18 @@ COINSHOT: WHAT HITS HARD
   * Most things can be picked up and launched again.
   * You can't launch what you're wearing or holding, what's inside another
     item, or what belongs to someone else.
+
+COMPACTOR: MAKING CANNONBALLS
+  Tick off the metal you want to crush, from what you carry or what lies next
+  to you. The slug weighs as much as all of it together, and lands at your
+  feet. The top row shows what your Coinshot would do with it.
+  * An item counts if at least half its materials are metal. Gold and lead
+    make a smaller slug than aluminum does.
+  * It can't be undone. Nothing starts ticked, and favorited items aren't
+    listed. Neither is anything you wear or hold, anything running, anything
+    with something inside it, live ammunition, or other people's things.
+  * The limit is what a Coinshot of the same level can launch. If your
+    Coinshot is weaker than your Compactor, don't make the slug too heavy.
 
 PARALLEL ARMAMENT: MANY GUNS, ONE AIM
   Wield a gun, use the power, and tick off the guns to raise from the ones
@@ -955,6 +984,10 @@ needs early on.
                                      They can still hear you and follow
                                      your scent. Hitting one breaks the
                                      effect on it.
+  Scapegoat*                         Turn a crowd on one of its own: they
+                                     forget you and tear into it. Range
+                                     4 -> 19, reaching 5 -> 20 tiles around
+                                     it, for 12 -> 60 seconds. See below.
   Psychic Scream                     Hit every mind nearby, friend or foe:
                                      3 -> 18 damage, radius 2 -> 20.
   Beast Tamer                        Make an already-friendly creature a
@@ -979,6 +1012,15 @@ needs early on.
                                      Linked pets get +10 speed (+25 at
                                      level 15), +1 dodge and +1 to hit,
                                      on top of Psi Pack.
+
+SCAPEGOAT: ONE OF THEM IS THE ENEMY
+  Pick a monster. Every mind near it, on the same floor, wants it dead.
+  * They don't have to see it, and they ignore you completely until it dies
+    or the time runs out. The scapegoat fights back.
+  * A tough scapegoat keeps a crowd busy longer; a weak one just dies. A robot
+    will do, but robots and warded minds never join the crowd.
+  * The scapegoat isn't fooled: until someone reaches it, it may come for you.
+  * Your pets aren't hidden. Keep them away.
 
   >> TIPS:
 Beastmaster is your key to combat. The Dire Wolf is the premier attacker. Any
@@ -1115,6 +1157,52 @@ PSI-BLOCKING HEADGEAR
     telepathic, and ignored by the Nether attention that psionics draw.
     Stuns, fear and hallucinations can still get through.
 
+PAIRED APERTURE DEVICE
+  A blue-crystal gun that anyone can use, psion or not. It has two firing
+  modes, blue and orange. Each shot opens a portal of that color where it
+  lands, and whatever steps into one portal comes out of the other.
+  * Find one in the labs, or build it: Fabrication 5, Electronics 3 and its
+    schematics (or Metaphysics 15 to work it out yourself). It takes medium
+    batteries, 40 charges a shot, range 24. It's silent and does no damage.
+  * Portals open on the floor or in midair, never on a wall. Shoot a wall and
+    the portal opens at its foot. Shoot a creature and it opens underneath.
+  * Aim matters: a wild shot puts the portal in the wrong place.
+  * Monsters don't understand portals and don't avoid them. Put one over a
+    pit, a fire or a long drop, and the other under something you dislike.
+  * You have one portal of each color. Shooting again moves it.
+  * You can walk away right after you arrive. Stay on the portal and it won't
+    take you back until you've stepped off for a few seconds.
+  * Loose items go through too, both ways, and land on a random spot beside
+    the other portal.
+  * If the far side is taken, you come out next to it. If there's no room at
+    all, nothing happens.
+  * A portal closes when you get about 60 tiles away from it. Both close if
+    you stop carrying the device.
+  * Dimensional anchors hold you back, as with any teleport. So does riding
+    a mount.
+  * Shooting at a person is still shooting at a person, even if all it does
+    is drop them through the floor.
+
+ATMOSPHERIC DISCHARGE DEVICE
+  A cyan-crystal gun that calls down lightning where the shot lands, as hard
+  as a level 9 Lightning Strike: 98-140 damage before armor, to the target
+  and to hostiles in the ring of tiles around it. Range 20, 100 charges.
+  * Very loud. Everything nearby will know where you are.
+  * A miss still strikes, wherever the shot ended up.
+
+KINETIC DISPLACEMENT DEVICE
+  A yellow-crystal gun that throws whatever creature it hits, like a level 15
+  Force Shove. Pick a direction after the hit ('<' is up, '>' is down), or
+  press '.' to pull the target to you. Range 15, 40 charges, silent.
+  * It's hurt on landing and by what it hits. A zombie flies about 8 tiles, a
+    hulk about 2. The heaviest things only get knocked down, or don't budge.
+  * Try throwing things into one of your portals.
+
+  Anyone can use these two as well, and being a stronger psion doesn't make
+  them stronger. They take medium batteries. Find them in the labs, or build
+  them the same way as the paired aperture device, with a cyan or yellow
+  crystal and their own schematics.
+
 CRYSTALLINE ELIXIRS
   Brewed from refined crystal dust + clean water (Cooking 5 / Metaphysics 3 to
   learn). Each one gives a powerful 30-hour buff themed to its school. The
@@ -1182,8 +1270,8 @@ They welcome awakened psions; the rest are told to behave.
         MoM-BN: main loaded (... EOC handlers)
     If it isn't there, the Lua runtime didn't load. You need a recent BN
     nightly with Lua support.
-  * "I updated the mod and nothing changed." Quit the game completely and
-    relaunch. Loading a save again isn't enough.
+  * "I updated the mod and nothing changed." Save and reload. You don't
+    need to quit the game.
   * "A power did nothing." First check the target. Telepathy can't affect
     robots, psi-null creatures or enemy telepaths; some powers need line of
     sight. If it really fizzled with no

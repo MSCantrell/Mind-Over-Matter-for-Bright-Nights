@@ -22,7 +22,8 @@
       "practice_telekinetic_move_large_weight",
       "practice_telekinetic_nogozone",
       "practice_telekinetic_kinetic_trap",
-      "practice_telekinetic_parallel_armament"
+      "practice_telekinetic_parallel_armament",
+      "practice_telekinetic_compactor"
     ],
     "subcategory": "CSC_PRACTICE_METAPHYSICS"
   },
@@ -739,6 +740,51 @@
       "NO_ENCHANTMENT"
     ],
     "description": "Contemplate your powers and improve your ability to aim many guns as one.\n\nPower Difficulty: 7\n\nCurrent Power Level: <u_spell_level:telekinetic_parallel_armament>",
+    "difficulty": 0,
+    "category": "CC_PRACTICE",
+    "skill_used": "metaphysics"
+  },
+  {
+    "type": "recipe",
+    "result": "practice",
+    "id_suffix": "telekinetic_compactor",
+    "nested_name": "contemplation: compactor",
+    "time": "0 s",
+    "tools": [
+      [
+        [
+          "matrix_crystal_drained",
+          -1
+        ],
+        [
+          "black_nether_crystal_pseudo_tool",
+          -1
+        ],
+        [
+          "matrix_crystal_telekinesis",
+          -1
+        ]
+      ]
+    ],
+    "autolearn": false,
+    "components": [
+      [
+        [
+          "matrix_crystal_telekin_dust",
+          1
+        ]
+      ]
+    ],
+    "subcategory": "CSC_PRACTICE_METAPHYSICS",
+    "flags": [
+      "SECRET",
+      "BLIND_EASY",
+      "NO_MANIP",
+      "AFFECTED_BY_PAIN",
+      "NO_BENCH",
+      "NO_ENCHANTMENT"
+    ],
+    "description": "Contemplate your powers and improve your ability to crush metal down to its essence.\n\nPower Difficulty: 5\n\nCurrent Power Level: <u_spell_level:telekinetic_compactor>",
     "difficulty": 0,
     "category": "CC_PRACTICE",
     "skill_used": "metaphysics"

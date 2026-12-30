@@ -1,0 +1,14 @@
+[
+  {
+    "type": "item_group",
+    "subtype": "distribution",
+    "id": "schematics",
+    "//": "APPENDS to BN's science-lab schematics group, like itemgroups/rnid.json.",
+    "items": [
+      [
+        "schematics_paired_aperture",
+        15
+      ]
+    ]
+  }
+]

@@ -11,7 +11,7 @@
     ],
     "tiles-new": [
       {
-        "file": "mom_portals_32.png",
+        "file": "mod_tileset/mom_portals_32.png",
         "tiles": [
           {
             "id": "fd_mom_aperture_blue",
@@ -34,7 +34,7 @@
     ],
     "tiles-new": [
       {
-        "file": "mom_portals_20.png",
+        "file": "mod_tileset/mom_portals_20.png",
         "tiles": [
           {
             "id": "fd_mom_aperture_blue",
@@ -58,7 +58,7 @@
     ],
     "tiles-new": [
       {
-        "file": "mom_portals_16.png",
+        "file": "mod_tileset/mom_portals_16.png",
         "tiles": [
           {
             "id": "fd_mom_aperture_blue",
@@ -82,7 +82,7 @@
     ],
     "tiles-new": [
       {
-        "file": "mom_portals_10.png",
+        "file": "mod_tileset/mom_portals_10.png",
         "tiles": [
           {
             "id": "fd_mom_aperture_blue",
